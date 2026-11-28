@@ -5,7 +5,7 @@ description: "Process skill for Hagen's mobile design system in Figma, including
 
 # Design Hagent: how to work
 
-**Skill version 2.25 (2026-11-28).** Changes per version: README.md.
+**Skill version 3.0 (2026-11-28).** Changes per version: README.md.
 
 The goal is an agent-ready mobile design system for IAA/IAP (ad and in-app-purchase monetized) apps. An agent given a prompt should be able to build a full working app from components, tokens and rules only, without inventing layout.
 
@@ -22,14 +22,14 @@ The file belongs to this system if it is the base or the Tier 2 Template (keys u
 The base and Tier 2 Template links are in references/figma-files.md. App files and reference files are confidential: get their links from the designer, and never write an app file's name or key into this skill.
 
 - Base (tier 1): "Design System Base", key MRoPpfFSMqPoSPd7LO8kOS.
-  - Page AGENT RULES: spec block RULES (approved rules, read guide, rules version) and text node "DONE CHECK SCRIPT" (read it in full before you run it, see Done check).
+  - Page AGENT RULES: spec block RULES (approved rules, read guide, rules version), spec block WRAP LIST (every public base part a tier 2 file wraps, with the list version), and text node "DONE CHECK SCRIPT" (read it in full before you run it, see Done check).
   - Page AGENT PROGRESS: spec blocks PROGRESS (HANDOFF, workflow), AUDIT (the old source app findings P/D/Q) and CHANGELOG (work log, rules versions, roadmap log).
   - Page AGENT ROADMAP: spec blocks LOCKS (who edits which base part, rule 1.1) and ROADMAP (the single work queue: F fix, A add, R agent readiness).
   - Page Design (40017001:5504): previews and test screens, placed to the right of existing frames.
   - Hidden "_OLD ... text" nodes on those pages are the pre-2026-11-10 copies. Never read or edit them.
 - Tier 2 (one per app): a file that uses the base as a library. It has its own page AGENT RULES (PROJECT) with spec blocks RULES, FLOWS, MAPPING, FINDINGS, SKILL FINDINGS, CHANGELOG and UX COPY, a page AGENT BRIEF (PROJECT) with the block BRIEF, a page AGENT SITEMAP (PROJECT) with the block SITEMAP, local Typography variables, 31 local text styles with base names, a local color collection, and a page App Components.
   - New apps start from "Tier 2 Template", key snpHcKTKy0rzuFnC9h4570: a clean file with those pages, blocks and styles and neutral placeholder values. The designer duplicates it (file name menu > Duplicate) and sends the link of the copy. A file can't be duplicated from the API, and enabling the base library in a new file is also the designer's step.
-  - The template's page App Components has 15 starter wraps: App/Button, Header, ListItem, ListCard, InputField, BottomNavigation, BottomNavTab, DialogOverlay, BottomSheetOverlay, Badge, Switch, CheckBox, Radio, EmptyState and PageIndicator. Each holds a base part bound to the local App Color and text styles, so an app restyles them by changing variables. Rename App to the app's short name. They are listed in MAPPING. Limits: Switch, Check Box and Radio keep their inner base colors (finding T2), and the dim of the overlays keeps the base scrim color. Starter wraps follow the full-set rule (Core principle): when an app starts, check each one against its base part and add the missing variants.
+  - The template's page App Components holds the wrap set: one App/ wrap per row of the base WRAP LIST, each a full set bound to the local App Color and text styles, so an app restyles them by changing variables. Rename App to the app's short name. They are listed in MAPPING with a Status (Checked or Not checked, see Core principle). Limits: Switch, Check Box and Radio keep their inner base colors (finding T2), and the dim of the overlays keeps the base scrim color. Rows still waiting for a base fix are listed in WRAP LIST and wrapped once the fix ships.
   - App files: confidential, so not listed. Get the link from the designer.
   - A trial app's rules are its own and stay in it. Never copy rules from a trial app into another file.
 - The old source app file (link from the designer) is read only. Never edit, sync or map it.
@@ -125,11 +125,12 @@ Each tier 2 file has a block SKILL FINDINGS on AGENT RULES (PROJECT): evidence a
 Three versions, each written where an agent sees it on first read:
 - **Base rules version**: top of the base RULES block. Read it there, never from notes or this skill. Never bump it. The designer decides when. After an approved change, add a dated line under "Rules versions" in the base CHANGELOG, newest first.
 - **Skill version**: top of this file, with changes per version in README.md. Bump it only when the designer says so or approves your proposal to bump. Until then, add changes to the current unreleased version's README entry. When a bump is approved: minor (1.1 to 1.2) for wording and process, major (1.x to 2.0) when the page format in the files changes. Also update "Page format: skill x" on the base RULES block. Also update the flow page docs/skill-flow.html and republish its artifact (README, Update step 2), so the designer's overview matches the skill.
-- **Tier 2 stamp**: a "Built on: base rules vX · skill Y · checked date" line under the title of each app's RULES block.
+- **Tier 2 stamp**: a "Built on: base rules vX · skill Y · wrap list Z · checked date" line under the title of each app's RULES block.
 
 At session start in a tier 2 file, compare its stamp with the base RULES version and this skill's version:
 - Base rules newer: read the base CHANGELOG "Rules versions" from the stamped version up, list the app parts it affects, tell the designer, and update the affected parts with approval. Then update the stamp.
 - Skill newer: apply the format changes listed in README.md for the versions in between (for example the block split in 1.1), then update the stamp. A format change that creates a block or edits RULES needs the designer's rules maintenance OK first. Without it, leave the stamp and say which changes are pending.
+- Wrap list newer: read the base WRAP LIST rows added or changed since the stamped list version, tell the designer which wraps are missing or short of variants, and build or extend them with approval (references/wraps.md, "Catching up the wrap list"). Rows the app's brief rules out go under "Left out on purpose" in MAPPING. Then update the stamp.
 - Stamp missing: add it with today's versions after reading both, and say so.
 - Stamp older, in any case: list the checklist items added to this skill since the stamped version (done check items, standard app flows, the language flow) that the app doesn't meet yet. Ask the designer about each one: add it (sitemap, then screens) or mark it ruled out in the BRIEF. Never move the stamp past an item silently, even when the version had no format change.
 - No RULES block at all: follow "Starting a tier 2 file with no rules" in references/new-app.md first.
@@ -142,13 +143,13 @@ At session start in a tier 2 file, compare its stamp with the base RULES version
 - Mix model (tier 2 rule 1.1; its status is per app, so read rule 1.1 in the file's RULES block, and if it is still a draft there, follow it and say so): WRAP a base instance first, and restyle it with overrides only. FORK only when the structure must change, and log the reason. Make a part LOCAL only when the base has no match, and log it as a base candidate. Name app parts <App>/<Part> and start each description with "Wraps: base X", "Fork of: base X, because ..." or "Local, no base match".
 - Style each wrap once: local text styles and the app color collection. Screens use only the wraps and need no per-screen overrides. When a state changes color (like a selected tab), give the wrap its own variants.
 - FULL SET: a wrap mirrors every variant of its base part (every Style or Emphasis, Size, State and option such as Icon, Selected, Delete, Label, Scrollable), each one styled, so the designer can switch to any option inside the app look. Never wrap only the variants the current screens use. The only gaps are variants an app rule bans (for example Shadow On when the app has no shadows, Hover on touch apps); the description ends with "Left out on purpose: ... (reason)" or "Left out on purpose: none." A wrap may draw a state itself (Pressed by a lip) instead of using the base state; say so in the description. Destructive base parts become extra styles of the same wrap (Destructive, Destructive Secondary, Destructive Ghost; Danger on icon buttons).
-- Base parts the app does not use are not wrapped ahead of time: an unstyled App/ part looks app-ready to agents and is drift. Wrap a part the first time a screen needs it, as a full set, styled in the same pass.
+- WRAP SET: every tier 2 file holds a wrap of every part in the base WRAP LIST, each a full set bound to App Color and the local text styles. A wrap no screen has used yet is "Not checked" in MAPPING: the first screen that uses it checks its full set against the app's style rules (shape, effects, signature) and marks it Checked with the date. Why: an app restyles by values only and agents never stop to build a wrap, while the status keeps an unseen wrap from passing as finished. Source: designer, 2026-11-28.
 - If a token or style is missing, it goes into the base first (with approval), gets published, and is then mirrored in tier 2.
 - Before making a new wrap, search the file for layers doing the same job or looking the same (same fill token, radius, label style), including plain base instances, and switch them in the same pass. A base part that looks identical to a wrap is drift.
 - When a wrap looks wrong, trace it to its base part before you patch the wrap, and compare sibling families at the same size (a Button and an Icon Button of one size share a height). A fix made only in the app hides a base gap: log it as a T finding as well (SF-3).
 - A wrap's description lists its nested base parts and says which ones can't follow the app colors yet (link the T item). Base Switch and Radio inside a wrap keep base colors.
 - Before forking, write "base X can't do Y because Z" in the description and log a base candidate. If the reason is only a missing slot or property, propose that to the base first.
-- At session end, mark app parts with 0 uses as "unused, delete?" in the mapping table. Don't keep them silently.
+- At session end, mark forks and local parts with 0 uses as "unused, delete?" in the mapping table. Don't keep them silently. Wraps from the wrap set stay at 0 uses.
 
 ## Choosing a part
 
@@ -193,6 +194,8 @@ Read the base text node "DONE CHECK SCRIPT" (page AGENT RULES, base rule 10.1) f
 - tokens, colors or styles that don't appear in the approved lists
 - instances whose fills, strokes or effects differ from their main component (leftover overrides)
 - screen sizes against the current rule (re-read it, another session may have changed it)
+- every wrap used on a screen you touched is Checked in MAPPING; a Not checked one gets checked now (Core principle, WRAP SET)
+- every WRAP LIST row the file's stamp covers has its App/ wrap, or a "Left out on purpose" line in MAPPING
 - every wrap you touched covers its base part's full variant set, except what its description lists under "Left out on purpose" (compare the base set's variant properties with the wrap's)
 - every wrap you touched, inside: slot content and each instance in use, not only the outer layer, have text styles, bindings and effects that match the rules and the main component (SF-1)
 - tier 2 RULES block: 10,000 characters or less, and no "Changed since" line older than 7 days; otherwise tell the designer and propose the move (SF-10)
