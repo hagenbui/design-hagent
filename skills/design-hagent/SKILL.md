@@ -5,7 +5,7 @@ description: "Process skill for Hagen's mobile design system in Figma, including
 
 # Design Hagent: how to work
 
-**Skill version 3.0 (2026-11-28).** Changes per version: README.md.
+**Skill version 3.1 (2026-11-30).** Changes per version: README.md.
 
 The goal is an agent-ready mobile design system for IAA/IAP (ad and in-app-purchase monetized) apps. An agent given a prompt should be able to build a full working app from components, tokens and rules only, without inventing layout.
 
@@ -69,7 +69,7 @@ These sit next to this file. They hold steps you need for some tasks only, so a 
 | references/parallel-agents.md | the designer wants two agents on one file |
 | references/skill-findings.md | writing, merging or reviewing a skill finding |
 | references/choosing-parts.md | picking a part for a screen or a button group |
-| references/app-flows.md | writing or checking a sitemap, starting or catching up an app, the standard flow done check items |
+| references/app-flows.md | writing or checking a sitemap, starting or catching up an app, the standard flow done check items, any flow that asks for a permission |
 | references/figma-gotchas.md | before the first use_figma call in a session |
 | references/review.md | the designer asks to review, audit, critique or check screens or flows for UX or accessibility (read only; rules in references/review-rules.md, report format in references/review-report.md) |
 | references/color.md | drafting, suggesting or changing an app palette (new app stage 3, a restyle, a dark appearance), or reviewing color (review rules DR-101 to DR-110) |
@@ -172,6 +172,7 @@ You read the RULES block in full, so its numbers are not copied here (layout lad
 - After a new pattern or part, scan the whole file for the same job (text, layer names, part usage) and reapply it in the same pass. Log what you replaced and what you left on purpose, with the reason.
 - Show, don't tell (base 7.13): explain a screen with pictures, icons, layout, state and gestures first. Read the app's Text level in its RULES Settings (Minimal when none is set) and keep every screen within it. Before adding a text, name the visual that could do its job and use that instead. No eyebrows, repeated subtitles, "Tap to" captions or on-screen tips, and optional part text stays off.
 - No dead ends: every button, icon and link on a flows page ends in an arrow or a jump tag to the screen it opens.
+- No custom permission ask (iOS only). Where a feature needs a permission (camera, photos, microphone, location, contacts, notifications, tracking and any other), the step opens the iOS system alert directly: no custom screen, sheet or dialog before it, and no "Allow" or "Continue" button of our own. The alert is system UI, drawn only as a labeled mock, and the why goes in its purpose string. Consent screens required by law and the denied state: references/app-flows.md. Why: an app was rejected because its custom screen's "Allow" button led into the system alert. Source: designer, 2026-11-30.
 - No confidential or personal info. Never put a real person's, developer's, studio's, company's or employer's name, email, phone, address, website or links into screens, copy, art, notes or annotations, even if known from memory, other files or earlier chats. Use neutral placeholders ("Studio name", "support@example.com", "Website") and mark them "to confirm" in the UX COPY block.
 
 ## Flows page layout
@@ -204,6 +205,7 @@ Read the base text node "DONE CHECK SCRIPT" (page AGENT RULES, base rule 10.1) f
 - language flow: first-run language step and the Settings Language row and list are both in the sitemap and on page Design (or the brief says single-language), the Settings list has no Save button, exactly one option is Selected, and every name is in its own language
 - transitions: every arrow label and jump tag on a flows page names its transition type, "Trigger · Type" (references/motion.md)
 - standard app flows: each flow in references/app-flows.md is in the sitemap and on page Design, or the brief rules it out
+- permissions (iOS): no custom permission ask before a system alert on any flow; the arrow goes straight to the labeled system alert mock (references/app-flows.md)
 - line breaks: text you touched that wraps to two or three lines and is not a paragraph has had the balance pass (references/identity.md, Premium finish), and the screenshot shows no lone word on its last line
 - stray edges: in each frame you touched, hand-placed children (absolute, or in a frame without auto layout) whose left, right or center edge sits 1 to 8 px off a sibling's or the frame padding's edge, unless an app rule offsets them on purpose. Skip the insides of instances and vector art: their layout belongs to the part or the drawing
 - signature (once the app has approved style or art rules, any heading, references/identity.md): each moment screen you touched (splash, onboarding, empty, result, success, paywall) uses at least one signature element from RULES, and no screen still shows the base placeholder typeface or colors, except base colors logged as known limits in FINDINGS, wireframe screens and choices an app rule made (references/identity.md)

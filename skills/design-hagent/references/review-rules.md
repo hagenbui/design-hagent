@@ -94,9 +94,10 @@ A rule in the file's RULES block wins over these. Check platform rules (iOS only
 ## Privacy
 
 - **DR-076 Ask in context** (judge, flow). A permission is asked when its link to the task is clear. Except: permissions the app can't start without. Source: apple-privacy.
-- **DR-077 Say why** (judge, screen). Pre-permission copy names the access and its purpose. Source: apple-privacy.
+- **DR-077 Say why** (judge, screen). The copy names the access and its purpose: on iOS in the system alert's purpose string (never a reason to add a custom screen, DR-123), on Android in the pre-permission copy when there is one. Except: iOS notifications, whose alert has no purpose string. Source: apple-privacy.
 - **DR-078 Ask for less** (judge, flow). Permissions match what the task needs. Except: proving over-collection needs technical checks. Source: apple-privacy.
-- **DR-079 No misleading pre-permission** (judge, screen). The screen before the system prompt doesn't misstate the choices. Source: apple-privacy.
+- **DR-079 No misleading pre-permission** (judge, screen). The screen before the system prompt doesn't misstate the choices. On iOS any such screen already fails DR-123: report it there only. Source: apple-privacy.
+- **DR-123 No custom permission ask** (judge, flow, iOS). Added in skill 3.1. The action that needs a permission opens the system alert directly. Any custom screen, sheet, dialog or tooltip that asks for or leads into a permission fails, whatever its button says (Allow, Continue, Next, Open Settings); so does a picture of the alert or an app-styled copy of it. Fix: remove the step, link the action to a labeled system alert mock, move the reason into the purpose string. Severity: P1, named as an App Review rejection risk, for an "Allow"-like button, a picture or copy of the alert, a reward for allowing, or a way out that skips the alert; P2 for a neutral "Continue" screen, which fails this design system's stricter rule, not Apple's. Except: a consent screen required by law, and a denied state after the alert was answered Don't Allow or access was turned off, which may offer Open Settings. If the order of the screens is not shown, "cần kiểm tra". Sources: references/app-flows.md (Permissions), apple-privacy, apple-review-guidelines.
 
 ## Paywall
 
@@ -191,6 +192,7 @@ Report these as "Góp ý UX" until the designer approves them into a RULES block
 | apple-pickers | https://developer.apple.com/design/human-interface-guidelines/pickers |
 | apple-privacy | https://developer.apple.com/design/human-interface-guidelines/privacy |
 | apple-progress-indicators | https://developer.apple.com/design/human-interface-guidelines/progress-indicators |
+| apple-review-guidelines | https://developer.apple.com/app-store/review/guidelines/#5.1.1 |
 | apple-scroll-views | https://developer.apple.com/design/human-interface-guidelines/scroll-views |
 | apple-search-fields | https://developer.apple.com/design/human-interface-guidelines/search-fields |
 | apple-sheets | https://developer.apple.com/design/human-interface-guidelines/sheets |
