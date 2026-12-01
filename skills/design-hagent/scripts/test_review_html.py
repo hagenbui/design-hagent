@@ -161,6 +161,50 @@ class ReviewHtmlTest(unittest.TestCase):
         self.assertIn('data-k="v"', html)
         self.assertNotIn('data-k="t"', html)
 
+    def test_not_checked_and_questions_close_the_report(self):
+        d = review('2026-11-01', [issue('DR-001', '1:5')])
+        d['language'] = 'vi'
+        d['not_checked'] = ['Dark mode <x>']
+        d['questions'] = ['Ads?']
+        out, html = self.run_review(d, 'a')
+        self.assertIn('Chưa kiểm tra được', html)
+        self.assertIn('<li>Dark mode &lt;x&gt;</li>', html)
+        self.assertLess(html.index('</section>'), html.index('Ads?'))  # after the screens
+        out, html = self.run_review(review('2026-11-02', [issue('DR-001', '1:5')]), 'b')
+        self.assertNotIn('class="notes"', html)
+
+    def test_every_card_has_a_skip_button(self):
+        out, html = self.run_review(review('2026-11-01', [issue('DR-001', '1:5'), issue('DR-002', '1:6')]), 'a')
+        self.assertEqual(html.count('<button class="skip"'), 2)
+        self.assertIn('localStorage', html)
+        self.assertIn('data-k="s" data-f="skipped"', html)
+
+    def test_skipped_issue_renders_skipped_and_leaves_new_count(self):
+        a = issue('DR-001', '1:5')
+        a['skipped'] = {'by': 'PO', 'reason': 'By design <x>', 'date': '2026-11-01'}
+        out, html = self.run_review(review('2026-11-01', [a, issue('DR-002', '1:6')]), 'a')
+        self.assertIn('class="P2 skipped"', html)
+        self.assertIn('By design &lt;x&gt;', html)
+        self.assertIn('data-f="new">New 1<', html)
+        self.assertIn('data-f="skipped">Skipped 1<', html)
+
+    def test_skip_carries_to_the_next_review(self):
+        a = issue('DR-001', '1:5')
+        a['skipped'] = {'by': 'PO', 'reason': 'Not a bug', 'date': '2026-11-01'}
+        self.run_review(review('2026-11-01', [a]), 'a')
+        out, html = self.run_review(review('2026-11-08', [issue('DR-001', '1:5')]), 'b')
+        data = review_html.read_embedded(out)
+        self.assertEqual(data['issues'][0]['skipped']['reason'], 'Not a bug')
+        self.assertIn('class="P2 skipped"', html)
+
+    def test_page_script_defines_helpers_before_use(self):
+        js = review_html.JS  # const in JS is not hoisted: a call before its line throws and kills every handler
+        for name in ('same', 'store', 'mark', 'counts', 'apply', 'off'):
+            decl = js.find('const %s=' % name) if 'const %s=' % name in js else js.find('function %s(' % name)
+            self.assertGreaterEqual(decl, 0, name)
+            first_call = js.find(name + '(')
+            self.assertLessEqual(decl, first_call, name + ' is used before it is defined')
+
     def test_landscape_images_use_the_full_width(self):
         d = review('2026-11-01', [issue('DR-001', '1:5')])
         d['screens'][0]['size'] = [1536, 1024]

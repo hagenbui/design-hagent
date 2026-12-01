@@ -16,12 +16,14 @@ L = {
                new='New', open='Still open', solved='Solved', all='All', nr='Issues on screens not in this scope (not rechecked)',
                rule='Rule', ev='Evidence', imp='Impact', fix='Fix', conf='Confidence', ux='UX suggestion',
                solved_list='Solved since the previous review', none='No issues on this screen.',
-               status='Status', priority='Priority', type='Type'),
+               status='Status', priority='Priority', type='Type', nc='Not checked', q='Questions',
+               skip='Skip', unskip='Undo skip', skipped='Skipped', reason='Why is this not needed? (optional)', export='Export skips'),
     'vi': dict(title='Đánh giá thiết kế', scope='Phạm vi', date='Ngày', prev='So với', first='Lần đánh giá đầu',
                new='Mới', open='Còn mở', solved='Đã sửa', all='Tất cả', nr='Vấn đề trên màn hình ngoài phạm vi lần này (chưa kiểm tra lại)',
                rule='Quy tắc', ev='Bằng chứng', imp='Ảnh hưởng', fix='Cách sửa', conf='Độ tin cậy', ux='Góp ý UX',
                solved_list='Đã sửa từ lần đánh giá trước', none='Không có vấn đề trên màn hình này.',
-               status='Trạng thái', priority='Mức độ', type='Loại'),
+               status='Trạng thái', priority='Mức độ', type='Loại', nc='Chưa kiểm tra được', q='Câu hỏi',
+               skip='Bỏ qua', unskip='Hoàn tác', skipped='Đã bỏ qua', reason='Vì sao không cần sửa? (không bắt buộc)', export='Tải danh sách bỏ qua'),
 }
 CSS = """body{font:14px/1.5 system-ui,sans-serif;margin:0;background:#f6f6f4;color:#1d1d1b}
 header{padding:20px 24px;background:#fff;border-bottom:1px solid #e3e3df}h1{margin:0 0 4px;font-size:20px}
@@ -40,18 +42,32 @@ ol{margin:0;padding:0;list-style:none;display:grid;gap:10px;align-content:start}
 li.solved{color:#555}.n{font-weight:700}.tag{font-size:12px;border-radius:4px;padding:1px 6px;margin-left:6px;background:#eee}
 .tag.new{background:#fde7c8}.tag.solved{background:#d6f2e1}dl{margin:4px 0 0;display:grid;grid-template-columns:auto 1fr;gap:0 8px}dt{color:#666}dd{margin:0}
 .hide{display:none!important}
-.screen.wide{grid-template-columns:1fr}.screen.wide .shot{max-width:1100px}.group{margin:16px 0 0;font-size:18px}.intro{grid-column:1/-1;margin:0;color:#444}
+.screen.wide{grid-template-columns:1fr}.screen.wide .shot{max-width:1100px}.group{margin:16px 0 0;font-size:18px}li.skipped{opacity:.55}.box.skipped,.dot.skipped{opacity:.3}.skip{float:right;font-size:12px;border:1px solid #d6d6d0;border-radius:6px;background:#fff;cursor:pointer;padding:1px 8px}.why{color:#555;font-size:12px;margin-top:2px}.why:empty{display:none}.export{margin-top:8px;border:1px solid #d6d6d0;border-radius:99px;padding:2px 10px;background:#fff;cursor:pointer}.notes{background:#fff;border:1px solid #e3e3df;border-radius:10px;padding:16px}.notes h2{margin:0 0 6px;font-size:16px}.notes ul{margin:0 0 12px;padding-left:20px}.intro{grid-column:1/-1;margin:0;color:#444}
 .dot,li[data-i]{cursor:pointer}.box.hl,.box.sel{border-width:3px;background:color-mix(in srgb,var(--c) 18%,transparent)}
 .dot.hl,.dot.sel{transform:translate(-50%,-50%) scale(1.35);z-index:2}li.hl{background:#f3f3f0}li.sel{background:#fff4e5}"""
 JS = """const F={s:'all',v:'all',t:'all'};
-const off=e=>['s','v','t'].some(k=>F[k]!=='all'&&e.dataset[k]!==F[k]);
+const same=n=>document.querySelectorAll('[data-i="'+n+'"]');
+const off=e=>{const sk=e.dataset.x==='1';if(F.s==='skipped'?!sk:(F.s!=='all'&&(sk||e.dataset.s!==F.s)))return true;
+return ['v','t'].some(k=>F[k]!=='all'&&e.dataset[k]!==F[k]);};
+const store=()=>JSON.parse(localStorage.getItem(SK)||'{}');
+function mark(li,sk){same(li.dataset.i).forEach(x=>{x.dataset.x=sk?'1':'0';x.classList.toggle('skipped',!!sk);});
+li.querySelector('.skip').textContent=sk?LB.unskip:LB.skip;li.querySelector('.why').textContent=sk?(LB.skipped+(sk.reason?': '+sk.reason:'')+(sk.date?' · '+sk.date:'')):'';li._sk=sk;}
+function counts(){const lis=[...document.querySelectorAll('li[data-i]')];document.querySelectorAll('.chip[data-k="s"]').forEach(c=>{const f=c.dataset.f;
+const n=lis.filter(l=>{const sk=l.dataset.x==='1';return f==='all'||(f==='skipped'?sk:!sk&&l.dataset.s===f);}).length;c.textContent=c.textContent.replace(/\d+$/,n);});}
 function apply(){document.querySelectorAll('[data-i],li[data-s]').forEach(e=>e.classList.toggle('hide',off(e)));
 let head=null,shown=false;const end=()=>{if(head)head.classList.toggle('hide',!shown);};
-document.querySelectorAll('main>h2.group,main>section').forEach(x=>{if(x.tagName==='H2'){end();head=x;shown=false;return;}
+document.querySelectorAll('main>h2.group,main>section.screen').forEach(x=>{if(x.tagName==='H2'){end();head=x;shown=false;return;}
 const vis=[...x.querySelectorAll('li')].some(l=>!l.classList.contains('hide'));x.classList.toggle('hide',!vis);shown=shown||vis;});end();}
+const S0=store();document.querySelectorAll('li[data-key]').forEach(li=>{const k=li.dataset.key;
+if(k in S0)mark(li,S0[k]);else mark(li,li.dataset.sk?JSON.parse(li.dataset.sk):null);
+li.querySelector('.skip').addEventListener('click',ev=>{ev.stopPropagation();const S=store();let v=null;
+if(!li._sk){const r=prompt(LB.reason,'');if(r===null)return;v={by:'PO',reason:r,date:new Date().toISOString().slice(0,10)};}
+S[k]=v;localStorage.setItem(SK,JSON.stringify(S));mark(li,v);counts();apply();});});counts();
+document.querySelector('.export').onclick=()=>{const out=[...document.querySelectorAll('li[data-key]')].filter(l=>l._sk).map(l=>({key:l.dataset.key,rule:l.dataset.rule,
+title:l.dataset.title,screen:l.dataset.screen,skipped:l._sk}));const a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:'application/json'}));a.download='skipped-'+SK.split('|').pop()+'.json';a.click();};
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip[data-k="'+c.dataset.k+'"]').forEach(x=>x.classList.toggle('on',x===c));
 F[c.dataset.k]=c.dataset.f;apply();});
-const same=n=>document.querySelectorAll('[data-i="'+n+'"]');
 document.querySelectorAll('li[data-i],.dot[data-i]').forEach(e=>{const n=e.dataset.i;
 e.addEventListener('mouseenter',()=>same(n).forEach(x=>x.classList.add('hl')));
 e.addEventListener('mouseleave',()=>same(n).forEach(x=>x.classList.remove('hl')));
@@ -145,6 +161,9 @@ def main(argv):
     prev_keys = {key(i): i for i in (prev['issues'] + prev.get('carried', []))} if prev else {}
     for n, i in enumerate(issues, 1):
         i['n'], i['status'] = n, 'open' if key(i) in prev_keys else 'new'
+        before = prev_keys.get(key(i), {})
+        if before.get('skipped') and not i.get('skipped'):
+            i['skipped'] = before['skipped']  # a PO skip stays until someone undoes it
     cur = {key(i) for i in issues}
     gone = [i for k, i in prev_keys.items() if k not in cur]
     solved = [dict(i, status='solved') for i in gone if i['screen'] in screens]
@@ -161,8 +180,9 @@ def render(d, data, screens, t):
     e = html.escape
     issues, solved = data['issues'], data['solved']
     cnt = lambda f: sum(1 for i in issues if f(i))
-    chips = [('all', t['all'], len(issues) + len(solved)), ('new', t['new'], cnt(lambda i: i['status'] == 'new')),
-             ('open', t['open'], cnt(lambda i: i['status'] == 'open')), ('solved', t['solved'], len(solved))]
+    live = lambda st: cnt(lambda i: i['status'] == st and not i.get('skipped'))
+    chips = [('all', t['all'], len(issues) + len(solved)), ('new', t['new'], live('new')), ('open', t['open'], live('open')),
+             ('solved', t['solved'], len(solved)), ('skipped', t['skipped'], cnt(lambda i: bool(i.get('skipped'))))]
     sev = ' · '.join('%s %d' % (s if s != 'UX' else t['ux'], cnt(lambda i, s=s: i.get('severity') == s)) for s in SEV)
     h = ['<!doctype html><html lang="%s"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
          '<title>%s · %s</title><style>%s</style><header><h1>%s · %s</h1><div class="meta">%s: %s · %s: %s · %s</div><div class="meta">%s</div><div class="chips">'
@@ -174,6 +194,7 @@ def render(d, data, screens, t):
         h.append('</div>')
     h[-1] = h[-1][:-len('<div class="chips">')]  # rows below carry their own wrappers
     row('s', t['status'], chips)
+    h.append('<button class="export">%s</button>' % e(t['export']))
     row('v', t['priority'], [('all', t['all'], len(issues))] + [(s, s if s != 'UX' else t['ux'], cnt(lambda i, s=s: i.get('severity') == s)) for s in SEV])
     types = sorted({i['type'] for i in issues + solved if i.get('type')})
     if types:
@@ -183,7 +204,7 @@ def render(d, data, screens, t):
         h.append('<style>%s</style>' % ''.join('.sh%d{background-image:url(%s)}' % (sh['_n'], sh['_img']) for sh in d['_sheets'].values()))
 
     def attrs(i):  # what the filter rows match on
-        return 'data-s="%s" data-v="%s" data-t="%s"' % (e(i['status']), e(i.get('severity', '')), e(i.get('type', '')))
+        return 'data-s="%s" data-v="%s" data-t="%s" data-x="%s"' % (e(i['status']), e(i.get('severity', '')), e(i.get('type', '')), '1' if i.get('skipped') else '0')
 
     def pos(i, s):
         x, y, w, hh = i['box']
@@ -222,22 +243,36 @@ def render(d, data, screens, t):
             label = '✓' if i['status'] == 'solved' else i['n']
             uid = uids.get(id(i), i.get('n'))
             if w and hh:
-                h.append('<div class="box %s" %s data-i="%s" style="left:%.2f%%;top:%.2f%%;width:%.2f%%;height:%.2f%%"></div>' % (cls, attrs(i), uid, x, y, w, hh))
-            h.append('<div class="dot %s" %s data-i="%s" style="left:%.2f%%;top:%.2f%%">%s</div>' % (cls, attrs(i), uid, x, y, label))
+                h.append('<div class="box %s%s" %s data-i="%s" style="left:%.2f%%;top:%.2f%%;width:%.2f%%;height:%.2f%%"></div>' % (cls, ' skipped' if i.get('skipped') else '', attrs(i), uid, x, y, w, hh))
+            h.append('<div class="dot %s%s" %s data-i="%s" style="left:%.2f%%;top:%.2f%%">%s</div>' % (cls, ' skipped' if i.get('skipped') else '', attrs(i), uid, x, y, label))
         h.append('</div><ol>')
         for i in mine + fixed:
             st = i['status']
             sevcls = 'solved' if st == 'solved' else e(i.get('severity', 'UX'))
             num = '✓' if st == 'solved' else '%d' % i['n']
             rows = ''.join('<dt>%s</dt><dd>%s</dd>' % (t[k], e(str(i[f]))) for k, f in (('ev', 'evidence'), ('imp', 'impact'), ('fix', 'fix'), ('conf', 'confidence')) if i.get(f))
-            h.append('<li class="%s" %s data-i="%s"><span class="n">%s</span> %s <b>%s</b> %s<span class="tag %s">%s</span><dl>%s</dl></li>'
-                     % (sevcls, attrs(i), uids.get(id(i), i.get('n')), num, e(i.get('severity', '')), e(i['rule']), e(i.get('title', '')), st, e(t[st]), rows))
+            sk = i.get('skipped')
+            extra = ''
+            if st != 'solved':  # only open issues can be skipped
+                extra = ' data-key="%s" data-rule="%s" data-title="%s" data-screen="%s"%s' % (
+                    e(key(i)), e(i['rule']), e(i.get('title', '')), e(i['screen']), ' data-sk="%s"' % e(json.dumps(sk, ensure_ascii=False)) if sk else '')
+            btn = '<button class="skip">%s</button>' % e(t['unskip'] if sk else t['skip']) if st != 'solved' else ''
+            why = '<div class="why">%s</div>' % e('%s: %s' % (t['skipped'], sk.get('reason', '') if isinstance(sk, dict) else sk)) if sk else '<div class="why"></div>'
+            h.append('<li class="%s%s" %s data-i="%s"%s>%s<span class="n">%s</span> %s <b>%s</b> %s<span class="tag %s">%s</span>%s<dl>%s</dl></li>'
+                     % (sevcls, ' skipped' if sk else '', attrs(i), uids.get(id(i), i.get('n')), extra, btn, num, e(i.get('severity', '')), e(i['rule']),
+                        e(i.get('title', '')), st, e(t[st]), why, rows))
         if not mine and not fixed:
             h.append('<li data-s="none" style="border:0">%s</li>' % e(t['none']))
         h.append('</ol></section>')
+    notes = [(t[k], d.get(f)) for k, f in (('nc', 'not_checked'), ('q', 'questions')) if d.get(f)]
+    if notes:  # what the review could not settle, and what only the designer can answer
+        h.append('<section class="notes">%s</section>' % ''.join(
+            '<h2>%s</h2><ul>%s</ul>' % (e(head), ''.join('<li>%s</li>' % e(x) for x in items)) for head, items in notes))
     if data['not_rechecked']:
         h.append('<p class="meta">%s: %d</p>' % (e(t['nr']), data['not_rechecked']))
-    h.append('</main><script>%s</script><script type="application/json" id="review-data">%s</script></html>'
+    h.append('</main><script>const SK=%s,LB=%s;</script>' % (json.dumps('review-skip|%s|%s' % (d.get('app', ''), d['date'])).replace('<', '\\u003c'),
+             json.dumps({k: t[k] for k in ('skip', 'unskip', 'skipped', 'reason')}, ensure_ascii=False).replace('<', '\\u003c')))
+    h.append('<script>%s</script><script type="application/json" id="review-data">%s</script></html>'
              % (JS, json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')))
     return ''.join(h)
 
