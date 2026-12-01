@@ -15,17 +15,19 @@ L = {
     'en': dict(title='Design review', scope='Scope', date='Date', prev='Compared with', first='First review',
                new='New', open='Still open', solved='Solved', all='All', nr='Issues on screens not in this scope (not rechecked)',
                rule='Rule', ev='Evidence', imp='Impact', fix='Fix', conf='Confidence', ux='UX suggestion',
-               solved_list='Solved since the previous review', none='No issues on this screen.'),
+               solved_list='Solved since the previous review', none='No issues on this screen.',
+               status='Status', priority='Priority', type='Type'),
     'vi': dict(title='Đánh giá thiết kế', scope='Phạm vi', date='Ngày', prev='So với', first='Lần đánh giá đầu',
                new='Mới', open='Còn mở', solved='Đã sửa', all='Tất cả', nr='Vấn đề trên màn hình ngoài phạm vi lần này (chưa kiểm tra lại)',
                rule='Quy tắc', ev='Bằng chứng', imp='Ảnh hưởng', fix='Cách sửa', conf='Độ tin cậy', ux='Góp ý UX',
-               solved_list='Đã sửa từ lần đánh giá trước', none='Không có vấn đề trên màn hình này.'),
+               solved_list='Đã sửa từ lần đánh giá trước', none='Không có vấn đề trên màn hình này.',
+               status='Trạng thái', priority='Mức độ', type='Loại'),
 }
 CSS = """body{font:14px/1.5 system-ui,sans-serif;margin:0;background:#f6f6f4;color:#1d1d1b}
 header{padding:20px 24px;background:#fff;border-bottom:1px solid #e3e3df}h1{margin:0 0 4px;font-size:20px}
 .meta{color:#666}.chips{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
 .chip{border:1px solid #d6d6d0;border-radius:99px;padding:2px 10px;background:#fff;cursor:pointer}
-.chip.on{background:#1d1d1b;color:#fff;border-color:#1d1d1b}
+.chip.on{background:#1d1d1b;color:#fff;border-color:#1d1d1b}.lab{color:#666;min-width:80px;align-self:center}
 main{padding:16px 24px;display:grid;gap:16px}
 .screen{background:#fff;border:1px solid #e3e3df;border-radius:10px;padding:16px;display:grid;grid-template-columns:minmax(200px,320px) 1fr;gap:20px}
 .screen h2{grid-column:1/-1;margin:0;font-size:16px}.shot{position:relative;align-self:start}
@@ -41,8 +43,14 @@ li.solved{color:#555}.n{font-weight:700}.tag{font-size:12px;border-radius:4px;pa
 .screen.wide{grid-template-columns:1fr}.screen.wide .shot{max-width:1100px}.group{margin:16px 0 0;font-size:18px}.intro{grid-column:1/-1;margin:0;color:#444}
 .dot,li[data-i]{cursor:pointer}.box.hl,.box.sel{border-width:3px;background:color-mix(in srgb,var(--c) 18%,transparent)}
 .dot.hl,.dot.sel{transform:translate(-50%,-50%) scale(1.35);z-index:2}li.hl{background:#f3f3f0}li.sel{background:#fff4e5}"""
-JS = """document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));
-const f=c.dataset.f;document.querySelectorAll('[data-s]').forEach(e=>e.classList.toggle('hide',f!=='all'&&e.dataset.s!==f));});
+JS = """const F={s:'all',v:'all',t:'all'};
+const off=e=>['s','v','t'].some(k=>F[k]!=='all'&&e.dataset[k]!==F[k]);
+function apply(){document.querySelectorAll('[data-i],li[data-s]').forEach(e=>e.classList.toggle('hide',off(e)));
+let head=null,shown=false;const end=()=>{if(head)head.classList.toggle('hide',!shown);};
+document.querySelectorAll('main>h2.group,main>section').forEach(x=>{if(x.tagName==='H2'){end();head=x;shown=false;return;}
+const vis=[...x.querySelectorAll('li')].some(l=>!l.classList.contains('hide'));x.classList.toggle('hide',!vis);shown=shown||vis;});end();}
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip[data-k="'+c.dataset.k+'"]').forEach(x=>x.classList.toggle('on',x===c));
+F[c.dataset.k]=c.dataset.f;apply();});
 const same=n=>document.querySelectorAll('[data-i="'+n+'"]');
 document.querySelectorAll('li[data-i],.dot[data-i]').forEach(e=>{const n=e.dataset.i;
 e.addEventListener('mouseenter',()=>same(n).forEach(x=>x.classList.add('hl')));
@@ -160,10 +168,22 @@ def render(d, data, screens, t):
          '<title>%s · %s</title><style>%s</style><header><h1>%s · %s</h1><div class="meta">%s: %s · %s: %s · %s</div><div class="meta">%s</div><div class="chips">'
          % (e(d.get('language', 'en')), e(t['title']), e(d.get('app', '')), CSS, e(t['title']), e(d.get('app', '')), e(t['scope']), e(d.get('scope', '')),
             e(t['date']), e(d['date']), e(t['prev'] + ': ' + data['previous']) if data['previous'] else e(t['first']), e(sev))]
-    h += ['<button class="chip%s" data-f="%s">%s %d</button>' % (' on' if f == 'all' else '', f, e(lab), c) for f, lab, c in chips]
-    h.append('</div></header><main>')
+    def row(k, label, items):
+        h.append('<div class="chips"><span class="lab">%s</span>' % e(label))
+        h.extend('<button class="chip%s" data-k="%s" data-f="%s">%s %d</button>' % (' on' if f == 'all' else '', k, e(f), e(lab), c) for f, lab, c in items)
+        h.append('</div>')
+    h[-1] = h[-1][:-len('<div class="chips">')]  # rows below carry their own wrappers
+    row('s', t['status'], chips)
+    row('v', t['priority'], [('all', t['all'], len(issues))] + [(s, s if s != 'UX' else t['ux'], cnt(lambda i, s=s: i.get('severity') == s)) for s in SEV])
+    types = sorted({i['type'] for i in issues + solved if i.get('type')})
+    if types:
+        row('t', t['type'], [('all', t['all'], len(issues))] + [(ty, ty, cnt(lambda i, ty=ty: i.get('type') == ty)) for ty in types])
+    h.append('</header><main>')
     if d['_sheets']:  # each sheet image appears once; screens show their slice of it
         h.append('<style>%s</style>' % ''.join('.sh%d{background-image:url(%s)}' % (sh['_n'], sh['_img']) for sh in d['_sheets'].values()))
+
+    def attrs(i):  # what the filter rows match on
+        return 'data-s="%s" data-v="%s" data-t="%s"' % (e(i['status']), e(i.get('severity', '')), e(i.get('type', '')))
 
     def pos(i, s):
         x, y, w, hh = i['box']
@@ -202,16 +222,16 @@ def render(d, data, screens, t):
             label = '✓' if i['status'] == 'solved' else i['n']
             uid = uids.get(id(i), i.get('n'))
             if w and hh:
-                h.append('<div class="box %s" data-s="%s" data-i="%s" style="left:%.2f%%;top:%.2f%%;width:%.2f%%;height:%.2f%%"></div>' % (cls, i['status'], uid, x, y, w, hh))
-            h.append('<div class="dot %s" data-s="%s" data-i="%s" style="left:%.2f%%;top:%.2f%%">%s</div>' % (cls, i['status'], uid, x, y, label))
+                h.append('<div class="box %s" %s data-i="%s" style="left:%.2f%%;top:%.2f%%;width:%.2f%%;height:%.2f%%"></div>' % (cls, attrs(i), uid, x, y, w, hh))
+            h.append('<div class="dot %s" %s data-i="%s" style="left:%.2f%%;top:%.2f%%">%s</div>' % (cls, attrs(i), uid, x, y, label))
         h.append('</div><ol>')
         for i in mine + fixed:
             st = i['status']
             sevcls = 'solved' if st == 'solved' else e(i.get('severity', 'UX'))
             num = '✓' if st == 'solved' else '%d' % i['n']
             rows = ''.join('<dt>%s</dt><dd>%s</dd>' % (t[k], e(str(i[f]))) for k, f in (('ev', 'evidence'), ('imp', 'impact'), ('fix', 'fix'), ('conf', 'confidence')) if i.get(f))
-            h.append('<li class="%s" data-s="%s" data-i="%s"><span class="n">%s</span> %s <b>%s</b> %s<span class="tag %s">%s</span><dl>%s</dl></li>'
-                     % (sevcls, st, uids.get(id(i), i.get('n')), num, e(i.get('severity', '')), e(i['rule']), e(i.get('title', '')), st, e(t[st]), rows))
+            h.append('<li class="%s" %s data-i="%s"><span class="n">%s</span> %s <b>%s</b> %s<span class="tag %s">%s</span><dl>%s</dl></li>'
+                     % (sevcls, attrs(i), uids.get(id(i), i.get('n')), num, e(i.get('severity', '')), e(i['rule']), e(i.get('title', '')), st, e(t[st]), rows))
         if not mine and not fixed:
             h.append('<li data-s="none" style="border:0">%s</li>' % e(t['none']))
         h.append('</ol></section>')

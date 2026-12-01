@@ -147,6 +147,20 @@ class ReviewHtmlTest(unittest.TestCase):
         self.assertIn('Why &lt;this&gt;', html)
         self.assertNotIn('screen wide', html)  # portrait screens keep the side by side layout
 
+    def test_priority_and_type_filters(self):
+        a, b = issue('DR-001', '1:5', sev='P1'), issue('DR-111', '1:6', sev='UX')
+        a['type'], b['type'] = 'Contrast', 'De-slop'
+        out, html = self.run_review(review('2026-11-01', [a, b]), 'a')
+        self.assertIn('data-k="v" data-f="P1">P1 1<', html)
+        self.assertIn('data-k="t" data-f="De-slop">De-slop 1<', html)
+        self.assertIn('data-v="P1" data-t="Contrast"', html)  # card, dot and box carry both
+        self.assertEqual(html.count('data-t="De-slop"'), 3)  # box, dot and card
+
+    def test_no_type_row_without_types(self):
+        out, html = self.run_review(review('2026-11-01', [issue('DR-001', '1:5')]), 'a')
+        self.assertIn('data-k="v"', html)
+        self.assertNotIn('data-k="t"', html)
+
     def test_landscape_images_use_the_full_width(self):
         d = review('2026-11-01', [issue('DR-001', '1:5')])
         d['screens'][0]['size'] = [1536, 1024]
