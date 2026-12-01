@@ -1,6 +1,6 @@
 # Standard app flows
 
-Part of the design-hagent skill. Read when you write or check a sitemap, start or catch up an app, run the done check items for these flows, or draw a flow that asks for a permission. SKILL.md still applies.
+Part of the design-hagent skill. Read when you write or check a sitemap, start or catch up an app, run the done check items for these flows, draw a flow that asks for a permission, or finish any feature section (its edge case pass). SKILL.md still applies.
 
 Every app sitemap includes these flows unless the brief rules one out. Mark each "to confirm" when the brief doesn't say. Ask the designer for a reference build if one helps.
 - Language: a first-run step after Splash and before Onboarding (Language Option list, device language preselected, Continue in the bottom bar, no Back), and a Settings Language row (current language as trailing text) that opens a list where the choice applies right away, with no Save.
@@ -23,3 +23,62 @@ This rule applies to any flow that asks for a permission. It is not one of the s
 - Exception: a screen required by law or store policy (for example GDPR, parental consent, or Google Play's prominent disclosure). The designer confirms it.
 
 Why: Apple rejects custom screens that look like the request or steer the choice (App Review Guideline 5.1.1 (iv), HIG Privacy). The HIG still allows one neutral "Continue" screen before the alert, and Android allows a rationale; this rule is stricter on purpose, one flow for both platforms. Source: designer, 2026-11-30, after an app was rejected for it; widened to Android the same day.
+
+## Edge cases (every feature)
+
+Agents draw the happy path and stop, so a feature is not drawn until this pass is done. Before you call a feature section finished, go through the list below for every step in it. Each case that applies is either drawn as a case sub-section under the step it branches from (references/flows.md), or written as one line in the FLOWS block: "Covered by 1.4c" (drawn elsewhere) or "N/A: reason" (for example "N/A: works offline, nothing is sent"). A case is never left out silently. Shared cases, like the full-screen No internet state, are drawn once and reached by jump tags; each feature still links its own entry to them.
+
+The list is for small IAA/IAP apps (a scanner, a cleaner, an AI photo or chat tool, a translator, a tracker): no accounts, one core task, money from ads, a paywall and free limits. Cases that belong to big products (sign-in, sync between devices, teams, carts) are left out; add one only when the brief has that feature.
+
+Why: missing cases were the designer's most repeated correction (no internet, no permission, denied and revoked permission), and a developer who gets no drawing invents the screen. Source: designer, 2026-11-30.
+
+Free limit and ads (any step with a limit, an AD marker or an ad slot):
+- Before the limit: what is left is visible ("2 of 3 free today"), so the wall is no surprise.
+- Limit reached: the person still sees their result or input, and the way on: a rewarded ad (only if the app uses them), the paywall, and when the limit resets. Never a dead end with no way to continue.
+- Rewarded ad loading, not available (no ad, offline) and closed before the end: no reward, a calm line, the paywall still offered, the task not lost.
+- Reward granted: the unlock is visible right away (the counter goes up, the locked item opens).
+- Interstitial or app open ad fails to load: the task goes on at once. Nothing is drawn; write "N/A: ad failure is silent" in FLOWS.
+- Premium: the same screens with no ads, AD markers, locks or upsells, and no empty gap where the ad slot was. Draw the premium variant of every screen that has one of these.
+
+Paywall and purchase (every paywall and every entry to it):
+- Prices loading and prices failed to load (offline, store not reachable): no blank or "$0.00" price, Try again, and Close still there.
+- Purchase cancelled in the system sheet: back on the paywall, with no error.
+- Purchase failed: an inline message on the paywall, the plan still selected, Try again.
+- Purchase pending (Ask to Buy, a slow payment): say it is waiting; the app unlocks when it goes through.
+- Purchase done: the paywall closes and the person lands back where they were, with the feature unlocked.
+- Restore: restored (unlocked, a short confirmation) and nothing to restore (says so, keeps the paywall).
+- Trial already used: the paywall shows the plan without trial wording.
+- Subscription ended (expired, refunded, billing failed): premium items lock again, made content is kept, and the paywall can win the person back.
+
+Processing (AI, scan, convert, upload: any step that sends or waits):
+- Working: progress for long jobs (references/motion.md, Waits), and whether the person can leave and come back.
+- Failed: what failed, Try again, and the free use or credit is not spent.
+- Input rejected: no face found, too blurry, not a document, file too large or of the wrong type, content not allowed. Say what to change and offer a new photo or file.
+- Busy or slow server: try again later, with the input kept.
+
+Network:
+- Offline at launch or when the feature opens: the full-screen No internet state, or the saved items with an offline banner when the app keeps them.
+- Offline during an action (generate, send, buy): inline failure next to it, the input kept, Try again.
+- Back online: the banner leaves and the screen recovers without a restart.
+
+Permission (each permission a feature uses; the ask and the blocked modal follow Permissions above):
+- Not asked yet: the action opens the system alert mock.
+- Denied: the person tapped Don't Allow. The denied state offers another way when there is one (pick from Photos instead of the camera, type instead of speak) and Open Settings.
+- Limited: Photos "Limit Access" (selected photos only), approximate location. The feature works with what it has and offers to add more photos.
+- Revoked: allowed before, then turned off in Settings. The next time the feature opens it shows the denied state directly, with no alert, since iOS won't ask again. Draw where the person meets it, not only the first-run path.
+- Restricted: blocked by Screen Time or a device profile. Say it is unavailable, with no Open Settings.
+- Back from Settings: access now allowed, and the feature picks up where it was with no extra tap.
+- Save to Photos: saving or exporting a result needs its own add-only access; draw saved and denied.
+- Notifications off: a reminder or a "notify me when done" toggle shows that they are off, with Open Settings.
+- Android: denied once (the next tap on the action opens the system alert again) and denied for good (the blocked modal with Open Settings) are two cases.
+
+Content and input:
+- Empty on first use (no scans, no history yet): one line, art and the main action.
+- Nothing in the photo library, no results, very long text or names.
+- Invalid or missing input: inline error at the field (DR-059), and the main action disabled while required fields are empty.
+
+Device:
+- Storage full when saving, exporting or downloading.
+- Interrupted (a call, the app sent to the background, the screen locked) during processing or editing: the draft or the job is kept on return.
+
+Evidence, 2026-11-30, from Mobbin iOS screens: limit and rewarded ad (Forest "watch up to 3 ads daily", Brainly "10 of 10 free" with a meter, Fuse "5 free remaining" before the wall, Deepstash "0 tokens left"), processing (TikTok inline "Couldn't generate", Saturn "try again in a few minutes", Instacart and Google Arts & Culture rejecting the input and asking for a new photo), purchase (Upwork restored, foodpanda inline payment failure with the plan kept), permissions (the iOS Photos alert with Limit Access; Booking, Bird and PlayStation pairing the denied camera with manual entry). Mobbin holds few small IAA apps, so when the designer shares the team's past app files, add the cases they show here and log where each came from.

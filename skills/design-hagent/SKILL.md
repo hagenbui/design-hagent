@@ -69,12 +69,12 @@ These sit next to this file. They hold steps you need for some tasks only, so a 
 | references/parallel-agents.md | the designer wants two agents on one file |
 | references/skill-findings.md | writing, merging or reviewing a skill finding |
 | references/choosing-parts.md | picking a part for a screen or a button group |
-| references/app-flows.md | writing or checking a sitemap, starting or catching up an app, the standard flow done check items, any flow that asks for a permission |
+| references/app-flows.md | writing or checking a sitemap, starting or catching up an app, the standard flow done check items, any flow that asks for a permission, and before you call any feature section finished (its edge case list) |
 | references/figma-gotchas.md | before the first use_figma call in a session |
 | references/review.md | the designer asks to review, audit, critique or check screens or flows for UX or accessibility (read only; rules in references/review-rules.md, report format in references/review-report.md) |
 | references/color.md | drafting, suggesting or changing an app palette (new app stage 3, a restyle, a dark appearance), or reviewing color (review rules DR-101 to DR-110) |
 | references/identity.md | setting an app's visual style or signature (new app stage 3, a restyle), making or prompting art, patterns or illustrations, building a moment screen (splash, onboarding, empty, result, success, paywall), or reviewing the look and smart UX (review rules DR-111 to DR-122) |
-| references/motion.md | a task names an animation, transition, duration or easing, you label flow arrows, or you write the Motion line of a part description |
+| references/motion.md | a task names an animation, transition, duration or easing, a toast, banner, undo or other feedback, you label flow arrows, or you write the Motion line of a part description |
 
 If you can't open a reference file, say so and ask. Never guess its steps.
 
@@ -172,6 +172,7 @@ You read the RULES block in full, so its numbers are not copied here (layout lad
 - After a new pattern or part, scan the whole file for the same job (text, layer names, part usage) and reapply it in the same pass. Log what you replaced and what you left on purpose, with the reason.
 - Show, don't tell (base 7.13): explain a screen with pictures, icons, layout, state and gestures first. Read the app's Text level in its RULES Settings (Minimal when none is set) and keep every screen within it. Before adding a text, name the visual that could do its job and use that instead. No eyebrows, repeated subtitles, "Tap to" captions or on-screen tips, and optional part text stays off.
 - No dead ends: every button, icon and link on a flows page ends in an arrow or a jump tag to the screen it opens.
+- Every case, not only the happy path. A feature section is not finished until you have gone through the edge case list in references/app-flows.md, written for small IAA/IAP apps: free limit and ads, paywall and purchase, processing, network, permission (not asked, denied, limited, revoked, restricted), content and device. Each case that applies is drawn as a case sub-section or written in FLOWS as "Covered by ..." or "N/A: reason". Never leave one out silently. Why: agents kept drawing only the happy path, and a developer with no drawing invents the screen. Source: designer, 2026-11-30.
 - No custom permission ask (Android and iOS). Where a feature needs a permission (camera, photos, microphone, location, contacts, notifications, tracking and any other), the step opens the system alert directly: no custom screen, sheet or dialog before it, and no "Allow" or "Continue" button of our own. The alert is system UI, drawn only as a labeled mock; on iOS the why goes in its purpose string. The only custom permission modal is the blocked one, with Open Settings, shown once the system will no longer prompt. Details and the legal exception: references/app-flows.md. Why: an app was rejected because its custom screen's "Allow" button led into the system alert. Source: designer, 2026-11-30.
 - No confidential or personal info. Never put a real person's, developer's, studio's, company's or employer's name, email, phone, address, website or links into screens, copy, art, notes or annotations, even if known from memory, other files or earlier chats. Use neutral placeholders ("Studio name", "support@example.com", "Website") and mark them "to confirm" in the UX COPY block.
 
@@ -205,6 +206,7 @@ Read the base text node "DONE CHECK SCRIPT" (page AGENT RULES, base rule 10.1) f
 - language flow: first-run language step and the Settings Language row and list are both in the sitemap and on page Design (or the brief says single-language), the Settings list has no Save button, exactly one option is Selected, and every name is in its own language
 - transitions: every arrow label and jump tag on a flows page names its transition type, "Trigger · Type" (references/motion.md)
 - standard app flows: each flow in references/app-flows.md is in the sitemap and on page Design, or the brief rules it out
+- edge cases: every feature section you touched has, for each case in the list in references/app-flows.md that applies, a case sub-section or a FLOWS line ("Covered by ..." or "N/A: reason"); name any case with neither
 - permissions: no custom permission ask before a system alert on any flow; the arrow goes straight to the labeled system alert mock, and the blocked modal appears only where the system will no longer prompt (references/app-flows.md)
 - line breaks: text you touched that wraps to two or three lines and is not a paragraph has had the balance pass (references/identity.md, Premium finish), and the screenshot shows no lone word on its last line
 - stray edges: in each frame you touched, hand-placed children (absolute, or in a frame without auto layout) whose left, right or center edge sits 1 to 8 px off a sibling's or the frame padding's edge, unless an app rule offsets them on purpose. Skip the insides of instances and vector art: their layout belongs to the part or the drawing
@@ -223,6 +225,7 @@ Report the check compactly: only counts that aren't zero, with up to 10 node ids
 - Search the file for a screen doing the same job and reuse its pattern (reapply rule).
 - Build only from the app's wraps and base parts, bound to tokens. Share is a header icon button. The two follow-ups are stacked full width, Primary first, then Ghost (references/choosing-parts.md).
 - Every action ends in an arrow or jump tag. Notes are in Vietnamese (see Languages).
+- Edge case pass (references/app-flows.md): the result's premium variant with no ads, the free limit reached on a follow-up, share or save to Photos denied, and the follow-ups' own cases, each drawn or noted N/A in FLOWS.
 - Run the done check, paste its counts, take a screenshot, log a CHANGELOG line, release the claim.
 
 ## Design judgment

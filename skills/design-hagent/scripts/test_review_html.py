@@ -131,6 +131,28 @@ class ReviewHtmlTest(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.run_review(d, 'a')
 
+    def test_card_dot_and_box_share_an_id_for_hover_and_click(self):
+        out, html = self.run_review(review('2026-11-01', [issue('DR-001', '1:5'), issue('DR-002', '1:6')]), 'a')
+        for n in ('1', '2'):
+            self.assertEqual(html.count('data-i="%s"' % n), 3)  # box, dot and card
+        self.assertIn('mouseenter', html)
+        self.assertIn("classList.toggle('sel'", html)
+
+    def test_screens_with_a_group_get_one_heading_per_group(self):
+        d = review('2026-11-01', [issue('DR-001', '1:5')], screens=('1:1', '1:2', '1:3'))
+        d['screens'][1]['group'] = d['screens'][2]['group'] = 'Suggested direction'
+        d['screens'][1]['intro'] = 'Why <this>'
+        out, html = self.run_review(d, 'a')
+        self.assertEqual(html.count('class="group"'), 1)
+        self.assertIn('Why &lt;this&gt;', html)
+        self.assertNotIn('screen wide', html)  # portrait screens keep the side by side layout
+
+    def test_landscape_images_use_the_full_width(self):
+        d = review('2026-11-01', [issue('DR-001', '1:5')])
+        d['screens'][0]['size'] = [1536, 1024]
+        out, html = self.run_review(d, 'a')
+        self.assertEqual(html.count('class="screen wide"'), 1)
+
 
 if __name__ == '__main__':
     unittest.main()

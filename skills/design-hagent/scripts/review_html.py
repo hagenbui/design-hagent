@@ -37,9 +37,19 @@ main{padding:16px 24px;display:grid;gap:16px}
 ol{margin:0;padding:0;list-style:none;display:grid;gap:10px;align-content:start}li{border-left:4px solid var(--c,#ccc);padding:4px 10px}
 li.solved{color:#555}.n{font-weight:700}.tag{font-size:12px;border-radius:4px;padding:1px 6px;margin-left:6px;background:#eee}
 .tag.new{background:#fde7c8}.tag.solved{background:#d6f2e1}dl{margin:4px 0 0;display:grid;grid-template-columns:auto 1fr;gap:0 8px}dt{color:#666}dd{margin:0}
-.hide{display:none!important}"""
+.hide{display:none!important}
+.screen.wide{grid-template-columns:1fr}.screen.wide .shot{max-width:1100px}.group{margin:16px 0 0;font-size:18px}.intro{grid-column:1/-1;margin:0;color:#444}
+.dot,li[data-i]{cursor:pointer}.box.hl,.box.sel{border-width:3px;background:color-mix(in srgb,var(--c) 18%,transparent)}
+.dot.hl,.dot.sel{transform:translate(-50%,-50%) scale(1.35);z-index:2}li.hl{background:#f3f3f0}li.sel{background:#fff4e5}"""
 JS = """document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));
-const f=c.dataset.f;document.querySelectorAll('[data-s]').forEach(e=>e.classList.toggle('hide',f!=='all'&&e.dataset.s!==f));});"""
+const f=c.dataset.f;document.querySelectorAll('[data-s]').forEach(e=>e.classList.toggle('hide',f!=='all'&&e.dataset.s!==f));});
+const same=n=>document.querySelectorAll('[data-i="'+n+'"]');
+document.querySelectorAll('li[data-i],.dot[data-i]').forEach(e=>{const n=e.dataset.i;
+e.addEventListener('mouseenter',()=>same(n).forEach(x=>x.classList.add('hl')));
+e.addEventListener('mouseleave',()=>same(n).forEach(x=>x.classList.remove('hl')));
+e.addEventListener('click',()=>{const on=!e.classList.contains('sel');document.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));
+same(n).forEach(x=>x.classList.toggle('sel',on));if(on){const t=e.tagName==='LI'?document.querySelector('.box[data-i="'+n+'"],.dot[data-i="'+n+'"]'):document.querySelector('li[data-i="'+n+'"]');
+t&&t.scrollIntoView({block:'nearest',behavior:'smooth'});}});});"""
 
 
 def key(i):
@@ -160,10 +170,19 @@ def render(d, data, screens, t):
         W, H = s['size']
         return x / W * 100, y / H * 100, w / W * 100, hh / H * 100
 
+    uids = {id(i): 's%d' % n for n, i in enumerate(solved, 1)}  # solved items get their own ids next to the issue numbers
+    group = None
     for s in d['screens']:
         mine = [i for i in issues if i['screen'] == s['id']]
         fixed = [i for i in solved if i['screen'] == s['id']]
-        h.append('<section class="screen"><h2>%s</h2><div class="shot">' % e(s.get('name', s['id'])))
+        if s.get('group') and s['group'] != group:
+            h.append('<h2 class="group">%s</h2>' % e(s['group']))
+        group = s.get('group')
+        wide = ' wide' if s['size'][0] > s['size'][1] else ''  # boards and mockups: image across, issues below
+        h.append('<section class="screen%s"><h2>%s</h2>' % (wide, e(s.get('name', s['id']))))
+        if s.get('intro'):
+            h.append('<p class="intro">%s</p>' % e(s['intro']))
+        h.append('<div class="shot">')
         if 'sheet' in s:
             sh = d['_sheets'][s['sheet']]
             (SW, SH), (W, H), (ax, ay) = sh['size'], s['size'], s['at']
@@ -181,17 +200,18 @@ def render(d, data, screens, t):
             x, y, w, hh = pos(i, s)
             cls = 'solved' if i['status'] == 'solved' else e(i.get('severity', 'UX'))
             label = '✓' if i['status'] == 'solved' else i['n']
+            uid = uids.get(id(i), i.get('n'))
             if w and hh:
-                h.append('<div class="box %s" data-s="%s" style="left:%.2f%%;top:%.2f%%;width:%.2f%%;height:%.2f%%"></div>' % (cls, i['status'], x, y, w, hh))
-            h.append('<div class="dot %s" data-s="%s" style="left:%.2f%%;top:%.2f%%">%s</div>' % (cls, i['status'], x, y, label))
+                h.append('<div class="box %s" data-s="%s" data-i="%s" style="left:%.2f%%;top:%.2f%%;width:%.2f%%;height:%.2f%%"></div>' % (cls, i['status'], uid, x, y, w, hh))
+            h.append('<div class="dot %s" data-s="%s" data-i="%s" style="left:%.2f%%;top:%.2f%%">%s</div>' % (cls, i['status'], uid, x, y, label))
         h.append('</div><ol>')
         for i in mine + fixed:
             st = i['status']
             sevcls = 'solved' if st == 'solved' else e(i.get('severity', 'UX'))
             num = '✓' if st == 'solved' else '%d' % i['n']
             rows = ''.join('<dt>%s</dt><dd>%s</dd>' % (t[k], e(str(i[f]))) for k, f in (('ev', 'evidence'), ('imp', 'impact'), ('fix', 'fix'), ('conf', 'confidence')) if i.get(f))
-            h.append('<li class="%s" data-s="%s"><span class="n">%s</span> %s <b>%s</b> %s<span class="tag %s">%s</span><dl>%s</dl></li>'
-                     % (sevcls, st, num, e(i.get('severity', '')), e(i['rule']), e(i.get('title', '')), st, e(t[st]), rows))
+            h.append('<li class="%s" data-s="%s" data-i="%s"><span class="n">%s</span> %s <b>%s</b> %s<span class="tag %s">%s</span><dl>%s</dl></li>'
+                     % (sevcls, st, uids.get(id(i), i.get('n')), num, e(i.get('severity', '')), e(i['rule']), e(i.get('title', '')), st, e(t[st]), rows))
         if not mine and not fixed:
             h.append('<li data-s="none" style="border:0">%s</li>' % e(t['none']))
         h.append('</ol></section>')

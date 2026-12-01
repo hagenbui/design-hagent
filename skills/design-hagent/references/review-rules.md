@@ -64,6 +64,7 @@ A rule in the file's RULES block wins over these. Check platform rules (iOS only
 - **DR-056 Honest progress** (judge, screen). A percentage bar only when completion can be estimated; otherwise a spinner. Source: apple-progress-indicators.
 - **DR-057 Cancel long waits** (judge, screen). A long task can be stopped, with its result explained. Except: tasks that can't stop explain why. Source: apple-progress-indicators.
 - **DR-058 Done feedback** (judge, screen). Save, apply and finish show a visible result. Except: an obvious result needs no extra toast. Source: apple-feedback.
+- **DR-124 Cases drawn** (judge, flow). Added in skill 3.2 (draft). Each feature shows the cases from the edge case list in references/app-flows.md (written for small IAA/IAP apps) that apply to it: free limit reached, rewarded ad not available and the premium variant where it has limits or ads; prices failed to load, purchase failed, restore and subscription ended on each paywall; failed and rejected input for processing steps; offline for steps that load or send; denied, limited, revoked and restricted access for each permission it uses; empty and invalid input. A case noted in the FLOWS block as "Covered by ..." or "N/A: reason" passes. Report each missing case by name, under the step it branches from. Severity: P1 for a missing denied or revoked state, a missing offline state on a step that needs the network, a limit with no way to continue, or a paywall with no failed-price, failed-purchase or restore state; P2 for the rest. Except: a PDF or image with no FLOWS block makes an unlisted case "cần kiểm tra", not fail. Sources: references/app-flows.md (Edge cases), apple-privacy.
 
 ## Errors
 
@@ -85,11 +86,12 @@ A rule in the file's RULES block wins over these. Check platform rules (iOS only
 
 ## Onboarding
 
-- **DR-071 Short and skippable** (judge, flow). The intro teaches only what matters and can be skipped. Except: safety steps. Source: apple-onboarding.
+- **DR-071 Short intro** (judge, flow). The intro teaches only what matters. It has no Skip on purpose (the base onboarding template has none), so a missing Skip is never a finding, not even as "Góp ý UX". Changed in skill 3.2 (draft): was "Short and skippable". Except: safety steps. Sources: apple-onboarding; designer, 2026-12-01.
+- **DR-125 Onboarding order** (judge, screen). Added in skill 3.2 (draft). A no-ads onboarding step follows the base template, top to bottom: hero art, title, subtitle, pager, then the Next button last. Fail when the order differs, most often a pager under the button. Always flag it, and mark the issue "monetize intended possible" (put the mark in its title): a team may move the pager or button on purpose for monetization, so the designer confirms before it is fixed. Except: an onboarding variant with an ad slot, which follows its own template; until that template is in this file, "cần kiểm tra". Why: every app's onboarding reads the same way and the button stays the last thing in the thumb zone. Source: designer, 2026-12-01.
 - **DR-072 Help in context** (judge, screen). Tips appear at the feature, when needed. Source: apple-onboarding.
 - **DR-073 Learn by doing** (judge, screen). New gestures are taught with a safe try. Source: apple-onboarding.
 - **DR-074 Setup later** (judge, flow). Setup that isn't needed for first use doesn't delay it. Source: apple-onboarding.
-- **DR-075 Value before asking** (judge, flow). Rating asks and paywalls come after people have seen the value. Except: apps that are paid by nature. Source: apple-onboarding. Matches the rate app rule in references/app-flows.md.
+- **DR-075 Value before asking** (judge, flow). Rating asks and paywalls come after people have seen the value. Except: apps that are paid by nature. Source: apple-onboarding. Matches the rate app rule in references/app-flows.md. A rate ask before the store review prompt ("Enjoying [app]?", a star sheet) is the team's chosen pattern: flag it and mark the issue "monetize intended possible" (put the mark in its title), never fail it as a store policy breach. Changed in skill 3.2 (draft). Source: designer, 2026-12-01.
 
 ## Privacy
 
@@ -167,7 +169,7 @@ Report these as "Góp ý UX" until the designer approves them into a RULES block
 - **H-02 Search screen.** Bottom nav hidden. States drawn: idle, typing, results, no results. No clear icon before text is typed.
 - **H-03 Paywall focus.** Pricing plans are the focal point. Benefits stay smaller and quieter.
 - **H-04 Three type sizes.** Most screens use three type sizes or fewer.
-- **H-05 Onboarding shape.** 3 to 4 steps, an art area, a title and a subtitle only, Skip and Next.
+- **H-05 Onboarding shape.** 3 to 4 steps, an art area, a title and a subtitle only, and Next. The order and the missing Skip are approved rules now (DR-071, DR-125); only the step count and the text count stay candidates.
 - **H-06 Minimal splash.** Logo, app name, one short line, a loading line. No other controls.
 - **H-07 Ads fit in.** Ads (banner, native small, medium, large, square, interstitial) use the system's spacing and radius and never push the main task out of view.
 

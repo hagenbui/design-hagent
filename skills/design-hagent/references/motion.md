@@ -1,6 +1,6 @@
 # Motion
 
-Part of the design-hagent skill. Read when a task names an animation, a transition, a duration or an easing, when you label flow arrows, or when you write the Motion line of a part description. SKILL.md still applies.
+Part of the design-hagent skill. Read when a task names an animation, a transition, a duration or an easing, a toast, banner, undo or other feedback, when you label flow arrows, or when you write the Motion line of a part description. SKILL.md still applies.
 
 ## Where the values live
 
@@ -45,6 +45,32 @@ Prefer the iOS and Android system transitions. Motion tokens are for custom moti
 - Gestures follow the finger from the first frame and keep momentum on release; reversible swipe actions may fire mid-swipe, destructive ones only on release; sheets and popovers grow from the element that opened them. (references/identity.md, "Premium finish")
 - Waits: under 1 s nothing, 1 to 10 s a looping spinner or skeleton (linear), over 10 s progress and a Cancel. (NN/g response times)
 
+## Feedback surfaces (draft, pending in the base)
+
+Pick the surface by how much it matters and whether the person has to act. One result gets one surface, never a toast and a dialog for the same thing.
+
+| Surface | Use for | Stays |
+|---|---|---|
+| Inline | field errors and validation, a row's or card's own state (Saved, Failed, Retry), next to what it is about | until fixed or replaced |
+| Toast | a short, non-blocking result of what the person just did ("Saved", "Moved to Trash"), one line and at most one action | auto-dismisses, see below |
+| Banner | a state of the screen or app that lasts (offline, sync paused, trial ends soon) | until resolved or dismissed, never auto-dismisses |
+| Dialog | a decision the person must make before going on, or an action that cannot be undone | until answered |
+| Result screen | the end of a main task (purchase, onboarding done, a scan result); often the app's authored motion moment | until the person moves on |
+
+Toasts:
+- Duration (approved by the designer 2026-11-28): about 4 s for text only, at least 10 s with an action. With a screen reader on, a toast with an action stays until dismissed, since the person may not reach it in time.
+- One at a time: a new toast replaces the current one, no stacking.
+- Placement: above bottom navigation, the keyboard and the keyboard-safe primary action; it never covers the control that triggered it or the item it is about.
+- Motion: enters with duration-sm and easing-enter, leaves with easing-exit; with Reduce Motion it fades. The screen reader announces it without moving focus.
+- Never for an error the person has to fix (inline), never for something critical or lasting (banner or dialog), never the only record of something important. No toast when the result is already visible on screen (review DR-058).
+- Copy names the result in a few words, and the action is a verb ("Undo", "View"), never "OK" or "Dismiss".
+
+Undo over confirm:
+- A reversible destructive action (delete, archive, remove from a list) happens at once: the item leaves visibly and a toast offers Undo, which puts it back in the same place. No "Are you sure?" dialog.
+- A confirm dialog only for what cannot be undone (permanent delete, cancel a subscription, send, pay); its button names the action ("Delete forever"), and a warning haptic comes before it.
+
+On flows, name the feedback after the transition, as "Trigger · Type · Feedback" (for example "Delete · None · Toast with Undo", "Save · None · Inline Saved", "Done · Push · Success haptic"). A part that shows feedback says which surface in its Motion line.
+
 ## Building motion in Figma
 
 - Load the figma-use-motion skill before any keyframe or animation style work. Motion and custom animation styles were available in the base file on 2026-11-24; if a call says "not a supported API", stop and tell the designer, never fall back silently.
@@ -52,4 +78,4 @@ Prefer the iOS and Android system transitions. Motion tokens are for custom moti
 - Keyframes go on children, never on a top-level frame. A screenshot shows only the resting state; exporting video is slow, so check timing by reading the keyframes unless the designer asks for a video.
 - Motion follows the Approval loop like any token, style or rule.
 
-Sources: Material 3 motion specs (m3.material.io/styles/motion/overview/specs), Material 3 easing and duration tokens, Apple HIG Motion (developer.apple.com/design/human-interface-guidelines/motion), Apple HIG Playing haptics (developer.apple.com/design/human-interface-guidelines/playing-haptics), Rauno Freiberg "Invisible Details of Interaction Design" (rauno.me/craft/interaction-design), NN/g response time limits.
+Sources: Material 3 motion specs (m3.material.io/styles/motion/overview/specs), Material 3 easing and duration tokens, Apple HIG Motion (developer.apple.com/design/human-interface-guidelines/motion), Apple HIG Playing haptics (developer.apple.com/design/human-interface-guidelines/playing-haptics), Rauno Freiberg "Invisible Details of Interaction Design" (rauno.me/craft/interaction-design), NN/g response time limits, Material 3 snackbar guidelines (m3.material.io/components/snackbar), Apple HIG Undo and redo, NN/g on confirmation dialogs and undo. Feedback surfaces drafted 2026-11-28 from the designer's request.
