@@ -29,6 +29,7 @@ A rule in the file's RULES block wins over these. Check platform rules (iOS only
 - **DR-027 Readable weight** (judge, screen). Thin type at small sizes hurts legibility; judge with size and background. Except: a brand font is not a defect by itself. Source: apple-typography.
 - **DR-028 Type hierarchy** (judge, screen). Size, weight and color separate headings, content and support text. Except: no universal scale. Source: apple-typography.
 - **DR-029 Purposeful typefaces** (judge, screen). Each typeface has a role. Except: no hard maximum. Source: apple-typography.
+- **DR-126 No typed separators** (measure, screen). Added in skill 3.2 (draft). A line of short values is a row of separate text items with a vector dot separator filled with the secondary foreground token, not one text node with "·", "|" or "•" typed in, and no opacity on the dot. Fail a typed separator, a dot left at the start or end, or a dot made faint with opacity. Severity: P3. Except: a PDF or image with no layer data makes it "cần kiểm tra". Why: per item hide, truncate and style. Source: designer, 2026-12-03.
 - **DR-030 Keep important text** (judge, screen). Long labels and large-text versions stay understandable; check clipping. Except: ellipsis is fine when the full text is reachable. Source: apple-typography.
 
 ## Color
