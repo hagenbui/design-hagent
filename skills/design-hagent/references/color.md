@@ -99,8 +99,8 @@ Notes: as an icon, line or badge edge on the light background, five accents are 
 ## Suggesting a palette (stage 3)
 
 1. Read the BRIEF: audience, mood words, brand colors already fixed, platforms, whether there is a dark appearance, and IAA/IAP. Ask for what is missing. Never invent a brand color.
-2. Propose two or three options: a recipe above, a Wada starter palette, another Wada combination turned into roles, or the brand's own color run through the ramp steps. Say in one line why each fits the brief.
-3. For each, draw one style tile on page Design: a sample screen (header, list, primary button, a badge, an error field), the ramps, and the dark version if the app has one.
+2. Propose two or three options (in new app stage 3, one per direction: references/new-app.md, "Stage 3: Visual exploration"): a recipe above, a Wada starter palette, another Wada combination turned into roles, or the brand's own color run through the ramp steps. Say in one line why each fits the brief.
+3. For each, draw one style tile on page Design (in stage 3, the direction's own tile): a sample screen (header, list, primary button, a badge, an error field), the ramps, and the dark version if the app has one.
 4. Add a contrast table under the tile: each text, icon and control pair with its ratio, light and dark. Fails are fixed before showing, or flagged.
 5. After the designer picks, write the values into App Color and the rule "Color: <recipe or source>, why: <reason>" through the Approval loop. Then run the done check and offer the color review.
 

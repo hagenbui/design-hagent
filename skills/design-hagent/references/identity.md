@@ -1,6 +1,6 @@
 # Distinctive look and smart UX
 
-Part of the design-hagent skill. Read when you set an app's visual style (new app stage 3, a restyle), make or prompt art, patterns or illustrations, build a moment screen (splash, onboarding, empty, result, success, paywall), or review the look (references/review-rules.md, group "Distinctive look and smart UX"). SKILL.md still applies; color has its own file, references/color.md.
+Part of the design-hagent skill. Read when you set an app's visual style (new app stage 3, a restyle), choose a typeface, make or prompt art, patterns or illustrations, build a moment screen (splash, onboarding, empty, result, success, paywall), or review the look (references/review-rules.md, group "Distinctive look and smart UX"). SKILL.md still applies; color has its own file, references/color.md.
 
 An app built only from defaults looks machine-made: it could be any app with the logo covered. Each app needs a few signature choices, made once, written as rules, and repeated on every screen, plus UX that thinks for the user so screens need fewer words.
 
@@ -33,7 +33,7 @@ Count these on a screen. Each one is fine alone when an app rule chose it on pur
 Derive it from the BRIEF: three mood words, the audience, and one object from the app's domain (a palm line, a dumbbell plate, a recipe card, a star chart). The domain object is the seed of the motif, so the look belongs to this app only. Write each choice as one rule with its Why.
 
 - **Mood words are concrete.** Name things you could photograph or touch ("worn paper, ink, night sky", "chalk, rubber floor, stopwatch"). "Clean, modern, simple, premium" are not mood words: they produce the most average screen. If the brief only has those, ask the designer for concrete ones.
-- **Obvious first, then away from it.** Before drafting options, write in one line the direction any generator would pick for this brief (for a meditation app: soft purple gradient, floating blobs, rounded white cards). Then build each option away from it. Show that line on the style tile as "Avoided", so the designer sees what was rejected.
+- **Obvious first, then away from it.** Before drafting directions, write in one line the direction any generator would pick for this brief (for a meditation app: soft purple gradient, floating blobs, rounded white cards). Then build each direction away from it. Show that line on the style tile as "Avoided", so the designer sees what was rejected.
 - **A mascot comes from the domain.** A generic cute character is no signature, since many apps have one. If the app has a mascot, derive it from the domain object and the illustration style, and only with the designer's OK.
 
 | Element | Decide | Example |
@@ -46,7 +46,16 @@ Derive it from the BRIEF: three mood words, the audience, and one object from th
 | Signature moment | the one screen people remember (peak-end): result, streak, reading, finished workout | "Result card with motif frame, made to be shared" |
 | Motion | one character for transitions and feedback, and one authored moment rather than the same entrance everywhere (references/motion.md) | "Quick, slight overshoot on success; result card reveal is the moment" |
 
-Show the kit on the style tile next to the palette: a moment screen and a functional screen, so the designer sees both levels.
+Show the kit on the style tile next to the palette: a moment screen and a functional screen, so the designer sees both levels (references/new-app.md, "Stage 3: Visual exploration", step 4).
+
+## Choosing typefaces (stage 3)
+
+The typeface does more for the look than any other single choice, and the base's Inter is a placeholder. Choose one pairing per direction, and once approved write it as a style rule with its Why, source and license.
+- **Languages first.** The face needs every glyph of every language in the brief, at every weight used. Vietnamese needs stacked diacritics (ầ, ặ, ữ, ở, Đ), which many display faces lack or draw clipped; set a test line such as "Đặt lịch, Hướng dẫn, Ưu đãi" in each weight and check the marks clear the line above at the app's line heights. Thai, Arabic, Devanagari and CJK need a family with a matching script companion (such as Noto) or the platform face. A face that fails a brief language is out, however good it looks.
+- **Platform or custom.** The platform face (SF Pro on iOS, Roboto on Android) is native, free and safe for body and controls. A custom face carries the signature. Use at most two families: one custom family for everything, or a display face for moment screens plus a neutral body face.
+- **Pairing.** Contrast on one clear axis: a serif or characterful display over a neutral sans body, or one family at two clearly different weights or widths. Two similar sans faces read as a mistake. Display type stays on moment screens (Display type, above).
+- **Readability.** Body set at the base text sizes (7.11 table) with an open x-height; check a title and a body line at the largest accessibility text size. If the app shows times, prices or counters, the face needs tabular figures (Premium finish).
+- **License and source.** Prefer open faces (Google Fonts, OFL) or one the brand owns. Note the source and license in the rule, since developers must bundle the font in the app; a commercial face needs the designer's OK and an app embedding license. The face must be available in Figma for the whole team (a font installed only on your machine is not). Changing the font variables: references/wraps.md, gotcha.
 
 ## Loud and quiet screens
 

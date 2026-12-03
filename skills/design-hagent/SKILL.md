@@ -75,7 +75,7 @@ These sit next to this file. They hold steps you need for some tasks only, so a 
 | references/figma-gotchas.md | before the first use_figma call in a session |
 | references/review.md | the designer asks to review, audit, critique or check screens or flows for UX or accessibility (read only; rules in references/review-rules.md, report format in references/review-report.md) |
 | references/color.md | drafting, suggesting or changing an app palette (new app stage 3, a restyle, a dark appearance), or reviewing color (review rules DR-101 to DR-110) |
-| references/identity.md | setting an app's visual style or signature (new app stage 3, a restyle), making or prompting art, patterns or illustrations, building a moment screen (splash, onboarding, empty, result, success, paywall), or reviewing the look and smart UX (review rules DR-111 to DR-122) |
+| references/identity.md | setting an app's visual style or signature (new app stage 3, a restyle), choosing a typeface, making or prompting art, patterns or illustrations, building a moment screen (splash, onboarding, empty, result, success, paywall), or reviewing the look and smart UX (review rules DR-111 to DR-122) |
 | references/motion.md | a task names an animation, transition, duration or easing, a toast, banner, undo or other feedback, you label flow arrows, or you write the Motion line of a part description |
 
 If you can't open a reference file, say so and ask. Never guess its steps.
@@ -244,8 +244,8 @@ For IAA/IAP apps, think about where ads and upsells fire: native ad between cont
 
 - Always make images (illustrations, icons as art, photos, backgrounds, style tile art) with the OpenAI image generation connector. Write the prompt in English.
 - If that connector isn't available in this session, fails, or can't make what's needed (size, transparency, format), stop and ask the designer first. Say why it can't be used and which other way you would use (for example Figma's generate_image, a vector illustration, or a placeholder). Never switch to another image tool on your own.
-- Every image prompt starts with the app's approved style prompt block, unchanged, so all art shares one style (references/identity.md, "Making art consistent"). No block yet: draft one with the signature kit and get it approved before making art.
-- Until art is approved, use the Illustration text box (references/new-app.md, stage 4).
+- Every image prompt starts with the app's approved style prompt block, unchanged, so all art shares one style (references/identity.md, "Making art consistent"). No block yet: draft one with the signature kit and get it approved before making art. The one exception is stage 3 style tiles: at most one image per direction, on the tile's moment screen only, made with that direction's draft block and labeled "Draft art", never placed on an app screen and remade with the approved block once a direction is approved (references/new-app.md, "Stage 3: Visual exploration").
+- Until art is approved, use the Illustration text box (references/new-app.md, stage 4), except the one Draft art image per stage 3 tile.
 
 ## Figma gotchas
 
