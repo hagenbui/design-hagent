@@ -15,7 +15,7 @@ This repo is public. The easiest install is the combined marketplace [hagenbui/h
 ## Update
 
 1. Edit `skills/design-hagent/SKILL.md`, bump its version line, add a line under Versions, and commit.
-2. Update the flow page `docs/skill-flow.html` so it matches the new skill: the version and date in the title strip and `SKILL`, and any step whose reads, actions, writes, stops or source changed. Republish it to the artifact "Skill design flow" (https://claude.ai/artifact/6rWUP8j9ZbCA9ZbT7F2sCZ, replaced the old one on 2026-11-28) and commit the file with the skill change. If nothing in the flow changed, still update the version and date.
+2. Update the flow page `docs/skill-flow.html` so it matches the new skill: the version and date in the title strip and `SKILL`, and any step whose reads, actions, writes, stops or source changed. Republish it to the artifact "Skill design flow" (https://claude.ai/artifact/9P4QvSaYwYxN1byqzsm8Hg) and commit the file with the skill change. If nothing in the flow changed, still update the version and date.
 3. Push. Plugin installs pick it up on their next sync or session start.
 
 ## Versions
