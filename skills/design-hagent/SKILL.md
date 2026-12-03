@@ -246,6 +246,7 @@ For IAA/IAP apps, think about where ads and upsells fire: native ad between cont
 - If that connector isn't available in this session, fails, or can't make what's needed (size, transparency, format), stop and ask the designer first. Say why it can't be used and which other way you would use (for example Figma's generate_image, a vector illustration, or a placeholder). Never switch to another image tool on your own.
 - Every image prompt starts with the app's approved style prompt block, unchanged, so all art shares one style (references/identity.md, "Making art consistent"). No block yet: draft one with the signature kit and get it approved before making art. The one exception is stage 3 style tiles: at most one image per direction, on the tile's moment screen only, made with that direction's draft block and labeled "Draft art", never placed on an app screen and remade with the approved block once a direction is approved (references/new-app.md, "Stage 3: Visual exploration").
 - Until art is approved, use the Illustration text box (references/new-app.md, stage 4), except the one Draft art image per stage 3 tile.
+- Screenshots of other apps on the stage 3 page Market scan are reference, not art: they are downloaded from Mobbin or store listings, not generated, and never go on screens or parts (references/new-app.md, "3a. Market scan").
 
 ## Figma gotchas
 

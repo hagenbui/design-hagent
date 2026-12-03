@@ -33,7 +33,7 @@ Count these on a screen. Each one is fine alone when an app rule chose it on pur
 Derive it from the BRIEF: three mood words, the audience, and one object from the app's domain (a palm line, a dumbbell plate, a recipe card, a star chart). The domain object is the seed of the motif, so the look belongs to this app only. Write each choice as one rule with its Why.
 
 - **Mood words are concrete.** Name things you could photograph or touch ("worn paper, ink, night sky", "chalk, rubber floor, stopwatch"). "Clean, modern, simple, premium" are not mood words: they produce the most average screen. If the brief only has those, ask the designer for concrete ones.
-- **Obvious first, then away from it.** Before drafting directions, write in one line the direction any generator would pick for this brief (for a meditation app: soft purple gradient, floating blobs, rounded white cards). Then build each direction away from it. Show that line on the style tile as "Avoided", so the designer sees what was rejected.
+- **Obvious first, then away from it.** Before drafting directions, write in one line the direction any generator would pick for this brief (for a meditation app: soft purple gradient, floating blobs, rounded white cards). In new app stage 3 take it from the market scan: the look most apps in the category share (references/new-app.md, "3a. Market scan"). Keep the category's conventions that users expect (navigation, where the main action sits); move the look away from the shared one. Show that line as "Avoided" above the style tiles, so the designer sees what was rejected.
 - **A mascot comes from the domain.** A generic cute character is no signature, since many apps have one. If the app has a mascot, derive it from the domain object and the illustration style, and only with the designer's OK.
 
 | Element | Decide | Example |
@@ -46,7 +46,7 @@ Derive it from the BRIEF: three mood words, the audience, and one object from th
 | Signature moment | the one screen people remember (peak-end): result, streak, reading, finished workout | "Result card with motif frame, made to be shared" |
 | Motion | one character for transitions and feedback, and one authored moment rather than the same entrance everywhere (references/motion.md) | "Quick, slight overshoot on success; result card reveal is the moment" |
 
-Show the kit on the style tile next to the palette: a moment screen and a functional screen, so the designer sees both levels (references/new-app.md, "Stage 3: Visual exploration", step 4).
+Show the kit on the style tile next to the palette: a moment screen and a functional screen, so the designer sees both levels (references/new-app.md, "Stage 3: Visual exploration", step 8).
 
 ## Choosing typefaces (stage 3)
 
