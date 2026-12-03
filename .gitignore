@@ -2,7 +2,3 @@
 Claude outputs/
 output/
 proposals/
-
-# hagent-built: prototype builds
-build/
-.hagent-built-publish
