@@ -1,0 +1,49 @@
+{
+	admin off
+	servers {
+		# Requests come through cloudflared via Docker's port proxy (a private address): only then is
+		# Cloudflare's CF-Connecting-IP taken as the client IP.
+		trusted_proxies static private_ranges
+		client_ip_headers CF-Connecting-IP
+	}
+}
+
+:8080 {
+	header -Server
+	header X-Robots-Tag "noindex, nofollow"
+
+	# Only Caddy itself may ask the gate (below); from outside it does not exist.
+	handle /admin/api/gate {
+		respond 404
+	}
+
+	handle /admin* {
+		request_body {
+			max_size 8KB
+		}
+		reverse_proxy proto-admin:8000 {
+			header_up X-Client-IP {client_ip}
+			header_up -CF-Connecting-IP
+		}
+	}
+
+	handle {
+		# Private prototypes open only with the admin's session; public ones for anyone with the link.
+		# The admin service decides per request and sends a visitor without access to the login.
+		forward_auth proto-admin:8000 {
+			uri /admin/api/gate
+		}
+		root * /srv/www
+		# private: Cloudflare's cache must never keep a copy of a private prototype's files
+		header Cache-Control "private, no-cache"
+		# Prototypes share the admin's origin, so their pages may load their own files but never reach
+		# anything else: no fetch or XHR (the admin API), no forms, no frames. The admin page refuses to
+		# be framed and opens in its own browsing context group (COOP), so a script here cannot touch it.
+		# (A sandbox would also isolate them, but it stops Cloudflare Access from sending its cookie.)
+		header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; connect-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"
+		@apk path *.apk
+		header @apk Content-Type application/vnd.android.package-archive
+		# No directory listing: a prototype is only found by its random folder name.
+		file_server
+	}
+}

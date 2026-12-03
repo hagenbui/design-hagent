@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Prototypes · admin</title>
+<link rel="stylesheet" href="app.css">
+<script src="qr.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main>
+  <form id="login" hidden>
+    <h1>Prototypes</h1>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <label>Authenticator code <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+    <button>Log in</button>
+    <p class="error" role="alert"></p>
+  </form>
+
+  <section id="admin" hidden>
+    <header>
+      <h1>Prototypes</h1>
+      <button id="logout" class="quiet">Log out</button>
+    </header>
+    <p class="error" role="alert"></p>
+    <p id="empty" hidden>Nothing published yet. Publish with <code>build.mjs &lt;flow&gt; --publish</code>.</p>
+    <ul id="list"></ul>
+  </section>
+</main>
+
+<template id="row">
+  <li class="proto">
+    <div class="head">
+      <input class="label" maxlength="80" aria-label="Label">
+      <span class="name"></span>
+      <select class="access" aria-label="Who can open it"><option value="private">Private: only you</option><option value="public">Public: anyone with the link</option></select>
+    </div>
+    <div class="links"><button class="share">Share</button> <a class="open" target="_blank" rel="noopener">Open</a> <a class="apk">APK</a></div>
+    <table>
+      <thead><tr><th>Version</th><th>Published</th><th>Size</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <button class="delete danger">Delete prototype</button>
+  </li>
+</template>
+
+<dialog id="share" aria-labelledby="share-title">
+  <form method="dialog">
+    <header>
+      <h2 id="share-title"></h2>
+      <button class="quiet close" value="close" aria-label="Close">×</button>
+    </header>
+    <fieldset class="seg">
+      <legend class="sr">What to share</legend>
+      <label><input type="radio" name="kind" value="web" checked> Web link</label>
+      <label><input type="radio" name="kind" value="apk"> Android app</label>
+    </fieldset>
+    <div class="code" role="img"></div>
+    <p class="hint"></p>
+    <div class="row">
+      <input class="link" readonly aria-label="Link">
+      <button type="button" class="copy">Copy</button>
+    </div>
+    <div class="row">
+      <button type="button" class="native" hidden>Share…</button>
+      <button type="button" class="download">Download QR</button>
+    </div>
+    <p class="note"></p>
+  </form>
+</dialog>
+</body>
+</html>

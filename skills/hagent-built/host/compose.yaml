@@ -1,0 +1,45 @@
+# Prototype host for hagent-built: Caddy serves the prototypes, proto-admin is the admin page at /admin.
+# Only Caddy has a port, and only on 127.0.0.1: the public address comes from a Cloudflare tunnel
+# (https://<your domain> -> http://localhost:8460) behind Cloudflare Access.
+# Next to this file on the server: .env with PUBLIC_ORIGIN=https://<your domain> (not in git),
+# and the folders site/www, site/data and secrets (chmod 700), owned by uid 1000.
+services:
+  proto:
+    image: caddy:2.11.9-alpine
+    container_name: proto
+    restart: unless-stopped
+    user: "1000:1000"
+    ports:
+      - "127.0.0.1:8460:8080"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./site/www:/srv/www:ro
+      - ./site/data:/srv/data:ro # read through the links in www only; trash is not mounted
+    read_only: true
+    tmpfs: ["/data:uid=1000,gid=1000", "/config:uid=1000,gid=1000"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 64m
+    pids_limit: 64
+    depends_on:
+      - proto-admin
+
+  proto-admin:
+    image: node:24.23.0-alpine
+    container_name: proto-admin
+    restart: unless-stopped
+    command: ["node", "/app/server.mjs"]
+    user: "1000:1000"
+    env_file: .env
+    environment:
+      SITE_DIR: /srv
+      SECRETS_DIR: /secrets
+    volumes:
+      - ./app:/app:ro
+      - ./site:/srv
+      - ./secrets:/secrets
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 160m
+    pids_limit: 64

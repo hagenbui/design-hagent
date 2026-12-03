@@ -1,0 +1,411 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Prototype</title>
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Prototype">
+<link rel="manifest" href="manifest.json" crossorigin="use-credentials">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  body { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none;
+    touch-action: pan-y; overscroll-behavior: none; }
+  /* Phones: one tap starts the prototype; it unlocks sound and vibration and goes fullscreen where it can. */
+  #start { position: fixed; inset: 0; z-index: 20; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 24px;
+    background: #000; color: #ececea; font: 15px/1.45 system-ui, -apple-system, sans-serif; text-align: center; }
+  #start[hidden] { display: none; }
+  #start .name { font-size: 22px; font-weight: 600; overflow-wrap: anywhere; }
+  #start .go { padding: 14px 34px; border-radius: 99px; background: #ececea; color: #111; font-weight: 600; }
+  #start .tip { color: #9a958f; font-size: 13px; max-width: 260px; }
+  /* The stage: the design frame scaled to fit the screen whole (see fitStage), centred. */
+  #app { position: fixed; overflow: hidden; width: var(--w, 100vw); height: var(--h, 100vh);
+    left: calc(50% - var(--w, 100vw) / 2); top: calc(50% - var(--h, 100vh) / 2); }
+  .screen { position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: none; scrollbar-width: none; }
+  .screen::-webkit-scrollbar { display: none; }
+  .overlay { overflow: hidden; }
+  .scrim { position: absolute; inset: 0; }
+  .canvas { position: relative; }
+  .overlay .canvas { position: absolute; }
+  .canvas > img { display: block; width: 100%; pointer-events: none; -webkit-user-drag: none; }
+  .hot, .lottie { position: absolute; }
+  .hot { border-radius: 8px; transition: background-color 120ms; }
+  .hot:active { background: rgba(0, 0, 0, .1); }
+  .hint .hot { background: rgba(60, 120, 255, .18); outline: 2px solid rgba(60, 120, 255, .85); }
+  #chip { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 9; padding: 6px 12px; border-radius: 99px;
+    background: rgba(20, 20, 20, .85); color: #fff; font: 13px/1.3 system-ui, sans-serif; opacity: 0; transition: opacity 200ms; pointer-events: none; white-space: nowrap; }
+
+  /* Share panel: beside the phone on a laptop, so a viewer can scan the prototype onto their phone.
+     Never on a phone or in the APK, where the prototype must feel like the app. */
+  #share { display: none; }
+  @media (min-width: 880px) {
+    body.share #app { left: calc(50% - 390px + (440px - var(--w)) / 2); }
+    body.share #chip { left: calc(50% - 170px); }
+    body.share #share { display: grid; }
+  }
+  #share { position: fixed; top: 50%; left: calc(50% + 90px); transform: translateY(-50%); width: 300px; gap: 12px;
+    color: #ececea; font: 14px/1.45 system-ui, -apple-system, sans-serif; -webkit-user-select: text; user-select: text; }
+  #share h1 { font-size: 20px; line-height: 1.25; margin: 0; overflow-wrap: anywhere; }
+  #share .sub { margin: -6px 0 2px; color: #9a958f; }
+  #share .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; border: 1px solid #fff3; border-radius: 10px; }
+  #share .seg button { border: 0; background: transparent; color: inherit; font: inherit; padding: 7px; border-radius: 7px; cursor: pointer; }
+  #share .seg button[aria-pressed=true] { background: #ececea; color: #141414; font-weight: 600; }
+  #share .code { width: 100%; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #fff; }
+  #share .code svg { display: block; width: 100%; height: 100%; }
+  #share .hint { margin: -2px 0 0; color: #9a958f; text-align: center; font-size: 13px; }
+  #share .row { display: flex; gap: 8px; }
+  #share input { flex: 1; min-width: 0; font: 13px system-ui, sans-serif; padding: 8px 10px; border-radius: 8px; border: 1px solid #fff3; background: transparent; color: inherit; }
+  #share .row button, #share .dl { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid #fff3; background: transparent; color: inherit; cursor: pointer; }
+  #share button:focus-visible, #share input:focus-visible { outline: 2px solid #7fc4ad; outline-offset: 2px; }
+</style>
+<script src="flow.js"></script>
+<script src="lottie.min.js"></script>
+<script src="qr.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<div id="chip"></div>
+<div id="start" hidden role="button" tabindex="0" aria-label="Tap to start">
+  <div class="name"></div>
+  <div class="go">Tap to start</div>
+  <div class="tip"></div>
+</div>
+<aside id="share" aria-label="Share this prototype">
+  <h1></h1>
+  <p class="sub">Open it on your phone</p>
+  <div class="seg"><button type="button" data-kind="web" aria-pressed="true">Web</button><button type="button" data-kind="apk" aria-pressed="false">Android app</button></div>
+  <div class="code" role="img"></div>
+  <p class="hint"></p>
+  <div class="row"><input readonly aria-label="Link"><button type="button" class="copy">Copy</button></div>
+  <button type="button" class="dl">Download QR</button>
+</aside>
+<script>
+'use strict';
+// Plays flow.js (written by build.mjs). In the APK, window.Android gives real haptics and sounds;
+// in a desktop browser the same page runs with a chip that names each haptic and sound.
+const F = window.FLOW, NATIVE = !!window.Android;
+const app = document.getElementById('app'), chip = document.getElementById('chip');
+const EASE = 'cubic-bezier(0.2, 0, 0, 1)';
+const DUR = { push: 300, sheet: 350, fade: 220, none: 0 };
+const stack = []; // { el, t, dur, anims }
+let busy = false, timer = 0, chipTimer = 0;
+
+document.addEventListener('touchstart', () => {}, { passive: true }); // lets :active show the press state on Android
+addEventListener('error', e => report(e.message));
+addEventListener('unhandledrejection', e => report(String(e.reason)));
+function report(msg) {
+  console.error(msg);
+  if (NATIVE) Android.error(msg); else { chip.textContent = 'Error: ' + msg; chip.style.opacity = 1; }
+}
+// Decode every screen once up front, so a screen never slides in before its picture is ready.
+const decoded = {};
+for (const [id, s] of Object.entries(F.screens)) { const i = new Image(); i.src = 'flow/' + s.image; decoded[id] = i.decode().then(() => sampleEdge(id, i), () => {}); }
+
+// ---- web haptics and sounds (the APK uses Android's own instead) ----
+// Android browsers: a vibration pattern per haptic name (no strength control, so coarser than the APK).
+// iPhone Safari has no vibration API; toggling a hidden switch plays the system's light tap, one per haptic.
+const VIB = { tick: 8, click: 15, heavy: 35, double: [15, 70, 15], confirm: [12, 60, 24], reject: [40, 50, 40, 50, 40],
+  long_press: 30, keyboard: 6, clock_tick: 5, gesture_start: 8, gesture_end: 12, toggle_on: [8, 40, 14], toggle_off: [14, 40, 8],
+  rise: [10, 30, 20, 30, 35], slow_rise: [8, 40, 14, 40, 22, 40, 32], fall: [35, 30, 20, 30, 10], thud: 45, spin: [10, 20, 10, 20, 10, 20, 10], low_tick: 10 };
+function pattern(h) {
+  if (typeof h === 'string') { const m = /^buzz:(\d+)$/.exec(h); return m ? Number(m[1]) : VIB[h] ?? 15; }
+  const out = []; // a composition: [primitive, strength 0-1, delay ms before it]
+  h.forEach(([p, scale = 1, delay = 0], i) => {
+    const len = Math.max(4, Math.round([].concat(VIB[p] ?? 15)[0] * (0.4 + 0.6 * scale)));
+    if (i === 0) { if (delay) out.push(0, delay); } else out.push(delay || 20);
+    out.push(len);
+  });
+  return out;
+}
+const iosTap = (() => {
+  if (NATIVE || 'vibrate' in navigator) return null;
+  const l = document.createElement('label'), i = document.createElement('input');
+  i.type = 'checkbox'; i.setAttribute('switch', ''); i.tabIndex = -1; l.append(i);
+  l.setAttribute('aria-hidden', 'true');
+  l.style.cssText = 'position:fixed;left:-99px;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
+  document.body.append(l);
+  return () => l.click();
+})();
+// Sounds load up front: one audio element each, unlocked by the first tap, so later sounds play at once.
+const SND = {};
+if (!NATIVE) for (const [k, src] of Object.entries(window.SOUNDS || {})) { const a = new Audio(src); a.preload = 'auto'; SND[k] = a; }
+function playSound(k) {
+  const a = SND[k];
+  if (!a) return;
+  const p = a.paused ? a : a.cloneNode(); // overlapping plays of one sound
+  p.muted = false;
+  p.currentTime = 0;
+  p.play().catch(() => {});
+}
+function unlockSound() {
+  for (const a of Object.values(SND)) {
+    a.muted = true;
+    a.play().then(() => { if (a.muted) { a.pause(); a.currentTime = 0; a.muted = false; } }).catch(() => { a.muted = false; });
+  }
+}
+const FINE = matchMedia('(pointer: fine)').matches; // a mouse: show the name chip instead of feeling it
+
+function feel(haptic, sound) {
+  if (haptic) NATIVE ? Android.haptic(typeof haptic === 'string' ? haptic : JSON.stringify(haptic)) : (navigator.vibrate ? navigator.vibrate(pattern(haptic)) : iosTap?.());
+  if (sound) NATIVE ? Android.sound(sound) : playSound(sound);
+  if (!NATIVE && FINE && (haptic || sound)) {
+    chip.textContent = [haptic && 'haptic: ' + (typeof haptic === 'string' ? haptic : JSON.stringify(haptic)), sound && 'sound: ' + sound].filter(Boolean).join('  ·  ');
+    chip.style.opacity = 1;
+    clearTimeout(chipTimer);
+    chipTimer = setTimeout(() => (chip.style.opacity = 0), 900);
+  }
+}
+
+// Everything is placed in design units times --k, so a resize (address bar, rotation) only changes --k.
+const u = n => `calc(var(--k) * ${n}px)`;
+function box(rect, cls) {
+  const b = document.createElement('div');
+  b.className = cls;
+  Object.assign(b.style, { left: u(rect[0]), top: u(rect[1]), width: u(rect[2]), height: u(rect[3]) });
+  return b;
+}
+
+// Fit the whole frame (width and height) so nothing designed for the screen, like a bottom button, falls
+// below the fold. Screens designed taller than the frame scroll. A laptop shows it at phone size.
+const FH = F.height || Math.min(...Object.values(F.screens).filter(s => !s.overlay && s.size).map(s => s.size[1])) || F.width * 2.16;
+function fitStage() {
+  const maxW = matchMedia('(pointer: fine)').matches ? Math.min(innerWidth, 440) : innerWidth;
+  const k = Math.min(maxW / F.width, innerHeight / FH), root = document.documentElement.style;
+  root.setProperty('--k', k);
+  root.setProperty('--w', F.width * k + 'px');
+  root.setProperty('--h', FH * k + 'px');
+}
+fitStage();
+addEventListener('resize', fitStage);
+
+// The strips around the stage take the colour at the screen's left edge, so they read as part of it.
+const edge = {};
+function sampleEdge(id, img) {
+  try {
+    const c = document.createElement('canvas'), g = c.getContext('2d');
+    c.width = c.height = 1;
+    g.drawImage(img, 0, Math.floor(img.naturalHeight / 2), 1, 1, 0, 0, 1, 1);
+    const [r, gr, b] = g.getImageData(0, 0, 1, 1).data;
+    edge[id] = `rgb(${r}, ${gr}, ${b})`;
+  } catch {} // an image the canvas may not read: the strips stay black
+}
+function paintStrips(id) {
+  const s = F.screens[id];
+  const panelShown = document.body.classList.contains('share') && matchMedia('(min-width: 880px)').matches; // its text needs the dark page
+  if (!s.overlay && !panelShown) document.body.style.background = s.background || edge[id] || '#000';
+}
+
+function build(id) {
+  const s = F.screens[id], ov = s.overlay;
+  const el = document.createElement('div'), c = document.createElement('div');
+  el.className = 'screen' + (ov ? ' overlay' : '');
+  c.className = 'canvas';
+  if (ov) {
+    const scrim = document.createElement('div');
+    scrim.className = 'scrim';
+    scrim.style.background = ov.scrim || 'rgba(0,0,0,.45)';
+    scrim.onclick = () => back();
+    el.append(scrim);
+    const [w, h] = s.size;
+    Object.assign(c.style, { width: u(w), left: `calc((var(--w) - ${u(w)}) / 2)` },
+      ov.position === 'center' ? { top: `calc((var(--h) - ${u(h)}) / 2)` } : { bottom: '0px' });
+  } else {
+    el.style.background = s.background || edge[id] || '#000';
+  }
+  const img = new Image();
+  img.src = 'flow/' + s.image;
+  c.append(img);
+  for (const h of s.hotspots || []) {
+    const b = box(h.rect, 'hot');
+    b.onclick = e => { e.stopPropagation(); tap(h); };
+    c.append(b);
+  }
+  const anims = (s.lottie || []).map(l => {
+    const b = box(l.rect, 'lottie');
+    c.append(b);
+    return lottie.loadAnimation({ container: b, renderer: 'svg', loop: !!l.loop, autoplay: true, animationData: structuredClone(window.ANIM[l.src]) });
+  });
+  c.onclick = () => { c.classList.add('hint'); setTimeout(() => c.classList.remove('hint'), 450); };
+  el.append(c);
+  return { el, card: ov ? c : el, anims };
+}
+
+// Animates a screen in; back plays the same animation reversed.
+function run(entry, under, reverse) {
+  const o = { duration: entry.dur, easing: EASE, fill: 'forwards', direction: reverse ? 'reverse' : 'normal' };
+  const done = [], anim = (el, kf) => done.push(el.animate(kf, o).finished);
+  if (entry.t === 'push') {
+    anim(entry.card, { transform: ['translateX(100%)', 'none'] });
+    if (!entry.ov) anim(under.el, { transform: ['none', 'translateX(-25%)'] });
+  } else if (entry.t === 'sheet') {
+    anim(entry.card, { transform: ['translateY(100%)', 'none'] });
+  } else if (entry.t === 'fade') {
+    anim(entry.el, { opacity: [0, 1] });
+  }
+  if (entry.ov && entry.t !== 'fade') anim(entry.el.querySelector('.scrim'), { opacity: [0, 1] });
+  return Promise.all(done);
+}
+
+const settle = () => app.getAnimations({ subtree: true }).forEach(a => a.cancel()); // drop held end states
+
+// Auto-advance counts from when the screen has arrived; if a transition is still running it waits for it.
+// It replaces its screen, as a real app does with a splash or a loading screen: back never returns to it.
+function startTimer(id) {
+  const a = F.screens[id].after;
+  if (!a) return;
+  const fire = () => (busy ? (timer = setTimeout(fire, 50)) : go(a.to, { ...a, replace: true }));
+  timer = setTimeout(fire, a.ms);
+}
+
+// In a browser, every screen is a history entry, so the phone's back gesture goes back a screen.
+let skipPop = false, pendingPop = false;
+if (!NATIVE) addEventListener('popstate', () => { if (skipPop) skipPop = false; else back(true); });
+
+async function go(to, opt = {}) {
+  if (busy) return;
+  if (to === 'back') return back();
+  busy = true;
+  clearTimeout(timer);
+  try {
+    const s = F.screens[to], under = stack[stack.length - 1];
+    const t = under ? opt.transition || (s.overlay ? (s.overlay.position === 'center' ? 'fade' : 'sheet') : F.transition || 'push') : 'none';
+    await decoded[to];
+    const entry = Object.assign(build(to), { id: to, t, ov: !!s.overlay, dur: opt.duration ?? DUR[t] });
+    stack.push(entry);
+    paintStrips(to);
+    if (!NATIVE && under && !(opt.replace && !entry.ov)) history.pushState(null, '');
+    app.append(entry.el);
+    if (s.enter) feel(s.enter.haptic, s.enter.sound);
+    await run(entry, under, false);
+    if (under && !entry.ov && opt.replace) {
+      stack.splice(stack.indexOf(under), 1);
+      under.anims.forEach(a => a.destroy());
+      under.el.remove();
+    } else if (under && !entry.ov) {
+      under.el.style.visibility = 'hidden'; // hidden, not removed: keeps its scroll position for back
+      under.anims.forEach(a => a.pause());
+    }
+    settle();
+    startTimer(to);
+  } finally {
+    busy = false;
+    afterPop();
+  }
+}
+
+function afterPop() { if (pendingPop) { pendingPop = false; back(true); } }
+
+async function back(fromPop = false) {
+  if (busy) { if (fromPop) pendingPop = true; return; }
+  if (stack.length < 2) { if (NATIVE) Android.exit(); return; }
+  if (!fromPop && !NATIVE) { skipPop = true; history.back(); }
+  busy = true;
+  clearTimeout(timer);
+  try {
+    const top = stack.pop(), under = stack[stack.length - 1];
+    paintStrips(under.id);
+    under.el.style.visibility = '';
+    await run(top, under, true);
+    top.anims.forEach(a => a.destroy());
+    top.el.remove();
+    settle();
+    under.anims.forEach(a => a.goToAndPlay(0, true));
+    startTimer(under.id);
+  } finally {
+    busy = false;
+    afterPop();
+  }
+}
+
+function tap(h) {
+  if (busy) return; // no feel for a tap that cannot act
+  feel(h.haptic, h.sound);
+  if (h.to) go(h.to, h);
+}
+
+window.proto = { back, go };
+
+// ---- share panel (wide screens only, never in the APK) ----
+document.title = F.name;
+if (!NATIVE && window.qr) {
+  const panel = document.getElementById('share'), base = location.origin + location.pathname.replace(/[^/]*$/, '');
+  let kind = 'web';
+  const url = () => base + (kind === 'apk' ? 'app.apk' : '');
+  const draw = () => {
+    const m = qr(url()), n = m.length + 8, NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg'), dots = document.createElementNS(NS, 'path');
+    svg.setAttribute('viewBox', `0 0 ${n} ${n}`);
+    svg.setAttribute('shape-rendering', 'crispEdges');
+    let d = '';
+    m.forEach((row, y) => row.forEach((on, x) => { if (on) d += `M${x + 4} ${y + 4}h1v1h-1z`; }));
+    dots.setAttribute('d', d);
+    svg.append(dots);
+    panel.querySelector('.code').replaceChildren(svg);
+    panel.querySelector('.code').setAttribute('aria-label', `QR code for ${url()}`);
+    panel.querySelector('input').value = url();
+    panel.querySelector('.hint').textContent = kind === 'apk' ? 'Scan with an Android phone to install the app.' : 'Scan with your phone camera to open it.';
+    panel.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.kind === kind));
+  };
+  panel.querySelector('h1').textContent = F.name;
+  panel.querySelectorAll('.seg button').forEach(b => { b.onclick = () => { kind = b.dataset.kind; draw(); }; });
+  panel.querySelector('input').onfocus = e => e.target.select();
+  panel.querySelector('.copy').onclick = async e => {
+    try { await navigator.clipboard.writeText(url()); } catch { panel.querySelector('input').select(); document.execCommand('copy'); }
+    e.target.textContent = 'Copied';
+    setTimeout(() => { e.target.textContent = 'Copy'; }, 1500);
+  };
+  panel.querySelector('.dl').onclick = () => {
+    const m = qr(url()), n = m.length + 8, scale = Math.floor(1024 / n), c = document.createElement('canvas');
+    c.width = c.height = n * scale;
+    const g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#000';
+    m.forEach((row, y) => row.forEach((on, x) => { if (on) g.fillRect((x + 4) * scale, (y + 4) * scale, scale, scale); }));
+    const name = (F.name.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'prototype')
+      + (kind === 'apk' ? '-android' : '') + '-qr.png';
+    c.toBlob(blob => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); });
+  };
+  draw();
+  document.body.classList.add('share');
+}
+addEventListener('keydown', e => { if (e.key === 'Escape') back(); });
+
+// ---- start: phones get one tap first (sound and vibration need it; Android also goes fullscreen) ----
+const startEl = document.getElementById('start');
+if (!NATIVE && matchMedia('(pointer: coarse)').matches) {
+  const standalone = matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone === true;
+  const ua = navigator.userAgent;
+  const ios = /iP(hone|ad|od)/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  // A link opened inside another app (Zalo, Messenger, a QR scanner) runs in that app's web view: no fullscreen there.
+  const inApp = /; wv\)|FBAN|FBAV|Instagram|Zalo|Line\//.test(ua);
+  startEl.querySelector('.name').textContent = F.name;
+  startEl.querySelector('.tip').textContent = standalone ? ''
+    : ios ? 'For full screen like an app: Share, then Add to Home Screen.'
+    : inApp ? 'This app’s browser can’t go full screen: open the link in Chrome.'
+    : 'Or install it: ⋮ menu, then Add to Home screen.';
+  startEl.hidden = false;
+  let wantFull = false;
+  const full = async () => {
+    try { await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); await screen.orientation?.lock?.('portrait'); } catch {}
+  };
+  // Android's back gesture leaves fullscreen instead of going back: take it as a back a screen,
+  // and go fullscreen again at the next tap, so it keeps feeling like an app.
+  document.addEventListener('fullscreenchange', () => { if (wantFull && !document.fullscreenElement && stack.length > 1) history.back(); });
+  document.addEventListener('pointerup', () => { if (wantFull && !document.fullscreenElement) full(); }, true);
+  startEl.onclick = async () => {
+    unlockSound();
+    wantFull = !standalone && !ios && !inApp && !!document.documentElement.requestFullscreen;
+    if (wantFull) await full();
+    startEl.remove();
+    go(F.start);
+  };
+} else {
+  startEl.remove();
+  go(F.start);
+}
+</script>
+</body>
+</html>

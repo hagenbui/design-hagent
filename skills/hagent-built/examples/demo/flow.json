@@ -1,0 +1,35 @@
+{
+  "name": "Hagent Demo",
+  "width": 390,
+  "start": "splash",
+  "transition": "push",
+  "screens": {
+    "splash": {
+      "image": "screens/splash.png",
+      "background": "#2F5D50",
+      "after": { "ms": 1200, "to": "welcome", "transition": "fade", "duration": 400 }
+    },
+    "welcome": {
+      "image": "screens/welcome.png",
+      "hotspots": [
+        { "rect": [24, 744, 342, 56], "to": "home", "haptic": "click", "sound": "tap" }
+      ]
+    },
+    "home": {
+      "image": "screens/home.png",
+      "hotspots": [
+        { "rect": [24, 130, 342, 180], "to": "reward", "haptic": "tick", "sound": "pop" },
+        { "rect": [24, 340, 342, 128], "haptic": "reject", "sound": "error" }
+      ]
+    },
+    "reward": {
+      "image": "screens/reward.png",
+      "overlay": { "position": "bottom" },
+      "enter": { "haptic": [["slow_rise", 0.5, 0], ["click", 1, 40]] },
+      "lottie": [{ "src": "anim/reward-claim.json", "rect": [135, 36, 120, 120] }],
+      "hotspots": [
+        { "rect": [24, 300, 342, 56], "to": "back", "haptic": "confirm", "sound": "reward" }
+      ]
+    }
+  }
+}
