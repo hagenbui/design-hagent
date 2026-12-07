@@ -94,6 +94,15 @@ Every public base part and every app part has a description in this form (base r
 
 App parts also start with "Wraps: ...", "Fork of: ..." or "Local, no base match" (mix model). Set a description only on a component or component set, never on an instance.
 
+## Component pages
+
+Every component page holds one frame "Doc / <page>", built by `scripts/component-page.js`, never by hand: per public part a block "Part / <name>" with Head, Component (the part itself), Usage, Related parts and Rules as links, and Changelog (base only); then Private parts and Examples.
+
+- The text comes from the part description. To change it, change the description (above) and run the builder again. A new part is described first, then the builder runs on its page.
+- Find a part by name, never by its place on the page.
+- A rule added or renumbered: update the rule index at the top of the builder.
+Why: pages had three layouts, some under a third-party kit's placeholder header, and usage was only in the description panel. Source: designer, 2026-12-07.
+
 ## Gotchas when building parts
 
 - After a set grows: lay its variants out in a grid (rows by style, columns by size and state), resize the set, widen its section, shift the nodes to its right, and check top-level overlaps. A screenshot taken inside the same script can show variable colors as black; check with get_screenshot before fixing anything.

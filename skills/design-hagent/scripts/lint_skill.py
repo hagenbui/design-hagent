@@ -5,7 +5,7 @@ import pathlib, re, sys
 SK = pathlib.Path(__file__).resolve().parent.parent
 BUDGET = {  # characters; raise one only with the designer's OK
     'SKILL.md': 13000, 'MIGRATIONS.md': 6000,  # SKILL.md is measured without its front matter
-    'rules/layout.md': 8000, 'rules/parts.md': 14500, 'rules/type.md': 6500, 'rules/patterns.md': 9500,
+    'rules/layout.md': 8000, 'rules/parts.md': 15000, 'rules/type.md': 6500, 'rules/patterns.md': 9500,
     'references/done-check.md': 7000, 'references/fork.md': 8500,
 }
 errors = []
@@ -33,6 +33,15 @@ for f in [*(SK / 'rules').glob('*.md'), *(SK / 'references').glob('*.md')]:  # n
 loader = (SK / 'scripts/done-check-loader.js').read_text()
 for word in ('ROOT_ID', 'APP_PREFIX', 'EXPECTED'):  # the Stop hook looks for the first two
     if word not in loader: errors.append(f'loader lacks {word}')
+
+import json
+builder = (SK / 'scripts/component-page.js').read_text()  # every rule link on a component page points at a real heading
+slug = lambda h: re.sub(r'\s+', '-', re.sub(r'[^\w\s-]', '', h.strip().lower()))
+for rid, (title, file, anchor) in json.loads(re.search(r'^const RULES = (\{.*\});$', builder, re.M).group(1)).items():
+    heads = [slug(h) for h in re.findall(r'^#+ (.*)$', (SK / file).read_text(), re.M)]
+    if anchor not in heads: errors.append(f'component-page.js: rule {rid} points at {file}#{anchor}, no such heading')
+for rid in seen:
+    if f'"{rid}":' not in builder: errors.append(f'component-page.js: rule {rid} is missing from the rule index')
 
 script = (SK / 'scripts/done-check.js').read_text()
 for line in ("const ROOT_ID = 'SET_ME';", "const APP_PREFIX = '';"):  # the loader fills in exactly these two lines
