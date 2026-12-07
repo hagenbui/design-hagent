@@ -28,6 +28,8 @@ The general rules version is now the skill version. "Base rules v0.4.8" is the l
 2. In its RULES block, where a line says to read the base RULES block, point it to this skill's `rules/` instead.
 3. Nothing else. The wraps, MAPPING and the wrap list stay as they are.
 
+**Style switches.** Per app, with the designer's OK: pick the Edge and Shadow modes (rule 6.21), set them on every page with screens or parts, and note them under Settings in the app's RULES. An app that sets nothing is plain.
+
 **Done check.** Base and fork files run it through `scripts/done-check-loader.js`. A wrap app sends `scripts/done-check.js` in full. When the script changes: change the base text node with the designer's OK, copy it to `scripts/done-check.js`, and put the new hash into the loader (EXPECTED). A fork made earlier still holds the old text and answers SCRIPT CHANGED: replace its node with the designer's OK, and send the script in full until then.
 
 **Still to do in the files** (not done on 2026-12-07; each needs the designer's OK):

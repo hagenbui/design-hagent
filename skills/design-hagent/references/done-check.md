@@ -31,6 +31,7 @@ Screens:
 - DC-13 line breaks: text you touched that wraps to two or three lines and is not a paragraph has had the balance pass (references/identity.md, Premium finish), and the screenshot shows no lone last word
 - DC-14 stray edges: hand-placed children (absolute, or in a frame without auto layout) whose left, right or center edge sits 1 to 8 px off a sibling's or the frame padding's edge, unless an app rule offsets them. Skip the insides of instances and vector art
 - DC-15 signature (once the app has approved style or art rules): each moment screen you touched uses at least one signature element, and no screen still shows the base placeholder typeface or colors, except logged known limits, wireframes and choices an app rule made (references/identity.md)
+- DC-16 style switches (6.21): the app's Edge and Shadow modes are noted under Settings in its RULES and set on every page with screens or parts; the script's styleModes for each screen match them, and no instance overrides an edge stroke, a button shadow or a Neutral fill to get the other look
 
 Flows:
 - DC-20 transitions: every arrow label and jump tag names its transition type, "Trigger · Type" (references/motion.md)
