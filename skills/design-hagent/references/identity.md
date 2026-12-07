@@ -13,7 +13,7 @@ An app built only from defaults looks machine-made: it could be any app with the
 ## Generic tells (what makes it read as AI-made)
 
 Count these on a screen. Each one is fine alone when an app rule chose it on purpose; three or more together, with no rule behind them, is the generic look.
-1. The base placeholders still showing: Inter and the base placeholder colors, untouched by the app's Typography and App Color. Not counted: base colors logged as known limits in FINDINGS (Switch, Radio, CheckBox, overlay scrim, finding T2), wireframe screens (new app stage 4), and a typeface or color an app rule chose (an app may pick Inter on purpose).
+1. The base placeholders still showing: Inter and the base placeholder colors, untouched by the app's Typography and App Color. Not counted: base colors logged as known limits in FINDINGS (shadow, elevation and focus colors, finding T2), wireframe screens (new app stage 4), and a typeface or color an app rule chose (an app may pick Inter on purpose).
 2. A purple-to-blue or rainbow gradient as the main brand color, or gradient text.
 3. Glass blur, glow or soft shadow on most surfaces instead of one surface level.
 4. The same card repeated in a uniform grid: equal radius, equal size, icon top left, title, two lines of grey text.
@@ -38,7 +38,7 @@ Derive it from the BRIEF: three mood words, the audience, and one object from th
 
 | Element | Decide | Example |
 |---|---|---|
-| Illustration style | medium (flat, line, grain, paper cut, 3D clay), line weight, colors taken only from the palette, perspective, how people or a mascot are drawn | "Flat shapes with 2 px ink line, palette primary and accent, front view, no faces" |
+| Illustration style | medium (flat, line, grain, paper cut, 3D clay), line weight, colors taken only from the palette, perspective, how people or a mascot are drawn | "Flat shapes with 2 px ink line, palette primary and highlight, front view, no faces" |
 | Shape language | corner style beyond the radius token: soft, sharp, cut corner, pill, an organic edge, a ticket notch | "Cards have one cut corner" |
 | Background treatment | a pattern, texture or motif from the domain object, low contrast (chroma by area, color.md rule 4), where it appears | "Faint star chart on splash, onboarding and result; plain on lists" |
 | Icon style | one set, stroke or fill, one weight per size, plus a few custom icons for the app's key objects | "Rounded stroke 1.5, custom icons for the 3 main features" |

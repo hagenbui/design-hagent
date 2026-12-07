@@ -29,9 +29,9 @@ The base and Tier 2 Template links are in references/figma-files.md. App files a
   - Page AGENT ROADMAP: spec blocks LOCKS (who edits which base part, rule 1.1) and ROADMAP (the single work queue: F fix, A add, R agent readiness).
   - Page Design (40017001:5504): previews and test screens, placed to the right of existing frames.
   - Hidden "_OLD ... text" nodes on those pages are the pre-2026-11-10 copies. Never read or edit them.
-- Tier 2 (one per app): a file that uses the base as a library. It has its own page AGENT RULES (PROJECT) with spec blocks RULES, FLOWS, MAPPING, FINDINGS, SKILL FINDINGS, CHANGELOG and UX COPY, a page AGENT BRIEF (PROJECT) with the block BRIEF, a page AGENT SITEMAP (PROJECT) with the block SITEMAP, local Typography variables, 31 local text styles with base names, a local color collection, and a page App Components.
+- Tier 2 (one per app): a file that uses the base as a library. It has its own page AGENT RULES (PROJECT) with spec blocks RULES, FLOWS, MAPPING, FINDINGS, SKILL FINDINGS, CHANGELOG and UX COPY, a page AGENT BRIEF (PROJECT) with the block BRIEF, a page AGENT SITEMAP (PROJECT) with the block SITEMAP, local Typography variables, 31 local text styles with base names, a local color collection App Color (modes Light and Dark, variables with the base Semantic names, plus the groups Highlight and Premium), and a page App Components.
   - New apps start from "Tier 2 Template", key snpHcKTKy0rzuFnC9h4570: a clean file with those pages, blocks and styles and neutral placeholder values. The designer duplicates it (file name menu > Duplicate) and sends the link of the copy. A file can't be duplicated from the API, and enabling the base library in a new file is also the designer's step.
-  - The template's page App Components holds the wrap set: one App/ wrap per row of the base WRAP LIST, each a full set bound to the local App Color and text styles, so an app restyles them by changing variables. Rename App to the app's short name. They are listed in MAPPING with a Status (Checked or Not checked, see Core principle). Limits: Switch, Check Box and Radio keep their inner base colors (finding T2), and the dim of the overlays keeps the base scrim color. Rows still waiting for a base fix are listed in WRAP LIST and wrapped once the fix ships.
+  - The template's page App Components holds the wrap set: one App/ wrap per row of the base WRAP LIST, each a full set bound to the local App Color and text styles, so an app restyles them by changing variables. Rename App to the app's short name. They are listed in MAPPING with a Status (Checked or Not checked, see Core principle). Limits: shadow, elevation and focus colors stay on the base Effect variables (finding T2), so they don't follow the app's colors yet; they do follow the base Semantic mode, so a frame shown in Dark sets both collections to Dark. Rows still waiting for a base fix are listed in WRAP LIST and wrapped once the fix ships.
   - App files: confidential, so not listed. Get the link from the designer.
   - A trial app's rules are its own and stay in it. Never copy rules from a trial app into another file.
 - The old source app file (link from the designer) is read only. Never edit, sync or map it.
@@ -74,7 +74,7 @@ These sit next to this file. They hold steps you need for some tasks only, so a 
 | references/app-flows.md | writing or checking a sitemap, starting or catching up an app, the standard flow done check items, any flow that asks for a permission, and before you call any feature section finished (its edge case list) |
 | references/figma-gotchas.md | before the first use_figma call in a session |
 | references/review.md | the designer asks to review, audit, critique or check screens or flows for UX or accessibility (read only; rules in references/review-rules.md, report format in references/review-report.md) |
-| references/color.md | drafting, suggesting or changing an app palette (new app stage 3, a restyle, a dark appearance), or reviewing color (review rules DR-101 to DR-110) |
+| references/color.md | drafting, suggesting or changing an app palette (new app stage 3, a restyle, Light or Dark values), or reviewing color (review rules DR-101 to DR-110) |
 | references/identity.md | setting an app's visual style or signature (new app stage 3, a restyle), choosing a typeface, making or prompting art, patterns or illustrations, building a moment screen (splash, onboarding, empty, result, success, paywall), or reviewing the look and smart UX (review rules DR-111 to DR-122) |
 | references/motion.md | a task names an animation, transition, duration or easing, a toast, banner, undo or other feedback, you label flow arrows, or you write the Motion line of a part description |
 
@@ -126,7 +126,7 @@ Each tier 2 file has a block SKILL FINDINGS on AGENT RULES (PROJECT): evidence a
 
 Three versions, each written where an agent sees it on first read:
 - **Base rules version**: top of the base RULES block. Read it there, never from notes or this skill. Never bump it. The designer decides when. After an approved change, add a dated line under "Rules versions" in the base CHANGELOG, newest first.
-- **Skill version**: top of this file, with changes per version in README.md. Bump it only when the designer says so or approves your proposal to bump. Until then, add changes to the current unreleased version's README entry. When a bump is approved: minor (1.1 to 1.2) for wording and process, major (1.x to 2.0) when the page format in the files changes. Also update "Page format: skill x" on the base RULES block. Also update the flow page docs/skill-flow.html and republish its artifact (README, Update step 2), so the designer's overview matches the skill.
+- **Skill version**: top of this file, with changes per version in README.md. Bump it only when the designer says so or approves your proposal to bump. Until then, add changes to the current unreleased version's README entry (with two drafts open, a change to the files' format goes to the major draft and everything else to the minor one). When a bump is approved: minor (1.1 to 1.2) for wording and process, major (1.x to 2.0) when the page format in the files changes. Also update "Page format: skill x" on the base RULES block. Also update the flow page docs/skill-flow.html and republish its artifact (README, Update step 2), so the designer's overview matches the skill.
 - **Tier 2 stamp**: a "Built on: base rules vX · skill Y · wrap list Z · checked date" line under the title of each app's RULES block.
 
 At session start in a tier 2 file, compare its stamp with the base RULES version and this skill's version:
@@ -149,7 +149,8 @@ At session start in a tier 2 file, compare its stamp with the base RULES version
 - If a token or style is missing, it goes into the base first (with approval), gets published, and is then mirrored in tier 2.
 - Before making a new wrap, search the file for layers doing the same job or looking the same (same fill token, radius, label style), including plain base instances, and switch them in the same pass. A base part that looks identical to a wrap is drift.
 - When a wrap looks wrong, trace it to its base part before you patch the wrap, and compare sibling families at the same size (a Button and an Icon Button of one size share a height). A fix made only in the app hides a base gap: log it as a T finding as well (SF-3).
-- A wrap's description lists its nested base parts and says which ones can't follow the app colors yet (link the T item). Base Switch and Radio inside a wrap keep base colors.
+- A wrap's description lists its nested base parts and says which ones can't follow the app colors yet (link the T item). Effect colors stay on the base for now.
+- Colors by use: a fill binds bg-*, text and icons bind fg-*, an edge binds border-*, each to the App Color variable with the base name. Never a bg-* on text or an icon: it passes in Light and breaks in Dark (references/color.md, "Filling App Color").
 - Before forking, write "base X can't do Y because Z" in the description and log a base candidate. If the reason is only a missing slot or property, propose that to the base first.
 - At session end, mark forks and local parts with 0 uses as "unused, delete?" in the mapping table. Don't keep them silently. Wraps from the wrap set stay at 0 uses.
 
@@ -192,6 +193,7 @@ Read the base text node "DONE CHECK SCRIPT" (page AGENT RULES, base rule 10.1) f
 - padding, gap, radius or stroke values that are not bound to a variable
 - fills or strokes that are not bound to a color variable (system Status Bar and Nav Bar are exempt)
 - bound fills or strokes whose stored fallback color differs from the variable's resolved value (see references/figma-gotchas.md)
+- Light and Dark: every App Color variable has a value in both modes; no fill or stroke on an app part is bound to a base color variable (effect colors are exempt until they are local, finding T2); no bg-* variable on text or an icon; and each part you touched is looked at in both modes, with App Color and the base Semantic collection both set to Dark on the frame
 - icon vectors whose stroke weight doesn't follow the icon size rule in RULES (if RULES has none, log a Q finding)
 - buttons whose height, radius or padding don't match their size variant
 - detached instances, and generic layer names (Frame, Group, Vector)
@@ -234,7 +236,7 @@ Report the check compactly: only counts that aren't zero, with up to 10 node ids
 
 ## Design judgment
 
-Color: an app palette is mostly tinted neutrals with one action color. Before you draft, suggest or change one, read references/color.md (palette roles, ramps, taste rules, verified recipes, Sanzo Wada combinations and eight verified Wada starter palettes, the stage 3 steps). A review that finds the palette failing suggests one of them (references/review.md, step 5).
+Color: an app palette is mostly tinted neutrals with one action color. Before you draft, suggest or change one, read references/color.md (palette roles, ramps, the App Color fill table for Light and Dark, taste rules, verified recipes, Sanzo Wada combinations and eight verified Wada starter palettes, the stage 3 steps). A review that finds the palette failing suggests one of them (references/review.md, step 5).
 
 Distinctive look and smart UX: an app built only from defaults looks machine-made. Each app gets a signature kit (illustration style, shape language, background motif, icon style, signature moment) derived from its brief, loud on moment screens and quiet on functional ones, and UX that thinks for the user (smart defaults, remember, undo, anticipate the next step), so screens need fewer words. Read references/identity.md before you set a style, make art or build a moment screen.
 
