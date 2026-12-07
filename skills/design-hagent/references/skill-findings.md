@@ -57,7 +57,7 @@ Leave out "Applied" until Status is Applied, and "Also seen" until it happens.
 ## Field rules
 
 - Ids never get reused. Rejected items stay, with the reason.
-- Status is about the lesson only. An agent writes Collected. The designer moves an item to Reviewed (seen it), Approved (promote it into the shared skill) or Rejected, and only in so many words: "looks fine" is not an approval, so ask. The one agent move is "Rejected (merged into SF-n)". Applied means the skill version with the lesson is committed and its README line is written.
+- Status is about the lesson only. An agent writes Collected. The designer moves an item to Reviewed (seen it), Approved (promote it into the shared skill) or Rejected, and only in so many words: "looks fine" is not an approval, so ask. The one agent move is "Rejected (merged into SF-n)". Applied means the skill version with the lesson is committed and its CHANGELOG.md line is written.
 - Open means Status is not Applied or Rejected.
 - App fixes and base changes live in Tracks and never move Status. An approved design intent (for example "equal button heights") goes in the Base or App track, not as Status Approved.
 - Cause: "Confirmed" only for what you checked in the file or in tool output. Everything else is "Hypothesis".

@@ -4,13 +4,14 @@ import pathlib, re, sys
 
 SK = pathlib.Path(__file__).resolve().parent.parent
 BUDGET = {  # characters; raise one only with the designer's OK
-    'SKILL.md': 13000, 'MIGRATIONS.md': 5000,  # SKILL.md is measured without its front matter
-    'rules/layout.md': 8000, 'rules/parts.md': 12500, 'rules/type.md': 6500, 'rules/patterns.md': 9500,
-    'references/done-check.md': 6500, 'references/fork.md': 7000,
+    'SKILL.md': 13000, 'MIGRATIONS.md': 6000,  # SKILL.md is measured without its front matter
+    'rules/layout.md': 8000, 'rules/parts.md': 14500, 'rules/type.md': 6500, 'rules/patterns.md': 9500,
+    'references/done-check.md': 7000, 'references/fork.md': 8500,
 }
 errors = []
 for name, limit in BUDGET.items():
-    n = len((SK / name).read_text().split('\n---\n', 1)[-1])
+    t = (SK / name).read_text()
+    n = len(t.split('\n---\n', 1)[-1] if name == 'SKILL.md' else t)
     if n > limit: errors.append(f'{name}: {n} characters, budget {limit}')
 
 docs = [SK / 'SKILL.md', SK / 'MIGRATIONS.md', *sorted((SK / 'rules').glob('*.md')), *sorted((SK / 'references').glob('*.md'))]
@@ -32,6 +33,10 @@ for f in [*(SK / 'rules').glob('*.md'), *(SK / 'references').glob('*.md')]:  # n
 loader = (SK / 'scripts/done-check-loader.js').read_text()
 for word in ('ROOT_ID', 'APP_PREFIX', 'EXPECTED'):  # the Stop hook looks for the first two
     if word not in loader: errors.append(f'loader lacks {word}')
+
+script = (SK / 'scripts/done-check.js').read_text()
+for line in ("const ROOT_ID = 'SET_ME';", "const APP_PREFIX = '';"):  # the loader fills in exactly these two lines
+    if script.count(line) != 1: errors.append(f'done-check.js must hold exactly one line: {line}')
 
 print('\n'.join(errors) if errors else f'lint ok: {len(docs)} docs, {len(seen)} rule numbers')
 sys.exit(1 if errors else 0)

@@ -9,16 +9,17 @@ Part of the design-hagent skill. Read at the stamp check, when a file's stamp na
 | Old place | New place |
 |---|---|
 | base 2.x, 4.x (4.13 included) and the token reference | rules/layout.md |
-| base 6.2, 6.3, 6.8, 6.9, 6.10, 6.19, 6.20, 8.x | rules/parts.md |
+| base 6.2, 6.3, 6.8, 6.9, 6.10, 6.19, 6.20, 6.21, 8.x | rules/parts.md |
 | base 7.x | rules/type.md |
 | base 3.1, 6.1, 6.4, 6.5, 6.6, 6.7 | rules/patterns.md |
 | base 1.1 to 1.3 (ownership) | SKILL.md, Working alongside other sessions |
 | base 6.18 (permission ask) | references/app-flows.md, Permissions |
-| base 10.1 to 10.3 and the done check list of SKILL.md | references/done-check.md (items DC-xx) |
-| SKILL.md "no separators typed into text" | rules/parts.md, 6.21 |
+| base 10.1, 10.2 and the done check list of SKILL.md | references/done-check.md (items DC-xx) |
+| base 10.3 (a reason for every override) | references/legacy-wraps.md; a fork app lists its changes in MAPPING (references/fork.md) |
+| SKILL.md "no separators typed into text" | rules/parts.md, 6.22 |
 | SKILL.md Core principle, WRAP SET, wrap recipes | references/legacy-wraps.md |
 
-The general rules version is now the skill version. "Base rules v0.4.8" is the last version the base blocks had.
+The general rules version is now the skill version. "Base rules v0.4.8" is the last version the base blocks had. The copy was taken on 2026-12-07 after rule 6.21 (style switches) was added; a rule written into the base blocks after that is not in `rules/` and has to be carried over by hand.
 
 **New apps are forks.** An app started on 4.0 or later is a duplicate of the base, not of the Tier 2 Template, and has no wraps (references/fork.md). Its stamp reads "Fork of: base vX · skill Y · forked date · checked date".
 
@@ -27,10 +28,10 @@ The general rules version is now the skill version. "Base rules v0.4.8" is the l
 2. In its RULES block, where a line says to read the base RULES block, point it to this skill's `rules/` instead.
 3. Nothing else. The wraps, MAPPING and the wrap list stay as they are.
 
-**Done check.** Base and fork files run it through `scripts/done-check-loader.js`. A wrap app sends `scripts/done-check.js` in full.
+**Done check.** Base and fork files run it through `scripts/done-check-loader.js`. A wrap app sends `scripts/done-check.js` in full. When the script changes: change the base text node with the designer's OK, copy it to `scripts/done-check.js`, and put the new hash into the loader (EXPECTED). A fork made earlier still holds the old text and answers SCRIPT CHANGED: replace its node with the designer's OK, and send the script in full until then.
 
 **Still to do in the files** (not done on 2026-12-07; each needs the designer's OK):
-- Base: remove the frozen blocks RULES, PATTERNS and WRAP LIST once nobody uses skill 3, and write the base version at the top of PROGRESS.
+- Base: remove the frozen blocks RULES and PATTERNS once nobody uses skill 3 (WRAP LIST stays while any wrap app exists), and write the base version as the first line of PROGRESS.
 - Base: move old CHANGELOG, AUDIT and finished ROADMAP entries out of the blocks agents read.
 - Base: take the app names out of the comments of the text node DONE CHECK SCRIPT, then put the new hash into the loader (EXPECTED).
 - Tier 2 Template: its stamp still says skill 2.8. It is no longer the start of new apps.

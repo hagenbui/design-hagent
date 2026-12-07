@@ -30,6 +30,7 @@ This text was in SKILL.md and the old wraps reference until 4.0 and is unchanged
 ## Stamp
 
 - **Tier 2 stamp**: a "Built on: base rules vX · skill Y · wrap list Z · checked date" line under the title of each app's RULES block.
+- Base newer (the stamp says "base rules vX", the last one being v0.4.8; from skill 4.0 compare CHANGELOG.md of the skill instead): read what changed from the stamped version up, list the app parts it affects, tell the designer, and update the affected parts with approval. Then update the stamp.
 - Wrap list newer: read the base WRAP LIST rows added or changed since the stamped list version, tell the designer which wraps are missing or short of variants, and build or extend them with approval ("Catching up the wrap list" below). Rows the app's brief rules out go under "Left out on purpose" in MAPPING. Then update the stamp.
 
 ## Building and extending wraps
@@ -52,4 +53,3 @@ This text was in SKILL.md and the old wraps reference until 4.0 and is unchanged
 
 - 1.2: app threads own only their app parts (wraps) and file base needs as ROADMAP items; never patch base parts from an app file.
 - 7.2 to 7.6 in rules/type.md apply (local text styles with the base names).
-- Describing a part (rules/parts.md): the description also starts with "Wraps: ...", "Fork of: ..." or "Local, no base match".

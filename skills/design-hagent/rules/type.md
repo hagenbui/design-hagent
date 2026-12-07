@@ -63,7 +63,7 @@ Why: users scan screens instead of reading them; every extra line slows them dow
 
 ## Wrap apps and old files only
 
-In a fork file every text style is already local, so these do not apply there.
+In a fork file every text style is already local, so these do not apply there, except 7.4: a missing style goes to the base first (references/fork.md).
 
 ### 7.2
 

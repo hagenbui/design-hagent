@@ -1,5 +1,5 @@
-// DONE CHECK v1.7 (Design System Base, 2026-12-05: check 6 crop includes drop shadow reach, so a clipped shadow counts; v1.6 2026-11-28: check 11 one part per job, rule 6.9; v1.5 2026-11-24: check 10 added after an app finding SF-4; v1.4 checks 8 and 9 after an app finding SF-1; v1.3 2026-11-14, widths 375/360, absolute children skipped in shell order (rule 3.1); v1.1 2026-11-07: skips component set frames, check 3 only outside app parts). Read only: it changes nothing.
-// Checks: 1 raw values (spacing, radius, color, stroke) | 2 text without a local style | 3 base part placed directly on an app screen | 4 lookalike frames, generic names, broken instances | 5 screen shell order | 6 width 375/360, cropped content | 8 base part with base colors inside an app part (app files) | 9 button fill same as the screen background | 10 app part with a layer wider than itself (a wrap that does not stretch). | 11 one job done by two or more app parts (rule 6.9). Check 7 (override reasons) and screenshots are manual.
+// DONE CHECK v1.8 (Design System Base, 2026-12-07: check 12 style switches, rule 6.21; v1.7 2026-12-05: check 6 crop includes drop shadow reach, so a clipped shadow counts; v1.6 2026-11-28: check 11 one part per job, rule 6.9; v1.5 2026-11-24: check 10 added after an app finding SF-4; v1.4 checks 8 and 9 after an app finding SF-1; v1.3 2026-11-14, widths 375/360, absolute children skipped in shell order (rule 3.1); v1.1 2026-11-07: skips component set frames, check 3 only outside app parts). Read only: it changes nothing.
+// Checks: 1 raw values (spacing, radius, color, stroke) | 2 text without a local style | 3 base part placed directly on an app screen | 4 lookalike frames, generic names, broken instances | 5 screen shell order | 6 width 375/360, cropped content | 8 base part with base colors inside an app part (app files) | 9 button fill same as the screen background | 10 app part with a layer wider than itself (a wrap that does not stretch). | 11 one job done by two or more app parts (rule 6.9). | 12 a layer set to another Edge or Shadow mode than its root, and the modes the root resolves to (rule 6.21). Check 7 (override reasons) and screenshots are manual.
 // Use: paste into use_figma, set ROOT_ID (a screen or component) and APP_PREFIX ('' in the base file, e.g. 'App/' in an app file).
 const ROOT_ID = 'SET_ME';
 const APP_PREFIX = '';
@@ -77,7 +77,11 @@ if (APP_PREFIX) {
   await walk11(root, false);
   for (const [job, m] of Object.entries(usage)) if (Object.keys(m).length > 1) (flags['11 one job, several parts'] = flags['11 one job, several parts'] || []).push(job + ': ' + Object.entries(m).map(([k, v]) => k + ' x' + v).join(' | ') + ' (keep the one MAPPING lists)');
 }
+// 12 style switches (rule 6.21): the Edge and Shadow modes the root resolves to, and layers inside it set to another mode.
+const styleModes = {}; const styleCols = {};
+for (const [cid, mid] of Object.entries(root.resolvedVariableModes || {})) { const c = await figma.variables.getVariableCollectionByIdAsync(cid); if (c && (c.name === 'Edge' || c.name === 'Shadow')) { const m = c.modes.find(x => x.modeId === mid); styleModes[c.name] = m ? m.name : mid; styleCols[cid] = mid; } }
+if ('findAll' in root) for (const n of root.findAll(x => 'explicitVariableModes' in x)) for (const [cid, mid] of Object.entries(n.explicitVariableModes || {})) if (styleCols[cid] && styleCols[cid] !== mid) add('12 style switch differs from the root', n);
 const summary = Object.fromEntries(Object.entries(flags).map(([k, v]) => [k, v.length]));
 const detail = Object.fromEntries(Object.entries(flags).map(([k, v]) => [k, v.slice(0, 15)]));
-return { root: root.name, total: Object.values(summary).reduce((a, b) => a + b, 0), summary, detail,
+return { root: root.name, styleModes, total: Object.values(summary).reduce((a, b) => a + b, 0), summary, detail,
   manual: ['7 every app part override has a reason in the project mapping table', 'screenshots at 375 and 360 side by side'] };

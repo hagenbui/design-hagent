@@ -5,13 +5,13 @@ Part of the design-hagent skill. Read when you draft or change an app's colors (
 ## Where the values live
 
 - An app's colors live in its own color variables, called App Color in this file: the Semantic collection (with its Primitives ramps) in a fork app, the App Color collection in a wrap app. The base colors are placeholders. Never put an app palette into the base.
-- App Color has two modes, Light and Dark, both filled from day 0, and its variables use the base Semantic names and groups (bg-brand-solid, fg-on-brand, border-brand), so in a wrap app a wrap rebinds a base color to the local variable of the same name. The groups Highlight (the second hue) and Premium exist in both files. The variable list and how a palette fills it: "Filling App Color" below. A file that still has the old names (accent-primary, fg-muted, bg-tertiary) migrates first: README.md, version 4.0.
+- App Color has two modes, Light and Dark, both filled from day 0, and its variables use the base Semantic names and groups (bg-brand-solid, fg-on-brand, border-brand), so in a wrap app a wrap rebinds a base color to the local variable of the same name. The groups Highlight (the second hue) and Premium exist in both files. The variable list and how a palette fills it: "Filling App Color" below. A file that still has the old names (accent-primary, fg-muted, bg-tertiary) migrates first: CHANGELOG.md, version 4.0.
 - Everything in this file is a suggestion. A palette becomes the app's only through the Approval loop: style tile on page Design, the designer's OK, then the values in App Color and the rule with its reason. Adding, renaming or removing a color variable or a mode needs its own OK.
 - Screens and parts bind to App Color variables, never to raw hex. The hex values below are seeds for a style tile, not tokens.
 
 ## What a palette is made of
 
-A tasteful app palette is mostly neutral, with one color that means "act here". Map each role below onto the App Color variables ("Filling App Color"). If a role has no variable, it is a missing token: follow Core principle in SKILL.md (base first, with approval, then mirrored in tier 2) instead of reusing an unrelated variable. A full ramp is drawn on the style tile; App Color keeps only the steps its roles use.
+A tasteful app palette is mostly neutral, with one color that means "act here". Map each role below onto the App Color variables ("Filling App Color"). If a role has no variable, it is a missing token: it goes to the base first, with approval (references/fork.md; in a wrap app it is then mirrored in tier 2) instead of reusing an unrelated variable. A full ramp is drawn on the style tile; App Color keeps only the steps its roles use.
 
 | Role | Job | Share of the screen |
 |---|---|---|

@@ -4,13 +4,13 @@ Part of the design-hagent skill. Run it after every batch (one flow section, one
 
 ## 1. Run the script
 
-Send `scripts/done-check-loader.js` as one use_figma call in the file you are checking, with ROOT_ID set (a screen, a section or a component). APP_PREFIX stays empty in the base and in a fork app with no app parts; once a file has app parts, set it to the app's prefix ('App/' style), which adds the checks for app parts (a layer wider than its part, one job done by two parts). The loader runs the text node "DONE CHECK SCRIPT" that the base and every fork file carry, after checking by hash that it is still the reviewed script. It reads nodes only (10.1).
+In the base and in a fork app, send `scripts/done-check-loader.js` as one use_figma call in the file you are checking, with ROOT_ID set (a screen, a section or a component). APP_PREFIX stays empty in the base and in a fork app with no app parts; once a file has app parts, set it to the app's prefix ('App/' style), which adds the checks for app parts (a layer wider than its part, one job done by two parts). The loader runs the text node "DONE CHECK SCRIPT" that the base and every fork file carry, after checking by hash that it has not changed since it was reviewed (a check against drift, not a security check). It reads nodes only.
 
-- The loader answers "NO SCRIPT IN THIS FILE" (a wrap app, an old file): send `scripts/done-check.js` in full instead, with ROOT_ID and APP_PREFIX set.
-- The loader answers "SCRIPT CHANGED": do not run the file's copy. Tell the designer, then send `scripts/done-check.js` in full.
+- A wrap app or an old file has no script node (the loader would answer "NO SCRIPT IN THIS FILE"): send `scripts/done-check.js` in full instead, with ROOT_ID and APP_PREFIX set.
+- The loader answers "SCRIPT CHANGED" or "SCRIPT NOT AS EXPECTED", or throws: do not run the file's copy. Tell the designer, then send `scripts/done-check.js` in full. A fork made before the last script change answers this until its node is replaced (MIGRATIONS.md).
 - Never edit either script to make a count go away.
 
-The script covers: raw spacing, radius, color and stroke values; text without a text style; lookalike frames, generic layer names, instances without a main component; screen shell order; screen width; cropped content, shadows included; a button with the same fill as the screen behind it.
+The script covers: raw spacing, radius, color and stroke values; text without a text style; lookalike frames, generic layer names, instances without a main component; screen shell order; screen width; cropped content, shadows included; a button with the same fill as the screen behind it; a layer set to another Edge or Shadow mode than its root (6.21). Its answer also names the Edge and Shadow modes the root resolves to.
 
 ## 2. Check by hand
 
@@ -25,9 +25,9 @@ Every batch:
 - DC-06 the app's RULES block is 10,000 characters or less, with no "Changed since" line older than 7 days; otherwise tell the designer and propose the move (SF-10)
 
 Screens:
-- DC-10 screen sizes against the current rule (2.1; read it again, another session may have changed it)
+- DC-10 screen sizes against the app's screen size rule (read it again, another session may have changed it), else general rule 2.1
 - DC-11 text level (7.13): no eyebrow or overline, no "Tap to", "Swipe to" or "Tip:" text, no subtitle repeating its title, no optional part text left on with filler, supporting lines within the app's Text level; screens raised to Guided are noted in the app's RULES
-- DC-12 separators (6.21): no text node holds values split by a typed "·", "•" or " | " on one line; the dot is off on the first visible item; no opacity on dots or text
+- DC-12 separators (6.22): no text node holds values split by a typed "·", "•" or " | " on one line (a bullet at the start of a paragraph line is fine); the dot is off on the first visible item; no opacity on dots or text
 - DC-13 line breaks: text you touched that wraps to two or three lines and is not a paragraph has had the balance pass (references/identity.md, Premium finish), and the screenshot shows no lone last word
 - DC-14 stray edges: hand-placed children (absolute, or in a frame without auto layout) whose left, right or center edge sits 1 to 8 px off a sibling's or the frame padding's edge, unless an app rule offsets them. Skip the insides of instances and vector art
 - DC-15 signature (once the app has approved style or art rules): each moment screen you touched uses at least one signature element, and no screen still shows the base placeholder typeface or colors, except logged known limits, wireframes and choices an app rule made (references/identity.md)
@@ -53,7 +53,7 @@ Wrap apps also check the wrap items in references/legacy-wraps.md.
 
 ## 3. Report
 
-- Fix every flag, or list what is left and why (10.2).
+- Fix every flag, or list what is left and why.
 - Report only counts that aren't zero, with up to 10 node ids each. Never full node dumps.
 - Then look at the screens you touched at a small size, at 375 and 360 wide, with `node.screenshot()` in the same use_figma call as the check or the next one (up to five per call). A screenshot shows resolved variables, so it can't show wrong bindings or fallback colors: counts first, screenshot second.
 - In the base, rewrite the HANDOFF section if it is older than the newest changelog line.
