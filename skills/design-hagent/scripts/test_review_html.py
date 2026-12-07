@@ -205,6 +205,30 @@ class ReviewHtmlTest(unittest.TestCase):
             first_call = js.find(name + '(')
             self.assertLessEqual(decl, first_call, name + ' is used before it is defined')
 
+    def test_second_round_same_day_compares_with_the_first(self):
+        self.run_review(review('2026-11-01', [issue('DR-001', '1:5'), issue('DR-002', '1:6')]), 'a')
+        d = review('2026-11-01', [issue('DR-001', '1:5')])
+        d['round'] = 2
+        out, html = self.run_review(d, 'b')
+        self.assertTrue(out.endswith('review-2026-11-01-2.html'))
+        data = review_html.read_embedded(out)
+        self.assertEqual(data['previous'], 'review-2026-11-01.html')
+        self.assertEqual([i['status'] for i in data['issues']], ['open'])
+        self.assertEqual([i['rule'] for i in data['solved']], ['DR-002'])
+        d['round'] = 3  # round 3 compares with round 2, never with itself
+        out, html = self.run_review(d, 'c')
+        self.assertEqual(review_html.read_embedded(out)['previous'], 'review-2026-11-01-2.html')
+
+    def test_type_and_priority_counts_include_solved(self):
+        a = issue('DR-001', '1:5', sev='P1'); a['type'] = 'Contrast'
+        self.run_review(review('2026-11-01', [a, issue('DR-002', '1:6')]), 'a')
+        b = issue('DR-002', '1:6'); b['type'] = 'Layout'
+        out, html = self.run_review(review('2026-11-08', [b]), 'b')
+        self.assertIn('data-k="t" data-f="Contrast">Contrast 1<', html)  # the solved one still shows under its type
+        self.assertIn('data-k="v" data-f="P1">P1 1<', html)
+        self.assertIn('data-k="v" data-f="all">All 2<', html)
+        self.assertIn('F[k]=f', review_html.JS)  # chips recount live against the other filters
+
     def test_landscape_images_use_the_full_width(self):
         d = review('2026-11-01', [issue('DR-001', '1:5')])
         d['screens'][0]['size'] = [1536, 1024]

@@ -52,8 +52,7 @@ return ['v','t'].some(k=>F[k]!=='all'&&e.dataset[k]!==F[k]);};
 const store=()=>JSON.parse(localStorage.getItem(SK)||'{}');
 function mark(li,sk){same(li.dataset.i).forEach(x=>{x.dataset.x=sk?'1':'0';x.classList.toggle('skipped',!!sk);});
 li.querySelector('.skip').textContent=sk?LB.unskip:LB.skip;li.querySelector('.why').textContent=sk?(LB.skipped+(sk.reason?': '+sk.reason:'')+(sk.date?' · '+sk.date:'')):'';li._sk=sk;}
-function counts(){const lis=[...document.querySelectorAll('li[data-i]')];document.querySelectorAll('.chip[data-k="s"]').forEach(c=>{const f=c.dataset.f;
-const n=lis.filter(l=>{const sk=l.dataset.x==='1';return f==='all'||(f==='skipped'?sk:!sk&&l.dataset.s===f);}).length;c.textContent=c.textContent.replace(/\d+$/,n);});}
+function counts(){const lis=[...document.querySelectorAll('li[data-i]')];document.querySelectorAll('.chip').forEach(c=>{const k=c.dataset.k,f=c.dataset.f,keep=F[k];F[k]=f;const n=lis.filter(l=>!off(l)).length;F[k]=keep;c.textContent=c.textContent.replace(/\\d+$/,n);});}
 function apply(){document.querySelectorAll('[data-i],li[data-s]').forEach(e=>e.classList.toggle('hide',off(e)));
 let head=null,shown=false;const end=()=>{if(head)head.classList.toggle('hide',!shown);};
 document.querySelectorAll('main>h2.group,main>section.screen').forEach(x=>{if(x.tagName==='H2'){end();head=x;shown=false;return;}
@@ -67,7 +66,7 @@ document.querySelector('.export').onclick=()=>{const out=[...document.querySelec
 title:l.dataset.title,screen:l.dataset.screen,skipped:l._sk}));const a=document.createElement('a');
 a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:'application/json'}));a.download='skipped-'+SK.split('|').pop()+'.json';a.click();};
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip[data-k="'+c.dataset.k+'"]').forEach(x=>x.classList.toggle('on',x===c));
-F[c.dataset.k]=c.dataset.f;apply();});
+F[c.dataset.k]=c.dataset.f;apply();counts();});
 document.querySelectorAll('li[data-i],.dot[data-i]').forEach(e=>{const n=e.dataset.i;
 e.addEventListener('mouseenter',()=>same(n).forEach(x=>x.classList.add('hl')));
 e.addEventListener('mouseleave',()=>same(n).forEach(x=>x.classList.remove('hl')));
@@ -86,9 +85,15 @@ def read_embedded(path):
     return json.loads(m.group(1)) if m else None
 
 
+def order(path):
+    """(date, round) of a report file: review-2026-12-01.html is round 1, review-2026-12-01-2.html round 2."""
+    m = re.fullmatch(r'review-(\d{4}-\d{2}-\d{2})(?:-(\d+))?\.html', os.path.basename(path))
+    return (m.group(1), int(m.group(2) or 1)) if m else None
+
+
 def previous(folder, out):
-    older = [p for p in glob.glob(os.path.join(folder, 'review-*.html')) if os.path.basename(p) < os.path.basename(out)]
-    return max(older, key=os.path.basename) if older else None
+    older = [p for p in glob.glob(os.path.join(folder, 'review-*.html')) if order(p) and order(p) < order(out)]
+    return max(older, key=order) if older else None
 
 
 def check(d):
@@ -138,7 +143,8 @@ def main(argv):
         d = json.load(f)
     check(d)
     t = L.get(d.get('language', 'en'), L['en'])
-    out = os.path.join(folder, 'review-%s.html' % d['date'])
+    rnd = int(d.get('round', 1))  # a second review the same day gets its own page and compares with the first
+    out = os.path.join(folder, 'review-%s%s.html' % (d['date'], '-%d' % rnd if rnd > 1 else ''))
     screens = {s['id']: s for s in d['screens']}
     def load(rel, what):
         p = os.path.join(folder, rel)
@@ -195,10 +201,12 @@ def render(d, data, screens, t):
     h[-1] = h[-1][:-len('<div class="chips">')]  # rows below carry their own wrappers
     row('s', t['status'], chips)
     h.append('<button class="export">%s</button>' % e(t['export']))
-    row('v', t['priority'], [('all', t['all'], len(issues))] + [(s, s if s != 'UX' else t['ux'], cnt(lambda i, s=s: i.get('severity') == s)) for s in SEV])
+    every = issues + solved  # a filter row shows solved items too, so it counts them
+    cnt_all = lambda f: sum(1 for i in every if f(i))
+    row('v', t['priority'], [('all', t['all'], len(every))] + [(s, s if s != 'UX' else t['ux'], cnt_all(lambda i, s=s: i.get('severity') == s)) for s in SEV])
     types = sorted({i['type'] for i in issues + solved if i.get('type')})
     if types:
-        row('t', t['type'], [('all', t['all'], len(issues))] + [(ty, ty, cnt(lambda i, ty=ty: i.get('type') == ty)) for ty in types])
+        row('t', t['type'], [('all', t['all'], len(every))] + [(ty, ty, cnt_all(lambda i, ty=ty: i.get('type') == ty)) for ty in types])
     h.append('</header><main>')
     if d['_sheets']:  # each sheet image appears once; screens show their slice of it
         h.append('<style>%s</style>' % ''.join('.sh%d{background-image:url(%s)}' % (sh['_n'], sh['_img']) for sh in d['_sheets'].values()))
