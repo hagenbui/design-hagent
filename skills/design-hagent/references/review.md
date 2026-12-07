@@ -6,9 +6,9 @@ This review judges whether screens work for people: legibility, tap areas, navig
 
 ## How it fits with the rest of the skill
 
-- The done check (SKILL.md) asks "is it built right": tokens, text styles, bindings, wraps, structure. Run it first.
+- The done check (SKILL.md) asks "is it built right": tokens, text styles, bindings, parts, structure. Run it first.
 - This review asks "does it work for the user". Run it after a flow section is done, or when the designer asks.
-- In a file of this system, follow the read order in SKILL.md first (RULES block in full). A file rule wins over a review rule. If they clash, report it as a question, not a failure.
+- In a file of this system, follow "Start of a session" in SKILL.md first (the app's RULES block in full). A file rule wins over a review rule. If they clash, report it as a question, not a failure.
 
 ## Boundaries
 

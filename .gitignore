@@ -2,3 +2,6 @@
 Claude outputs/
 output/
 proposals/
+.venv/
+.claude/worktrees/
+__pycache__/

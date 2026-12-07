@@ -6,7 +6,7 @@ An app built only from defaults looks machine-made: it could be any app with the
 
 ## Where it lives
 
-- The signature lives only in the tier 2 file: the style rules in its RULES block (the template's style rules 2.1, 2.2, 2.4, under a "Signature" heading), patterns, motifs and art as parts on page App Components, values in App Color and Typography. Never in the base (Core principle).
+- The signature lives only in the app file: the style rules in its RULES block (the template's style rules 2.1, 2.2, 2.4, under a "Signature" heading), patterns, motifs and art as parts on page App Components, values in App Color and Typography. Never in the base (Core principle).
 - **What counts as the app's signature rules:** any approved rule that fixes the look, whatever its heading: the style rules (2.1, 2.2, 2.4), an art rule, or a separate block such as ART DIRECTION. An app needs no heading named "Signature". Rules still marked Pending or draft don't count yet.
 - Everything here is a suggestion until the designer approves it (Approval loop). Never invent a logo, mascot or brand color; ask for brand material first. Never copy another app's look, art or mascot.
 
@@ -55,7 +55,7 @@ The typeface does more for the look than any other single choice, and the base's
 - **Platform or custom.** The platform face (SF Pro on iOS, Roboto on Android) is native, free and safe for body and controls. A custom face carries the signature. Use at most two families: one custom family for everything, or a display face for moment screens plus a neutral body face.
 - **Pairing.** Contrast on one clear axis: a serif or characterful display over a neutral sans body, or one family at two clearly different weights or widths. Two similar sans faces read as a mistake. Display type stays on moment screens (Display type, above).
 - **Readability.** Body set at the base text sizes (7.11 table) with an open x-height; check a title and a body line at the largest accessibility text size. If the app shows times, prices or counters, the face needs tabular figures (Premium finish).
-- **License and source.** Prefer open faces (Google Fonts, OFL) or one the brand owns. Note the source and license in the rule, since developers must bundle the font in the app; a commercial face needs the designer's OK and an app embedding license. The face must be available in Figma for the whole team (a font installed only on your machine is not). Changing the font variables: references/wraps.md, gotcha.
+- **License and source.** Prefer open faces (Google Fonts, OFL) or one the brand owns. Note the source and license in the rule, since developers must bundle the font in the app; a commercial face needs the designer's OK and an app embedding license. The face must be available in Figma for the whole team (a font installed only on your machine is not). Changing the font variables: rules/parts.md, gotcha.
 
 ## Loud and quiet screens
 
@@ -67,14 +67,14 @@ The typeface does more for the look than any other single choice, and the base's
 ## Native first
 
 The most common mobile tell is an app that looks ported from a website: platform controls redrawn for flavor. People trust controls they already know.
-- Keep the platform's behavior and shape for switches, pickers, steppers, segmented controls, alerts, action sheets, sheets (swipe to dismiss), navigation bars, tab bars and back (the iOS edge swipe, the Android system back). The base parts are built for this; style them through wraps (color, type, radius tokens), not by changing their structure.
+- Keep the platform's behavior and shape for switches, pickers, steppers, segmented controls, alerts, action sheets, sheets (swipe to dismiss), navigation bars, tab bars and back (the iOS edge swipe, the Android system back). The base parts are built for this; style them through values (color, type, radius tokens), not by changing their structure.
 - Put the signature where it belongs: art, motif, display type, color and the signature moment. Not into redrawn controls.
 - One icon set per app, matching the platform's icon weight and alignment; don't mix a web icon set in.
 
 ## Premium finish
 
-An app looks premium because of restraint and finished details, not extra decoration. These are the details that separate a polished app from a sloppy one. Each is a wrap or note decision, made once, not a per-screen effect.
-- **Continuous corners.** iOS draws smooth (squircle) corners, not plain circular arcs. On iOS wraps, set corner smoothing to Figma's iOS preset (60%), so cards and buttons sit well next to system controls. Android keeps plain rounded corners (Material shapes).
+An app looks premium because of restraint and finished details, not extra decoration. These are the details that separate a polished app from a sloppy one. Each is a part or note decision, made once, not a per-screen effect.
+- **Continuous corners.** iOS draws smooth (squircle) corners, not plain circular arcs. On iOS parts, set corner smoothing to Figma's iOS preset (60%), so cards and buttons sit well next to system controls. Android keeps plain rounded corners (Material shapes).
 - **Nested radius.** An inner corner is the outer corner minus the padding between them (a card with radius 24 and padding 12 holds an image with radius 12), with zero as the floor. The same radius at two depths looks off.
 - **One depth method.** Show layers one way per app: a background step, one very soft shadow, or a hairline border, used the same everywhere. Hard shadows, a border plus a shadow, or depth on every element look amateur. Write the choice as an app rule.
 - **Tabular numbers.** Times, prices, timers, counters and anything that changes in place use tabular (fixed-width) digits so the text doesn't jitter. One time and date format per app (not "09:00 AM" on one screen and "7:00 AM" on another).
@@ -88,7 +88,7 @@ An app looks premium because of restraint and finished details, not extra decora
 
 ## Making art consistent
 
-- Write one style prompt block in English per app, approved with the kit, and paste it unchanged into every image prompt (SKILL.md, Images and art). Only the subject changes between prompts.
+- Write one style prompt block in English per app, approved with the kit, and paste it unchanged into every image prompt (Images and art, below). Only the subject changes between prompts.
 - Compare each new image with two approved ones before placing it. A different line weight, light or color set is redone, not kept.
 - Patterns and motifs are built once as App Components (a tile or a frame part), bound to App Color, and instanced.
 
@@ -106,3 +106,13 @@ Good heuristics also cut text: when the screen does the right thing, it needs no
 ## Sources
 
 Apple HIG Branding (developer.apple.com/design/human-interface-guidelines/branding), Anthropic "Improving frontend design through Skills" (claude.com/resources/articles/improving-frontend-design-through-skills: distributional convergence, decisive type contrast, one orchestrated motion moment), the Impeccable skill (pbakaus/impeccable: craft floor defaults, iOS and Android slop tests), Fast Company "Big tech is cutewashing its AI agents" (mascots), Superdesign "How to make AI UI look less generic" (concrete specs over adjectives), NN/g ten usability heuristics (nngroup.com/articles/ten-usability-heuristics), Laws of UX: Hick's law and Peak-end rule (lawsofux.com), Apple HIG Undo and redo, Apple HIG Playing haptics, Rauno Freiberg "Invisible Details of Interaction Design" (rauno.me/craft/interaction-design: gestures), David Smith "Changing Corners" and the Apple squircle write-ups (continuous corners), and references/color.md for palette taste. Written 2026-11-27 from the designer's request and online research the same day; Premium finish added 2026-11-28.
+
+## Images and art
+
+Moved from SKILL.md in 4.0, unchanged.
+
+- Always make images (illustrations, icons as art, photos, backgrounds, style tile art) with the OpenAI image generation connector. Write the prompt in English.
+- If that connector isn't available in this session, fails, or can't make what's needed (size, transparency, format), stop and ask the designer first. Say why it can't be used and which other way you would use (for example Figma's generate_image, a vector illustration, or a placeholder). Never switch to another image tool on your own.
+- Every image prompt starts with the app's approved style prompt block, unchanged, so all art shares one style (references/identity.md, "Making art consistent"). No block yet: draft one with the signature kit and get it approved before making art. The one exception is stage 3 style tiles: at most one image per direction, on the tile's moment screen only, made with that direction's draft block and labeled "Draft art", never placed on an app screen and remade with the approved block once a direction is approved (references/new-app.md, "Stage 3: Visual exploration").
+- Until art is approved, use the Illustration text box (references/new-app.md, stage 4), except the one Draft art image per stage 3 tile.
+- Screenshots of other apps on the stage 3 page Market scan are reference, not art: they are downloaded from Mobbin or store listings, not generated, and never go on screens or parts (references/new-app.md, "3a. Market scan").

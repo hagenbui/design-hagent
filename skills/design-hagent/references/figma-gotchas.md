@@ -2,7 +2,7 @@
 
 Part of the design-hagent skill. Read before your first use_figma call in a session. SKILL.md still applies.
 
-- Gotchas for building and extending parts are in references/wraps.md, and adding a spec block is in references/new-app.md.
+- Gotchas for building parts are in rules/parts.md, wrap recipes in references/legacy-wraps.md, and adding a spec block is in references/new-app.md.
 - `figma.getNodeByIdAsync(id)` reaches nodes on other pages without switching the current page, so one call can read or set many parts.
 - `figma.spec.setContent` on a block that has a table can fail with "ambiguous table column correspondence". Write the block with a placeholder line, then put the table in with `editContent`.
 - Set `figma.skipInvisibleInstanceChildren = false` before touching hidden instance children.

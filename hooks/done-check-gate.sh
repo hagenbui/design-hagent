@@ -32,6 +32,6 @@ unchecked=$(grep -E '"type": *"user"|use_figma"|figma_execute"|design-hagent' "$
 
 [ "$unchecked" = yes ] || exit 0
 cat <<'EOF'
-{"decision": "block", "reason": "design-hagent: you changed the Figma file in this turn and the DONE CHECK SCRIPT has not run since the last change. Before you finish, run the done check as SKILL.md says (Done check: read the script, run it with ROOT_ID and APP_PREFIX, report non-zero counts, then a small screenshot). If the designer told you to skip it, or this turn only edited agent blocks, say that in one line and stop."}
+{"decision": "block", "reason": "design-hagent: you changed the Figma file in this turn and the DONE CHECK SCRIPT has not run since the last change. Before you finish, run the done check (references/done-check.md: send the loader with ROOT_ID and APP_PREFIX set, report non-zero counts, then a small screenshot). If the designer told you to skip it, or this turn only edited agent blocks, say that in one line and stop."}
 EOF
 exit 0

@@ -13,7 +13,7 @@ Every app sitemap includes these flows unless the brief rules one out. Mark each
 
 ## Permissions (Android and iOS)
 
-This rule applies to any flow that asks for a permission. It is not one of the standard flows above. No custom permission ask on either platform: the system alert is the only place where people choose Allow or Don't Allow.
+This is general rule 6.18 (review rule DR-123). It applies to any flow that asks for a permission. It is not one of the standard flows above. No custom permission ask on either platform: the system alert is the only place where people choose Allow or Don't Allow.
 - Flow: the action that needs the permission (tap Scan, tap Add photo) links straight to the system alert, for example "Scan · Dialog" then "Allow" to the feature and "Don't Allow" to the denied state. Ask at that action, not in onboarding, unless the app can't start without it.
 - No custom screen, sheet, dialog or tooltip that asks for or leads into the system alert, whatever its button says (Allow, Continue, Next, Turn on, Try again). No picture of the alert, no reward for allowing, no arrow pointing at its buttons.
 - The alert is system UI: draw it only as a labeled mock per platform, with no app styling and the system's own buttons.

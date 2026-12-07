@@ -2,6 +2,20 @@
 
 Part of the design-hagent skill. Read when you write, merge or review a skill finding. The boundaries in SKILL.md ("Skill findings") always apply: write only during authorized write work, never change the skill from a finding, and only the designer reviews or approves.
 
+## When to collect and where to write
+
+Moved from SKILL.md in 4.0, unchanged.
+
+Each tier 2 file has a block SKILL FINDINGS on AGENT RULES (PROJECT): evidence about how agents work, kept for the designer to review. FINDINGS stays for base part gaps.
+- Collect a finding when the designer corrects you, you repeat a mistake, an instruction misled you or was missing, a tool behaved in a way this skill doesn't warn about, a check was missing, or a base/app mismatch teaches a workflow lesson. One app's visual preference is an app rule, not a finding.
+- Write only during write work you are authorized for, into an existing block. If the cause matches an open item, add an "Also seen" line to it instead of a new id.
+- No block in the file: propose the finding in chat. Creating the block or editing RULES is rules maintenance and needs its own OK. An OK to build a screen is not one.
+- Read-only task: propose findings in chat and write nothing to Figma. In base work, propose lessons in chat too.
+- A designer correction still becomes an app rule through the Approval loop. The finding records only the workflow lesson.
+- Findings are evidence, not rules. Never change this skill from them. Only the designer moves an item to Reviewed, Approved or Rejected (an agent may reject a duplicate as merged).
+- At session end, list the open SF ids (Status not Applied or Rejected) in your report. When you are authorized to write and the block exists, also update its Handoff section.
+- Format, statuses, merging and the review steps: references/skill-findings.md.
+
 ## The block
 
 Block SKILL FINDINGS on page AGENT RULES (PROJECT) of each tier 2 file. Find it with `page.findOne(n=>n.type==='SPEC_BLOCK'&&n.name==='SKILL FINDINGS')`. Its shape:
@@ -61,7 +75,7 @@ Leave out "Applied" until Status is Applied, and "Also seen" until it happens.
 
 1. The designer asks for a review. Read the SKILL FINDINGS block of each app file the request names. Never say an app was checked without reading its block.
 2. Group items by cause across apps. Show each group in chat: the lesson, how many times it was seen and where, and the smallest change.
-3. Wait for an explicit approval per item. Then change the skill, bump its version, add the README line (name the SF ids and apps it came from), and update "Page format: skill x" on the base RULES block.
+3. Wait for an explicit approval per item. Then change the skill, bump its version, add the CHANGELOG.md line (name the SF ids it came from), and add a MIGRATIONS.md entry when the format in the files changed.
 4. In each app file where you have the rules maintenance OK, set Status Applied and fill in the Applied line. Without that OK, list in chat the ids still to update.
 
 ## Adding the block to a file that has none
