@@ -58,7 +58,7 @@ Exploration starts from the market, not a blank page. First see what apps in the
 ## Example
 
 **Start a new app file.** Prompt: "Start a new app called X on the base."
-- Check the base version and this skill's version.
+- Check this skill's version.
 - Ask the designer to duplicate the base and send the link. Then follow "Starting a fork app" in references/fork.md: what to remove, the app blocks, the stamp.
 - Ask the designer for what the base can't decide: screen size, typeface, colors, and whether IAA is on. Never invent them.
 - Add the app's rules page and change variable values only through the approval loop.

@@ -21,7 +21,7 @@ Part of the design-hagent skill. Read at the stamp check, when a file's stamp na
 
 The general rules version is now the skill version. "Base rules v0.4.8" is the last version the base blocks had. The copy was taken on 2026-12-07 after rule 6.21 (style switches) was added; a rule written into the base blocks after that is not in `rules/` and has to be carried over by hand.
 
-**New apps are forks.** An app started on 4.0 or later is a duplicate of the base, not of the Tier 2 Template, and has no wraps (references/fork.md). Its stamp reads "Fork of: base vX · skill Y · forked date · checked date".
+**New apps are forks.** An app started on 4.0 or later is a duplicate of the base, not of the Tier 2 Template, and has no wraps (references/fork.md). Its stamp reads "Fork of: base YYYY-MM-DD · skill Y · checked date"; the base version is a date (SKILL.md, Versions), and a fork stamp written with "base vX" is rewritten by the agent, without asking.
 
 **Wrap apps (every app started before 4.0) keep working unchanged.** To move a wrap app's stamp to skill 4.0:
 1. App Color: modes Light and Dark, both filled, and variables with the base Semantic names. The renames and the fill table are in references/color.md ("Filling App Color") and in CHANGELOG.md under 4.0.
@@ -33,7 +33,7 @@ The general rules version is now the skill version. "Base rules v0.4.8" is the l
 **Done check.** Base and fork files run it through `scripts/done-check-loader.js`. A wrap app sends `scripts/done-check.js` in full. When the script changes: change the base text node with the designer's OK, copy it to `scripts/done-check.js`, and put the new hash into the loader (EXPECTED). A fork made earlier still holds the old text and answers SCRIPT CHANGED: replace its node with the designer's OK, and send the script in full until then.
 
 **Still to do in the files** (not done on 2026-12-07; each needs the designer's OK):
-- Base: remove the frozen blocks RULES and PATTERNS once nobody uses skill 3 (WRAP LIST stays while any wrap app exists), and write the base version as the first line of PROGRESS.
+- Base: remove the frozen blocks RULES and PATTERNS once nobody uses skill 3 (WRAP LIST stays while any wrap app exists).
 - Base: move old CHANGELOG, AUDIT and finished ROADMAP entries out of the blocks agents read.
 - Base: take the app names out of the comments of the text node DONE CHECK SCRIPT, then put the new hash into the loader (EXPECTED).
 - Tier 2 Template: its stamp still says skill 2.8. It is no longer the start of new apps.

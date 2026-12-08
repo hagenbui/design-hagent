@@ -110,13 +110,13 @@ Findings waiting for review go in the base PROGRESS block (P pattern, D defect, 
 ## Versions
 
 - **Skill version**: top of this file. It is also the version of the general rules. Bump it only when the designer says so. A major bump (3 to 4) means the format in the files changed.
-- **Base version**: the version of the base file's parts and variables, on the first line of the base PROGRESS block. Read it there, never from notes. Not there yet: ask the designer, never invent one. Only the designer bumps it.
-- **App stamp**: one line under the title of the app's RULES block. Fork app: "Fork of: base vX · skill Y · forked date · checked date". Wrap app: "Built on: ...".
+- **Base version**: a date, the newest line of the base CHANGELOG block. The base has no version number: never ask the designer for one.
+- **App stamp**: one line under the title of the app's RULES block. Fork app: "Fork of: base YYYY-MM-DD · skill Y · checked date". Wrap app: "Built on: ...".
 
-At the start of app work, compare the stamp with this skill's version and the base version:
+At the start of app work, compare the stamp with this skill's version:
 - Skill newer: apply what MIGRATIONS.md lists for the versions in between, then update the stamp. A step that creates a block or edits RULES needs the designer's OK first. Without it, leave the stamp and say what is pending.
-- Base newer: tell the designer. A fork app updates only when they ask (references/fork.md, "Updating from the base"). Wrap app: references/legacy-wraps.md, Stamp.
-- Stamp missing: add it after reading both, and say so. No RULES block at all: references/new-app.md.
+- Base newer: a fork app never checks, it updates only when the designer asks (references/fork.md, "Updating from the base"). Wrap app: references/legacy-wraps.md, Stamp.
+- Stamp missing, or its base part is not a date ("vX"): write it yourself and say so in one line. Base date unknown: the oldest date in the app's CHANGELOG. No RULES block at all: references/new-app.md.
 - Never move a stamp past a checklist item (done check, standard flows, language flow) the app doesn't meet. Ask the designer: add it, or rule it out in BRIEF.
 
 ## Done check
