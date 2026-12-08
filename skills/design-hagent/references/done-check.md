@@ -22,7 +22,7 @@ Every batch:
 - DC-03 tokens, colors or styles that are not in the approved lists
 - DC-04 instances whose fills, strokes or effects differ from their main component (leftover overrides), and detached instances
 - DC-05 no real names, emails, phone numbers, addresses or websites of people, developers, studios or companies in any text layer (search for known names, replace with placeholders)
-- DC-06 the app's RULES block is 10,000 characters or less, with no "Changed since" line older than 7 days; otherwise tell the designer and propose the move (SF-10)
+- DC-06 the app's RULES block is 10,000 characters or less, and no line under Claims or "Changed since" is over its limit or age (SKILL.md, Writing agent blocks): trim it now, without asking. Still over: tell the designer which rules could move (SF-10)
 
 Screens:
 - DC-10 screen sizes against the app's screen size rule (read it again, another session may have changed it), else general rule 2.1
