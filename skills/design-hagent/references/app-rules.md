@@ -24,7 +24,7 @@ An app rule sits next to what it governs, so a session reads it only when it tou
 - A rule about several parts: PATTERNS, and each part's "App rule:" line points to it.
 - No PATTERNS or LOOK block yet: propose it to the designer; until then the rule stays in RULES.
 - Never copy a rule from another app. A trial app's rules are its own.
-- A rule from a correction covers its class ("cards that float"), not the one screen and not everything. The designer changing by hand what you built is a correction too: propose their value as the rule. No reason given: ask, never invent the "Why:".
+- A rule from a correction covers its class ("cards that float"), not the one screen and not everything. The designer changing by hand what you built is a correction too: propose it as the rule, unless it is one screen's content. No reason given: ask, never invent the "Why:".
 - Read side: before you use or change a part or a variable, read its description (SKILL.md, Start of a session).
 
 ## The start card (block RULES)
