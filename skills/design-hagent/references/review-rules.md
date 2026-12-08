@@ -4,7 +4,7 @@ Part of the design review (references/review.md). Read the groups a screen needs
 
 Each rule: id, title, kind (measure = a number decides; judge = a reasoned call), scope (screen or flow), what to check, when it applies, the exception, source. Ids follow the legacy rulebook (MDR-0xx became DR-0xx), so old Varmeta reports map one to one. Ids from DR-101 up are new in this skill and have no legacy match. The legacy book had no rules 004 to 024, 033, 047, 051 to 053, 061, 062, 064, 093, 094.
 
-A rule in the file's RULES block wins over these. Check platform rules (iOS only, Android only) only once the platform is known.
+An app rule in the file wins over these, wherever it sits (references/app-rules.md). Check platform rules (iOS only, Android only) only once the platform is known.
 
 ## Accessibility
 
@@ -132,7 +132,7 @@ A rule in the file's RULES block wins over these. Check platform rules (iOS only
 
 ## Color palette
 
-Color audit rules, added in skill 2.20 (2026-11-26). The craft behind them is in references/color.md. Contrast itself stays DR-001 and DR-002. Read the app's palette rule in its RULES block first: an approved choice there wins. Count what you see (hues, where the primary appears, area share) and report the counts as evidence.
+Color audit rules, added in skill 2.20 (2026-11-26). The craft behind them is in references/color.md. Contrast itself stays DR-001 and DR-002. Read the app's palette rule first (block LOOK, or RULES in the old form): an approved choice there wins. Count what you see (hues, where the primary appears, area share) and report the counts as evidence.
 
 - **DR-101 Color is scarce** (judge, screen). Neutrals carry most of the screen; strong color marks the main action, the selected state or one highlight. Fail when three or more large saturated areas compete, or nothing stands out. Except: art, photos, games, kids screens with a rule allowing more. Sources: apple-color, refactoring-ui-color.
 - **DR-102 One action color** (judge, flow). The primary color marks what can be tapped or what is selected, and is not used for plain headings, body text or decoration. Except: brand art. Source: apple-color.
@@ -147,7 +147,7 @@ Color audit rules, added in skill 2.20 (2026-11-26). The craft behind them is in
 
 ## Distinctive look and smart UX
 
-Added in skill 2.21 (2026-11-27). The craft behind them is in references/identity.md. Read the app's signature rules first: approved style and art rules in RULES and any block it points to for art (such as ART DIRECTION), whatever their heading (references/identity.md, "What counts as the app's signature rules"). DR-121 and DR-122 check the finish (references/identity.md, "Premium finish"). DR-111 to DR-114 fail only against such an approved rule or a countable tell; with none, report them as "Góp ý UX" and suggest a kit. Count what you see (tells, signature elements per moment screen, text layers) and report the counts.
+Added in skill 2.21 (2026-11-27). The craft behind them is in references/identity.md. Read the app's signature rules first: approved style and art rules in LOOK, in RULES (old form) and in any block it points to for art (such as ART DIRECTION), whatever their heading (references/identity.md, "What counts as the app's signature rules"). DR-121 and DR-122 check the finish (references/identity.md, "Premium finish"). DR-111 to DR-114 fail only against such an approved rule or a countable tell; with none, report them as "Góp ý UX" and suggest a kit. Count what you see (tells, signature elements per moment screen, text layers) and report the counts.
 
 - **DR-111 Not generic** (judge, screen). Fail when three or more generic tells from references/identity.md show with no app rule choosing them, or the base placeholder typeface or colors still show. Except: wireframes (new app stage 4), base colors logged as known limits in FINDINGS (finding T2, as in DR-104), and a typeface or color an app rule chose. Source: apple-branding.
 - **DR-112 Signature on moment screens** (judge, flow). Splash, onboarding, empty, result, success and paywall use the app's signature elements (art, motif, display type); a flat, art-less moment screen fails. Except: system UI. Sources: apple-branding, lawsofux-peak-end.

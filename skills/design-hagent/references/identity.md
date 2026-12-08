@@ -6,7 +6,7 @@ An app built only from defaults looks machine-made: it could be any app with the
 
 ## Where it lives
 
-- The signature lives only in the app file: the style rules in its RULES block (the app's own style rules, numbered 2.1, 2.2 and 2.4 in the template, under a "Signature" heading), patterns, motifs and art as parts on page App Components, values in App Color and Typography. Never in the base.
+- The signature lives only in the app file: the style and art rules in its block LOOK (an app in the old form: its RULES block, numbered 2.1, 2.2 and 2.4 in the template, under a "Signature" heading), patterns, motifs and art as parts on page App Components, values in App Color and Typography. Never in the base.
 - **What counts as the app's signature rules:** any approved rule that fixes the look, whatever its heading: the style rules (2.1, 2.2, 2.4), an art rule, or a separate block such as ART DIRECTION. An app needs no heading named "Signature". Rules still marked Pending or draft don't count yet.
 - Everything here is a suggestion until the designer approves it (Approval loop). Never invent a logo, mascot or brand color; ask for brand material first. Never copy another app's look, art or mascot.
 

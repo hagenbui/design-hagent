@@ -22,7 +22,7 @@ Every batch:
 - DC-03 tokens, colors or styles that are not in the approved lists
 - DC-04 instances whose fills, strokes or effects differ from their main component (leftover overrides), and detached instances
 - DC-05 no real names, emails, phone numbers, addresses or websites of people, developers, studios or companies in any text layer (search for known names, replace with placeholders)
-- DC-06 the app's RULES block is 10,000 characters or less, and no line under Claims or "Changed since" is over its limit or age (SKILL.md, Writing agent blocks): trim it now, without asking. Still over: tell the designer which rules could move (SF-10)
+- DC-06 the app's RULES block is within its limit (start card 3,000 characters, old form 10,000: references/app-rules.md), and no line under Claims or "Changed since" is over its limit or age: trim logs now, without asking. Still over: tell the designer which rules could move (SF-10)
 
 Screens:
 - DC-10 screen sizes against the app's screen size rule (read it again, another session may have changed it), else general rule 2.1
@@ -43,7 +43,8 @@ Flows:
 Parts:
 - DC-30 inside every part you touched: slot content and each nested instance, not only the outer layer, have text styles, bindings and effects that match the rules and the main component (SF-1)
 - DC-31 buttons whose height, radius or padding don't match their size variant
-- DC-32 icon vectors whose stroke weight doesn't follow the icon size rule in the app's RULES (none there: log a Q finding)
+- DC-32 icon vectors whose stroke weight doesn't follow the app's icon size rule (on the icon part or in LOOK; none: log a Q finding)
+- DC-33 every part you used or touched: the "App rule:" line in its description, if any, is followed on the screens you touched
 
 Color (references/color.md):
 - DC-40 every app color variable has a value in Light and in Dark

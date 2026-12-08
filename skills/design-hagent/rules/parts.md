@@ -91,6 +91,7 @@ Every public base part and every app part has a description in this form (base r
 - Motion: only when the part moves or changes state visibly. Trigger, response, duration token, easing token, and what Reduce Motion shows instead (references/motion.md). Example: Bottom Sheet | open | slides up, scrim fades | duration-md, easing-enter | Reduce Motion: fade.
 - Invalid combinations: what must not be set together, written as the problem plus the fix.
 - Rule refs and the date last reviewed.
+- App rule: in an app file only, one line: what this app alone asks of the part (references/app-rules.md).
 
 App parts also start with "Wraps: ...", "Fork of: ..." or "Local, no base match" (mix model). Set a description only on a component or component set, never on an instance.
 

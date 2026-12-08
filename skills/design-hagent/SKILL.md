@@ -12,7 +12,7 @@ The goal: an agent given a prompt builds a full working IAA/IAP (ad and in-app p
 ## Where the rules are
 
 - **General rules**, the same for every app: the `rules/` folder of this skill. Read only the file a task needs (table below).
-- **App rules**, one app's own choices: the RULES block in that app's Figma file.
+- **App rules**, one app's own choices: in that app's Figma file, next to what they govern (references/app-rules.md).
 - **Who wins**: the designer's chat, then the app rules, then the general rules, then the rest of this skill.
 - The base file's RULES, PATTERNS and WRAP LIST blocks are a frozen copy for skill 3 users. Never edit them, and read only WRAP LIST, only in wrap app work.
 
@@ -24,8 +24,8 @@ Links and keys: references/figma-files.md. App files and reference files are con
 
 - **Base**, "Design System Base": the framework every app starts from. Plain and app-agnostic: its Inter typeface and its colors are placeholders, and no app theme or app mode ever goes into it. Its agent pages: AGENT ROADMAP (blocks LOCKS, ROADMAP), AGENT PROGRESS (PROGRESS with its HANDOFF section, AUDIT, CHANGELOG), AGENT RULES (text node DONE CHECK SCRIPT, plus the frozen blocks). Previews and test screens go on page Design, to the right of existing frames. Hidden "_OLD ... text" nodes are never read or edited.
 - **Fork app** (every app started on skill 4.0 or later): a duplicate of the base. All parts, variables and styles are its own, and its look is set by changing values. Read references/fork.md.
-- **Wrap app** (started before 4.0): uses the base as a library, with a page App Components of App/ wraps and a local App Color collection. Read references/legacy-wraps.md. It stays a wrap app until the designer asks to move it.
-- Every app file has a page AGENT RULES (PROJECT) with blocks RULES, FLOWS, MAPPING, FINDINGS, SKILL FINDINGS, CHANGELOG and UX COPY, and pages AGENT BRIEF (PROJECT) and AGENT SITEMAP (PROJECT). A trial app's rules are its own: never copy them into another file.
+- **Wrap app** (started before 4.0): uses the base as a library, with a page App Components of App/ wraps and a local App Color collection. Read references/legacy-wraps.md.
+- Every app file has a page AGENT RULES (PROJECT) with blocks RULES (start card), PATTERNS (any screen), LOOK (color, type, art), FLOWS (adding screens), MAPPING (a part), UX COPY (visible text), FINDINGS, SKILL FINDINGS and CHANGELOG, and pages AGENT BRIEF (PROJECT) and AGENT SITEMAP (PROJECT).
 - The old source app file (link from the designer) is read only. Never edit, sync or map it.
 
 A file belongs to the system if it is the base or the Tier 2 Template, or it has a page AGENT RULES or AGENT RULES (PROJECT). If it has neither and the designer didn't say it comes from the base, ask before applying this skill.
@@ -35,7 +35,7 @@ In the guides, "App Color" means the app's color variables: the Semantic collect
 ## Start of a session
 
 1. Base work: read the HANDOFF section of PROGRESS (offset and maxLines, not the whole block), and the LOCKS rows for the parts you will edit. Open ROADMAP, AUDIT or CHANGELOG only when the task needs them. To log, read the first 15 lines of CHANGELOG and add a line under today's date.
-2. App work: read the app's RULES block in full and check its stamp (Versions). Open its other blocks only when its read table says the task needs them.
+2. App work: read the app's RULES block in full and check its stamp (Versions). Open another block only when the task needs it (Files). Read a part's or variable's description before you use or change it: app rules live there.
 3. Read what the task needs, and nothing else:
 
 | Task | Read |
@@ -54,12 +54,13 @@ In the guides, "App Color" means the app's color variables: the Semantic collect
 | an animation, a transition, a toast, banner or undo, flow arrow labels | references/motion.md |
 | review, audit, critique or check screens (read only) | references/review.md |
 | before you say a batch is done | references/done-check.md |
+| an app rule, the RULES block | references/app-rules.md |
 | a skill finding | references/skill-findings.md |
 | two agents on one file | references/parallel-agents.md |
 
 Can't open a file: say so and ask, never guess its steps.
 
-After your context was summarized or cut: before the next write, read the app's RULES (in the base: HANDOFF) and the rule files for the task again. A summary is not the rules.
+After your context was summarized or cut: before the next write, do steps 1 to 3 again. A summary is not the rules.
 
 Agent pages are spec blocks. Find one with `page.findOne(n=>n.type==='SPEC_BLOCK'&&n.name==='RULES')`, read it with `figma.spec.getContent({specNodeId, offset, maxLines})` (text in `.markdown`, `hasMore` says there is more), edit with `figma.spec.editContent` (exact, unique matches). Never `setContent` a block that has content unless the designer asked for a rewrite.
 
@@ -88,8 +89,8 @@ Agent pages are spec blocks. Find one with `page.findOne(n=>n.type==='SPEC_BLOCK
 
 Only agents read the blocks. Keep them cheap to read:
 - Log only what a later session needs to act right (a decision, a rule change, an open item), in fragments: "date · id · what changed". Exact names and ids. No story, no counts, nothing the file or another block already says.
-- Line limits: CHANGELOG 200 characters, "Changed since" 120 (one per app rule change; read them before each done check), a claim 120, a request 200. A block's older note ("one line per day") is void.
-- At every write, trim without asking: your ended claims, "Changed since" lines older than 7 days, and text over a limit, moved to CHANGELOG first. Never a rule or another session's open claim.
+- Line limits: a CHANGELOG line 200 characters, "Changed since" 120 (one per app rule change; read them before each done check), a claim 120, a request 200. A block's older note ("one line per day") is void.
+- At every write, trim RULES without asking: your ended claims, "Changed since" lines older than 7 days, and Claims or "Changed since" text over its limit, moved to CHANGELOG first. Never a rule, a CHANGELOG line or another session's open claim.
 
 ## Approval loop (never skip)
 
@@ -103,21 +104,23 @@ A designer correction goes through the same steps, so they never say a thing twi
 
 Never do these without approval: write or change a rule; add, rename or delete a token, variable, mode or text style; change a component's structure or variants; publish, or delete a component.
 
-A rule is a few lines, then "Why:" in one sentence, then its source (designer, date). Point to variables instead of copying values. An app rule goes in the app's RULES block, which stays at 10,000 characters or less. A general rule is a change to `rules/` in the skill repo: make it only in a session that has the repo, otherwise propose it in chat.
+A rule is a few lines, then "Why:" in one sentence, then its source (designer, date). Point to variables instead of copying values. A general rule is a change to `rules/` in the skill repo: make it only in a session that has the repo, otherwise propose it in chat.
 
-Findings waiting for review go in the base PROGRESS block (P pattern, D defect, Q question, each with a node link). A gap an app finds in the base goes in that app's FINDINGS (T item) and gets a ROADMAP id in the base.
+Findings waiting for review go in the base PROGRESS block (P pattern, D defect, Q question, each with a node link).
 
 ## Versions
 
-- **Skill version**: top of this file. It is also the version of the general rules. Bump it only when the designer says so. A major bump (3 to 4) means the format in the files changed.
-- **Base version**: a date, the newest line of the base CHANGELOG block. The base has no version number: never ask the designer for one.
+- **Skill version**: top of this file. Bump it only when the designer says so.
+- **Base version**: a date, never a number, never asked of the designer. The base now: its newest CHANGELOG line. In a fork's stamp: the day it was forked.
 - **App stamp**: one line under the title of the app's RULES block. Fork app: "Fork of: base YYYY-MM-DD · skill Y · checked date". Wrap app: "Built on: ...".
 
 At the start of app work, compare the stamp with this skill's version:
-- Skill newer: apply what MIGRATIONS.md lists for the versions in between, then update the stamp. A step that creates a block or edits RULES needs the designer's OK first. Without it, leave the stamp and say what is pending.
+- Skill newer: apply what MIGRATIONS.md lists for the versions in between, with the OKs it asks for, then update the stamp. No OK: leave the stamp and say what is pending.
 - Base newer: a fork app never checks, it updates only when the designer asks (references/fork.md, "Updating from the base"). Wrap app: references/legacy-wraps.md, Stamp.
-- Stamp missing, or its base part is not a date ("vX"): write it yourself and say so in one line. Base date unknown: the oldest date in the app's CHANGELOG. No RULES block at all: references/new-app.md.
+- Stamp missing, or a fork's says "base vX": write it yourself and say so in one line. Fork day unknown: the oldest date in the app's CHANGELOG. No RULES block at all: references/new-app.md.
 - Never move a stamp past a checklist item (done check, standard flows, language flow) the app doesn't meet. Ask the designer: add it, or rule it out in BRIEF.
+
+**Offer a cleanup** once per session, in one line with your first report, without stopping the task: an app RULES in the old form or over its limit; in the base, the "Still to do" list in MIGRATIONS.md. On the OK, follow MIGRATIONS.md.
 
 ## Done check
 
@@ -136,7 +139,7 @@ When the designer corrects you, a mistake repeats, or an instruction or tool mis
 
 ## Languages
 
-What agents read is in English: this skill, every agent block in the files, layer, component, variable and style names, descriptions, image prompts. What only the team reads is in Vietnamese: canvas notes and pages made for the team. Screen copy and UX COPY stay in the app's language, the review report in the language the designer picks, chat in the designer's language. Existing text in the other language stays until that part is edited.
+What agents read is in English: this skill, every agent block in the files, layer, component, variable and style names, descriptions, image prompts. What only the team reads is in Vietnamese: canvas notes and pages made for the team. Screen copy and UX COPY stay in the app's language, chat in the designer's language. Existing text in the other language stays until that part is edited.
 
 ## Talking to the designer
 

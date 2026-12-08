@@ -9,7 +9,7 @@ Moved from SKILL.md in 4.0, unchanged.
 Each tier 2 file has a block SKILL FINDINGS on AGENT RULES (PROJECT): evidence about how agents work, kept for the designer to review. FINDINGS stays for base part gaps.
 - Collect a finding when the designer corrects you, you repeat a mistake, an instruction misled you or was missing, a tool behaved in a way this skill doesn't warn about, a check was missing, or a base/app mismatch teaches a workflow lesson. One app's visual preference is an app rule, not a finding.
 - Write only during write work you are authorized for, into an existing block. If the cause matches an open item, add an "Also seen" line to it instead of a new id.
-- No block in the file: propose the finding in chat. Creating the block or editing RULES is rules maintenance and needs its own OK. An OK to build a screen is not one.
+- No block in the file: propose the finding in chat. Creating the block or adding its row to RULES is rules maintenance and needs its own OK. An OK to build a screen is not one.
 - Read-only task: propose findings in chat and write nothing to Figma. In base work, propose lessons in chat too.
 - A designer correction still becomes an app rule through the Approval loop. The finding records only the workflow lesson.
 - Findings are evidence, not rules. Never change this skill from them. Only the designer moves an item to Reviewed, Approved or Rejected (an agent may reject a duplicate as merged).
@@ -63,7 +63,7 @@ Leave out "Applied" until Status is Applied, and "Also seen" until it happens.
 - Cause: "Confirmed" only for what you checked in the file or in tool output. Everything else is "Hypothesis".
 - Rule existed: "ignored" means the instruction was there and the agent didn't follow it. The fix is then a check, not a new rule.
 - Lesson: the smallest change that would have prevented it, in this order of preference: a check in the DONE CHECK SCRIPT, a clearer instruction, a gotcha. A new rule comes last.
-- One app's look (a lip, a color, a radius) is not a lesson. It belongs in that app's RULES.
+- One app's look (a lip, a color, a radius) is not a lesson. It is an app rule (references/app-rules.md).
 
 ## Merging duplicates
 
@@ -84,5 +84,5 @@ Only with the designer's rules maintenance OK, and with a line in the file's RUL
 1. `whoami`, check `specs_enabled`. On page AGENT RULES (PROJECT), `figma.spec.createOnCanvasAsync({ title: 'SKILL FINDINGS', content })`, placed clear of the other blocks. Read it back by name.
 2. Content: the title line, the intro line below, an empty items part and a `## Handoff` section with "Không có mục mở."
 3. Intro line: "Bằng chứng để cải thiện skill, không phải quy tắc. FINDINGS giữ thiếu sót của base. Trạng thái: Collected → Reviewed → Approved → Applied, hoặc Rejected. Chỉ designer duyệt. Định dạng: references/skill-findings.md trong skill."
-4. Add this row to the RULES "What to read, and when" table, after the FINDINGS row: `| SKILL FINDINGS | Logging a designer correction, a repeated mistake or a tool pitfall; reviewing skill lessons; ending a write session with open items | Read-only work, or no lesson and no open item |`
+4. If RULES still has a "What to read, and when" table (old form), add this row after the FINDINGS row: `| SKILL FINDINGS | Logging a designer correction, a repeated mistake or a tool pitfall; reviewing skill lessons; ending a write session with open items | Read-only work, or no lesson and no open item |`
 5. Move the "Built on" stamp and add a "Changed since" line.

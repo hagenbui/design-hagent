@@ -19,7 +19,7 @@ Until those are proven, do them one step at a time with the designer watching, a
 1. The designer saves a named version of the base ("base YYYY-MM-DD", today's date, in its version history), then duplicates the base (file name menu > Duplicate), renames the copy and sends its link. The named version is what a later update compares against. A file can't be duplicated from the API.
 2. The base version is today's date. It goes into the stamp. Never ask the designer for a version number.
 3. List what belongs to the base only and ask the designer once before removing it from the copy: the blocks PROGRESS, AUDIT, CHANGELOG, ROADMAP, LOCKS and the frozen RULES, PATTERNS and WRAP LIST, and the base's preview and test frames on page Design. Keep the text node DONE CHECK SCRIPT.
-4. With the designer's OK, add the app pages and blocks (SKILL.md, Files). From the Tier 2 Template take the block set and, for RULES, only the read table, Claims, Changed since, Settings and the empty section headings. Leave out its wrap rules (1.1 mix model, 1.3 to 1.6), its "Built on" line, the "wrap vs fork" row and the App Components line. Where the template says base RULES, write this skill's `rules/`. Never copy rules from another app.
+4. With the designer's OK, add the app pages and blocks (SKILL.md, Files). From the Tier 2 Template take the block set, add PATTERNS and LOOK as empty blocks with a title, and, for RULES, only Claims, Changed since, Settings and Pending (references/app-rules.md, The start card). Leave out its wrap rules (1.1 mix model, 1.3 to 1.6), its "Built on" line, the "wrap vs fork" row and the App Components line. Where the template says base RULES, write this skill's `rules/`. Never copy rules from another app.
 5. Write the stamp under the RULES title: "Fork of: base YYYY-MM-DD · skill Y · checked date".
 6. Go on with the new app process (references/new-app.md). Its stage 5 starts by setting the values below, then builds screens from the file's own parts.
 
@@ -54,7 +54,7 @@ Use the loader (references/done-check.md). Leave APP_PREFIX empty while the file
 Run it only when the designer asks to take a newer base. The app's stamp says which base date it was forked from (N); the newest line of the base CHANGELOG says what is current (M).
 
 1. Open the named version "base N" saved when the app was forked (none: ask the designer to open the base version history at that date). Compare base N with base M: which variables changed value, which parts changed, what was added or removed. Match parts and variables by id, styles by name.
-2. Compare the app with base N: everything that differs is the app's own change.
+2. Compare the app with base N: everything that differs is the app's own change. An "App rule:" line in a description is one: keep it when the base description changes.
 3. For each base change: if the app did not touch that item, it is safe to take. If the app touched it too, it is a conflict. Show the designer the safe list for one OK, and both sides of each conflict to choose from: keep the app's, take the base's, or merge by hand.
 4. Apply what was chosen, easiest first:
    - a variable value: set it by name
