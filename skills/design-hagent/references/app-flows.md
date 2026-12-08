@@ -74,7 +74,8 @@ Permission (each permission a feature uses; the ask and the blocked modal follow
 
 Content and input:
 - Empty on first use (no scans, no history yet): one line, art and the main action.
-- Nothing in the photo library, no results, very long text or names.
+- Nothing in the photo library, no results.
+- Long, short, missing and translated content: Worst-case content, below.
 - Invalid or missing input: inline error at the field (DR-059), and the main action disabled while required fields are empty.
 
 Device:
@@ -82,3 +83,16 @@ Device:
 - Interrupted (a call, the app sent to the background, the screen locked) during processing or editing: the draft or the job is kept on return.
 
 Evidence, 2026-11-30, from Mobbin iOS screens: limit and rewarded ad (Forest "watch up to 3 ads daily", Brainly "10 of 10 free" with a meter, Fuse "5 free remaining" before the wall, Deepstash "0 tokens left"), processing (TikTok inline "Couldn't generate", Saturn "try again in a few minutes", Instacart and Google Arts & Culture rejecting the input and asking for a new photo), purchase (Upwork restored, foodpanda inline payment failure with the plan kept), permissions (the iOS Photos alert with Limit Access; Booking, Bird and PlayStation pairing the denied camera with manual entry). Mobbin holds few small IAA apps, so when the designer shares the team's past app files, add the cases they show here and log where each came from.
+
+## Worst-case content (every part and screen that shows data)
+
+Demo text is picked to look good, so the breaks ship. Part of the edge case pass, and of building a part that shows text or images from data: fill one temporary copy with the worst value a real person could produce, a different break on each row, take a screenshot, fix the part, delete the copy. Never nonsense ("aaaa"): a believable value, or the limit the brief gives. Draft, added 2026-12-08 at the designer's request.
+- Text: the longest real name or title, and a two-letter one; a string with no spaces (email, file name, link); the longest of the app's languages (labels run up to about 30% longer than English); Vietnamese stacked marks ("Đặng Thị Ngọc Hân") at the tightest line height; an emoji; the largest text size.
+- Missing: an optional line or image is absent (no lone dash, no hole, rows still align); a photo that did not load.
+- Numbers: 0, exactly 1 (plural), one that needs a separator (1,284), the largest (1M where the exact value does not matter), one that changes in place (tabular digits: references/identity.md, Premium finish).
+- Lists: 0, 1, more than a screen, one item far taller than the rest, every status at once.
+- Time: "just now"; a date instead of "340 days ago" once it is over a week old.
+- Images: very wide, very tall, and transparent or dark art on the Dark background.
+- Then each text gets one answer, set on the part: wrap (what people need in full: names, titles), cut at the end (secondary lines), cut in the middle (file names and emails differ at the end), a line limit (previews in cards), never cut (prices, counts, dates). A fixed-size avatar or icon never shrinks, and a trailing action never leaves the row.
+
+Source: Emil Kowalski's skill break-ui and its worst-case catalog (github.com/emilkowalski/skills, MIT), rewritten for Figma screens.

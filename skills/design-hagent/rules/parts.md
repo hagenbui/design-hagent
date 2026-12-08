@@ -106,6 +106,7 @@ Why: pages had three layouts, some under a third-party kit's placeholder header,
 
 ## Gotchas when building parts
 
+- A part that shows data: worst-case content pass first (references/app-flows.md).
 - After a set grows: lay its variants out in a grid (rows by style, columns by size and state), resize the set, widen its section, shift the nodes to its right, and check top-level overlaps. A screenshot taken inside the same script can show variable colors as black; check with get_screenshot before fixing anything.
 - A component description stores a straight apostrophe as `&#39;` and a straight double quote as `&quot;`. Write "Do not" instead of "Don't", and use curly quotes or none. Read a description back after writing it.
 - A base icon slot keeps its 20 to 32 size when swapped, so use a separate Art swap property for large art.
