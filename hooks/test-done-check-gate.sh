@@ -37,7 +37,11 @@ case_() {
   echo "FAIL $name (exit $code): $out"; fail=1
 }
 
+store='{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Skill","input":{"skill":"design-hagent:storelisting-hagent"}}]}}'
+step='{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Skill","input":{"skill":"design-hagent:draw-screens"}}]}}'
 case_ edit_without_check    block false "$skill" "$write"
+case_ store_listing_session pass  false "$store" "$write"
+case_ step_skill_session    block false "$step" "$write"
 case_ edit_then_check       pass  false "$skill" "$write" "$done"
 case_ check_then_log_only   pass  false "$skill" "$write" "$done" "$log"
 case_ check_then_more_edits block false "$skill" "$write" "$done" "$write"

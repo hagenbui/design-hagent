@@ -13,7 +13,7 @@ grep -q 'design-hagent' "$transcript" || exit 0
 # these lines matter below
 unchecked=$(grep -E '"type": *"user"|use_figma"|figma_execute"|design-hagent' "$transcript" | grep -v '"tool_result"' | awk '
   # the skill was loaded: Skill tool call, slash command, or its loaded body
-  /"skill": *"[^"]*design-hagent/ || /command-name>\/?design-hagent/ || /skills\/design-hagent\/SKILL\.md/ { skill = 1 }
+  /"skill": *"\/?([^":]*:)?(design-hagent|start-app|draw-screens|build-components|check-work)"/ || /command-name>\/?([^<:]*:)?(design-hagent|start-app|draw-screens|build-components|check-work)</ || /skills\/design-hagent\/SKILL\.md/ { skill = 1 }
   # a new designer prompt starts a new turn (tool results, meta lines, summaries and
   # background task notifications are not prompts)
   /"type": *"user"/ && !/"tool_result"|"isMeta": *true|"isCompactSummary": *true|<task-notification>/ { wrote = 0; next }

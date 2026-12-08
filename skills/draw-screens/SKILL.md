@@ -25,7 +25,6 @@ Step skill of design-hagent. Load design-hagent first: its core (files, approval
 - Every case, not only the happy path: a feature section is finished only after the edge case pass in references/app-flows.md.
 - No custom permission ask before a system alert (6.18, references/app-flows.md).
 - Plan where ads and upsells fire: native ad between content blocks, bottom banner, rewarded "AD" marker in the button, paywall, limit-reached upsell, rating prompt.
-- Use the mobile-app-ui-design skill for UX judgment. Its numbers never override the rules.
 - Art comes only from the OpenAI image generation connector, with the app's approved style block. If it can't do the job, stop and ask (references/identity.md, Images and art).
 
-Load `figma-generate-design` once when you first draw a screen. After every batch (one flow section), and before you say anything is done: the done check (references/done-check.md).
+Load `figma-generate-design` once when you first draw a screen. After every batch (one flow section), and before you say anything is done: the done check (references/done-check.md). When a flow section is finished, offer the read-only review (the review-ux skill).

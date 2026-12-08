@@ -13,7 +13,7 @@ This file is the core: what every session that writes to a file needs. The work 
 
 | Step | Skill |
 |---|---|
-| a new app: brief, sitemap, look (style, typeface, palette, art), fork, update from the base | start-app |
+| a new app or a new look: brief, sitemap, style, typeface, palette, art, fork, update from the base | start-app |
 | screens, modals, flows, edge cases, motion and feedback | draw-screens |
 | parts, tokens, variables, text styles, component pages, base work | build-components |
 | a stamp to move, an upgrade or a cleanup, a skill finding, the end of a session | check-work |
@@ -70,6 +70,7 @@ Agent pages are spec blocks. Find one with `page.findOne(n=>n.type==='SPEC_BLOCK
 - No raw numbers: every size, space, radius, stroke and color comes from a variable. Text only from the file's text styles (7.8, 7.11).
 - Use parts and their presets. Never detach. One part per job (6.9).
 - No confidential or personal info: never a real person's, developer's, studio's, company's or employer's name, email, phone, address or website in screens, copy, art or notes, even if known from memory, other files or earlier chats. Use neutral placeholders ("Studio name", "support@example.com"), marked "to confirm" in UX COPY.
+- Use the mobile-app-ui-design skill for UX judgment. Its numbers never override the rules.
 - More that is always true on screens: the draw-screens skill.
 
 ## Working alongside other sessions
@@ -107,6 +108,7 @@ A rule is a few lines, then "Why:" in one sentence, then its source (designer, d
 - At the start of app work, compare the stamp under the title of the app's RULES block with the skill version. Older, missing, or a fork's that says "base vX": the check-work skill, Versions, before other work.
 - After every batch (one flow section, one set of parts, one rule reapply) and before you say anything is done: the done check, references/done-check.md. Never say "clean" without counts behind it.
 - The designer corrects you, a mistake repeats, or an instruction or tool misled you: a skill finding (check-work). Never change a skill from one.
+- An app RULES in the old form or over its limit, or any base session: offer a cleanup once, in one line (check-work, Versions).
 
 ## Tool calls
 

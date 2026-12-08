@@ -15,9 +15,11 @@ Step skill of design-hagent. Load design-hagent first: its core (files, approval
 | a palette, Light or Dark values | references/color.md |
 | the sitemap, the standard flows every app has | references/app-flows.md |
 | where an app rule goes (LOOK, Settings, BRIEF) | references/app-rules.md |
-| an app file with no RULES block, any work in a wrap app | references/new-app.md, references/legacy-wraps.md |
+| an app file with no RULES block | references/new-app.md |
+| any work in a wrap app | references/legacy-wraps.md |
 
 - Five stages in order: context, sitemap, visual exploration, wireframe, build (references/new-app.md). Each ends with the designer's OK, and the next does not start before it.
+- In the sitemap, plan where ads and upsells fire (the draw-screens skill, Always true on screens).
 - Never invent what the PO knows: mark it "to confirm" and ask.
 - Art comes only from the OpenAI image generation connector, with the app's approved style block. If it can't do the job, stop and ask (references/identity.md, Images and art).
 - Screens come next: the draw-screens skill. Before you say a stage is done: the done check (references/done-check.md).
