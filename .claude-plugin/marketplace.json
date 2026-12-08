@@ -5,7 +5,7 @@
     {
       "name": "design-hagent",
       "source": "./",
-      "description": "Process skill for Hagen's mobile design system in Figma: the base file, the Tier 2 Template and the app files built on it, including a read-only UX and accessibility review."
+      "description": "Skills for Hagen's mobile design system in Figma: a core skill plus one per step (start-app, draw-screens, build-components, check-work), a read-only UX and accessibility review (review-ux), and store listing packs (storelisting-hagent)."
     }
   ]
 }

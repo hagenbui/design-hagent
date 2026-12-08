@@ -1,6 +1,6 @@
 # What each skill version changes in a Figma file
 
-Part of the design-hagent skill. Read at the stamp check, when a file's stamp names an older skill version: apply the versions in between, oldest first, then move the stamp. Every step that creates a block, edits RULES or deletes anything needs the designer's OK for that file; the stamp line and log trims do not (SKILL.md, Versions and Writing agent blocks). Also read when the designer takes a cleanup offer. Versions not listed changed nothing in the files. Full history: CHANGELOG.md in the repo.
+Part of the design-hagent skill. Read at the stamp check, when a file's stamp names an older skill version: apply the versions in between, oldest first, then move the stamp. Every step that creates a block, edits RULES or deletes anything needs the designer's OK for that file; the stamp line and log trims do not (the check-work skill, Versions; SKILL.md, Writing agent blocks). Also read when the designer takes a cleanup offer. Versions not listed changed nothing in the files. Full history: CHANGELOG.md in the repo.
 
 ## 4.1 (draft, 2026-12-08)
 
@@ -11,7 +11,7 @@ Part of the design-hagent skill. Read at the stamp check, when a file's stamp na
 4. Only then cut it from RULES. RULES keeps the stamp, Claims, Changed since, Settings and Pending.
 5. CHANGELOG lines with the list of moves. Run the component page builder on pages whose parts gained an "App rule:" line.
 
-The fork stamp is "Fork of: base YYYY-MM-DD · skill Y · checked date": the base version is a date (SKILL.md, Versions), and an agent rewrites a stamp that says "base vX" without asking.
+The fork stamp is "Fork of: base YYYY-MM-DD · skill Y · checked date": the base version is a date (the check-work skill, Versions), and an agent rewrites a stamp that says "base vX" without asking.
 
 ## 4.0 (2026-12-07)
 

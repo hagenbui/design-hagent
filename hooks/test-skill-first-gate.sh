@@ -8,6 +8,10 @@ fail=0
 loaded='{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Skill","input":{"skill":"design-hagent:design-hagent"}}]}}'
 slash='{"type":"user","message":{"role":"user","content":"<command-name>/design-hagent:design-hagent</command-name>"}}'
 readmd='{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Read","input":{"file_path":"/Users/x/.agents/skills/design-hagent/SKILL.md"}}]}}'
+review='{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Skill","input":{"skill":"design-hagent:review-ux"}}]}}'
+reviewplain='{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Skill","input":{"skill":"review-ux"}}]}}'
+reviewmd='{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Read","input":{"file_path":"/Users/x/.agents/skills/review-ux/SKILL.md"}}]}}'
+steponly='{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Skill","input":{"skill":"design-hagent:draw-screens"}}]}}'
 other='{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Skill","input":{"skill":"figma:figma-use"}}]}}'
 
 # case <name> <expect deny|pass> <session> <tool_name> <tool_input json> <transcript lines...>
@@ -42,5 +46,11 @@ case_ generic_name_other_mcp   pass s13 mcp__playwright__get_screenshot '{}'
 case_ create_session_generic   pass s14 mcp__x__create_session '{}'
 case_ search_skills_tool       pass s15 SearchSkills '{"keywords":["figma"]}'
 case_ fake_suffix_tool         pass s16 mcp__x__use_figma_docs '{}'
+
+case_ review_ux_stands_alone   pass s17 mcp__abc__use_figma '{"code":"return 1"}' "$review"
+case_ review_ux_plain_name     pass s18 mcp__abc__use_figma '{"code":"return 1"}' "$reviewplain"
+case_ review_ux_read_as_file   pass s19 mcp__abc__use_figma '{"code":"return 1"}' "$reviewmd"
+case_ step_skill_needs_core    deny s20 mcp__abc__use_figma '{"code":"return 1"}' "$steponly"
+case_ step_skill_with_core     pass s21 mcp__abc__use_figma '{"code":"return 1"}' "$steponly" "$loaded"
 
 exit $fail

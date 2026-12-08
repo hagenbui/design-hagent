@@ -5,3 +5,7 @@ proposals/
 .venv/
 .claude/worktrees/
 __pycache__/
+# store listing packs and scratch
+out/
+workspace/
+*-workspace/

@@ -1,12 +1,18 @@
 # Design Hagent skill
 
-Agent skill for working on the Design System Base Figma file and the app files made from it.
+Agent skills for working on the Design System Base Figma file and the app files made from it: one plugin, a core skill and a skill per step of the design process.
 
 | Path | What it holds |
 |---|---|
-| `skills/design-hagent/SKILL.md` | The core: where rules are, what to read for a task, approval, versions |
+| `skills/design-hagent/SKILL.md` | The core, loaded first by every session that writes: files, approval, claims, agent blocks, and the router to the step skills |
+| `skills/start-app/` | Step skill: a new app (brief, sitemap, look, fork) |
+| `skills/draw-screens/` | Step skill: screens and flows from the components that exist |
+| `skills/build-components/` | Step skill: the system itself (components, tokens, styles, the base) |
+| `skills/check-work/` | Step skill: done check, handoff, stamp and upgrade, cleanup, skill findings |
+| `skills/review-ux/` | Read-only UX and accessibility review. Stands alone, no core needed |
+| `skills/storelisting-hagent/` | Store listing packs from a Figma design. Its own process and version (was the repo hagenbui/storelisting-hagent) |
 | `skills/design-hagent/rules/` | The general design rules, the same for every app (layout, parts, type, patterns) |
-| `skills/design-hagent/references/` | Guides read only when a task needs them (new app, fork, flows, color, review, done check, ...) |
+| `skills/design-hagent/references/` | Guides for all the step skills, read only when a task needs them (new app, fork, flows, color, review rules, done check, ...) |
 | `skills/design-hagent/scripts/` | The done check script and its loader, the review report builder, the lint |
 | `skills/design-hagent/MIGRATIONS.md` | What each skill version changes in a Figma file |
 | `CHANGELOG.md` | Version history |

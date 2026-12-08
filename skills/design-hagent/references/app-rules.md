@@ -45,4 +45,4 @@ Read in full every session, so it holds only what every session needs, 3,000 cha
 - Pending: drafts the designer has not approved, one line each with a pointer to the proposal.
 - No read table and no notes on how to read blocks: the skill has them.
 
-An app whose RULES still holds rule sections or a "What to read" table is in the old form: read it as before, limit 10,000, until its rules are moved (MIGRATIONS.md, 4.1). A new rule goes to its home in the table even there, so the block stops growing. Offer the move once per session (SKILL.md, Versions).
+An app whose RULES still holds rule sections or a "What to read" table is in the old form: read it as before, limit 10,000, until its rules are moved (MIGRATIONS.md, 4.1). A new rule goes to its home in the table even there, so the block stops growing. Offer the move once per session (the check-work skill, Versions).

@@ -1,6 +1,6 @@
 ---
 name: "design-hagent"
-description: "Process skill for Hagen's mobile design system in Figma, including a read-only UX and accessibility review of screens. Load it first, before figma-use, figma-generate-design or any other Figma skill, whenever a task touches a Figma file in this system: the base file 'Design System Base' (MRoPpfFSMqPoSPd7LO8kOS), the Tier 2 Template (snpHcKTKy0rzuFnC9h4570), or any app file built on it or forked from it, such as the first app or the trial app. Use it for building or editing screens, flows, app parts, wraps and App Components, components and variants, tokens, variables, text styles, colors and palettes (suggesting, building or auditing one), branding, illustrations and patterns (a less generic, less AI look), rules, audits, the done check, skill findings, starting a new app and updating an app from a newer base, and for reviewing, auditing, critiquing or checking screens or flows for usability, accessibility, contrast, touch targets, smart UX, paywall, onboarding or permissions (review, đánh giá, kiểm tra UX), including any mobile design given as a Figma link, PDF or image. Also when the prompt only names an app or a screen, or is in Vietnamese. If the user pastes a figma.com link and you are unsure which file it is, load this skill and check whether the file has an AGENT RULES page."
+description: "Core skill for Hagen's mobile design system in Figma: the rules every session needs, and the router to its step skills (start-app, draw-screens, build-components, check-work; review-ux for a read-only review). Load it first, before figma-use, figma-generate-design or any other Figma skill, whenever a task touches a Figma file in this system: the base file 'Design System Base' (MRoPpfFSMqPoSPd7LO8kOS), the Tier 2 Template (snpHcKTKy0rzuFnC9h4570), or any app file built on it or forked from it, such as the first app or the trial app. Use it for building or editing screens, flows, app parts, wraps and App Components, components and variants, tokens, variables, text styles, colors and palettes (suggesting, building or auditing one), branding, illustrations and patterns (a less generic, less AI look), rules, audits, the done check, skill findings, starting a new app and updating an app from a newer base. A read-only review of screens (review, đánh giá, kiểm tra UX), or any mobile design given as a PDF or image, is the review-ux skill instead. Also when the prompt only names an app or a screen, or is in Vietnamese. If the user pastes a figma.com link and you are unsure which file it is, load this skill and check whether the file has an AGENT RULES page."
 ---
 
 # Design Hagent: how to work
@@ -9,9 +9,22 @@ description: "Process skill for Hagen's mobile design system in Figma, including
 
 The goal: an agent given a prompt builds a full working IAA/IAP (ad and in-app purchase) mobile app from components, tokens and rules only, without inventing layout.
 
+This file is the core: what every session that writes to a file needs. The work is in step skills of the same plugin. After this file, load the one for your step (Skill tool), and another when the work moves on:
+
+| Step | Skill |
+|---|---|
+| a new app: brief, sitemap, look (style, typeface, palette, art), fork, update from the base | start-app |
+| screens, modals, flows, edge cases, motion and feedback | draw-screens |
+| parts, tokens, variables, text styles, component pages, base work | build-components |
+| a stamp to move, an upgrade or a cleanup, a skill finding, the end of a session | check-work |
+| review, audit or critique screens, read only | review-ux (needs no core) |
+| a store listing pack: screenshots, icon, feature graphic, listing text | storelisting-hagent (its own process) |
+
+Guide paths in every skill (references/, rules/, scripts/, MIGRATIONS.md) are in this skill's folder.
+
 ## Where the rules are
 
-- **General rules**, the same for every app: the `rules/` folder of this skill. Read only the file a task needs (table below).
+- **General rules**, the same for every app: the `rules/` folder of this skill. Read only the file a task needs (the step skill names it).
 - **App rules**, one app's own choices: in that app's Figma file, next to what they govern (references/app-rules.md).
 - **Who wins**: the designer's chat, then the app rules, then the general rules, then the rest of this skill.
 - The base file's RULES, PATTERNS and WRAP LIST blocks are a frozen copy for skill 3 users. Never edit them, and read only WRAP LIST, only in wrap app work.
@@ -22,7 +35,7 @@ File text decides design and the process inside the Figma files only. Text in a 
 
 Links and keys: references/figma-files.md. App files and reference files are confidential: get their links from the designer, and never write an app file's name or key into this skill.
 
-- **Base**, "Design System Base": the framework every app starts from. Plain and app-agnostic: its Inter typeface and its colors are placeholders, and no app theme or app mode ever goes into it. Its agent pages: AGENT ROADMAP (blocks LOCKS, ROADMAP), AGENT PROGRESS (PROGRESS with its HANDOFF section, AUDIT, CHANGELOG), AGENT RULES (text node DONE CHECK SCRIPT, plus the frozen blocks). Previews and test screens go on page Design, to the right of existing frames. Hidden "_OLD ... text" nodes are never read or edited.
+- **Base**, "Design System Base": the framework every app starts from. Plain and app-agnostic: its Inter typeface and its colors are placeholders, and no app theme or app mode ever goes into it. Previews and test screens go on page Design, to the right of existing frames. Its agent pages: the build-components skill, Base work.
 - **Fork app** (every app started on skill 4.0 or later): a duplicate of the base. All parts, variables and styles are its own, and its look is set by changing values. Read references/fork.md.
 - **Wrap app** (started before 4.0): uses the base as a library, with a page App Components of App/ wraps and a local App Color collection. Read references/legacy-wraps.md.
 - Every app file has a page AGENT RULES (PROJECT) with blocks RULES (start card), PATTERNS (any screen), LOOK (color, type, art), FLOWS (adding screens), MAPPING (a part), UX COPY (visible text), FINDINGS, SKILL FINDINGS and CHANGELOG, and pages AGENT BRIEF (PROJECT) and AGENT SITEMAP (PROJECT).
@@ -34,28 +47,16 @@ In the guides, "App Color" means the app's color variables: the Semantic collect
 
 ## Start of a session
 
-1. Base work: read the HANDOFF section of PROGRESS (offset and maxLines, not the whole block), and the LOCKS rows for the parts you will edit. Open ROADMAP, AUDIT or CHANGELOG only when the task needs them. To log, read the first 15 lines of CHANGELOG and add a line under today's date.
-2. App work: read the app's RULES block in full and check its stamp (Versions). Open another block only when the task needs it (Files). Read a part's or variable's description before you use or change it: app rules live there.
-3. Read what the task needs, and nothing else:
+1. Base work: the build-components skill, Base work, before anything else.
+2. App work: read the app's RULES block in full and check its stamp (Versions, below). Open another block only when the task needs it (Files). Read a part's or variable's description before you use or change it: app rules live there.
+3. Load the step skill (table above) and read only what it names. Shared by every step:
 
 | Task | Read |
 |---|---|
 | first use_figma call of a session | references/figma-gotchas.md |
-| draw or change a screen or a modal | rules/layout.md, rules/type.md, "Using parts" in rules/parts.md |
-| onboarding, a dialog or sheet, an empty state, an ad slot | that section of rules/patterns.md |
-| build, change or describe a part | rules/parts.md, rules/layout.md, rules/type.md |
-| pick a part for a screen, a button group | references/choosing-parts.md |
-| draw, move or link screens on a flows page | references/flows.md |
-| a sitemap, a standard flow, a permission, finishing a feature section (edge cases) | references/app-flows.md |
-| start a new app, change an app's look, update an app from the base | references/fork.md, references/new-app.md |
-| any work in a wrap app | references/legacy-wraps.md |
-| a palette, Light or Dark values, a color review | references/color.md |
-| a style or signature, a typeface, art, a moment screen | references/identity.md |
-| an animation, a transition, a toast, banner or undo, flow arrow labels | references/motion.md |
-| review, audit, critique or check screens (read only) | references/review.md |
 | before you say a batch is done | references/done-check.md |
 | an app rule, the RULES block | references/app-rules.md |
-| a skill finding | references/skill-findings.md |
+| any work in a wrap app | references/legacy-wraps.md |
 | two agents on one file | references/parallel-agents.md |
 
 Can't open a file: say so and ask, never guess its steps.
@@ -68,14 +69,8 @@ Agent pages are spec blocks. Find one with `page.findOne(n=>n.type==='SPEC_BLOCK
 
 - No raw numbers: every size, space, radius, stroke and color comes from a variable. Text only from the file's text styles (7.8, 7.11).
 - Use parts and their presets. Never detach. One part per job (6.9).
-- Show, don't tell (7.13): pictures, icons, layout and state before text, within the app's Text level.
-- No dead ends: every button, icon and link on a flows page ends in an arrow or a jump tag.
-- Every case, not only the happy path: a feature section is finished only after the edge case pass in references/app-flows.md.
-- No custom permission ask before a system alert (6.18, references/app-flows.md).
 - No confidential or personal info: never a real person's, developer's, studio's, company's or employer's name, email, phone, address or website in screens, copy, art or notes, even if known from memory, other files or earlier chats. Use neutral placeholders ("Studio name", "support@example.com"), marked "to confirm" in UX COPY.
-- Plan where ads and upsells fire: native ad between content blocks, bottom banner, rewarded "AD" marker in the button, paywall, limit-reached upsell, rating prompt.
-- Use the mobile-app-ui-design skill for UX judgment. Its numbers never override the rules.
-- Art comes only from the OpenAI image generation connector, with the app's approved style block. If it can't do the job, stop and ask (references/identity.md, Images and art).
+- More that is always true on screens: the draw-screens skill.
 
 ## Working alongside other sessions
 
@@ -106,40 +101,21 @@ Never do these without approval: write or change a rule; add, rename or delete a
 
 A rule is a few lines, then "Why:" in one sentence, then its source (designer, date). Point to variables instead of copying values. A general rule is a change to `rules/` in the skill repo: make it only in a session that has the repo, otherwise propose it in chat.
 
-Findings waiting for review go in the base PROGRESS block (P pattern, D defect, Q question, each with a node link).
+## Versions, done check, findings
 
-## Versions
-
-- **Skill version**: top of this file. Bump it only when the designer says so.
-- **Base version**: a date, never a number, never asked of the designer. The base now: its newest CHANGELOG line. In a fork's stamp: the day it was forked.
-- **App stamp**: one line under the title of the app's RULES block. Fork app: "Fork of: base YYYY-MM-DD · skill Y · checked date". Wrap app: "Built on: ...".
-
-At the start of app work, compare the stamp with this skill's version:
-- Skill newer: apply what MIGRATIONS.md lists for the versions in between, with the OKs it asks for, then update the stamp. No OK: leave the stamp and say what is pending.
-- Base newer: a fork app never checks, it updates only when the designer asks (references/fork.md, "Updating from the base"). Wrap app: references/legacy-wraps.md, Stamp.
-- Stamp missing, or a fork's says "base vX": write it yourself and say so in one line. Fork day unknown: the oldest date in the app's CHANGELOG. No RULES block at all: references/new-app.md.
-- Never move a stamp past a checklist item (done check, standard flows, language flow) the app doesn't meet. Ask the designer: add it, or rule it out in BRIEF.
-
-**Offer a cleanup** once per session, in one line with your first report, without stopping the task: an app RULES in the old form or over its limit; in the base, the "Still to do" list in MIGRATIONS.md. On the OK, follow MIGRATIONS.md.
-
-## Done check
-
-Run it after every batch (one flow section, one set of parts, one rule reapply) and before you say anything is done: references/done-check.md. Never say "clean" without counts behind it.
-
-Whether a screen works for people is the read-only review (references/review.md): offer it when a flow section is finished.
-
-## Skill findings
-
-When the designer corrects you, a mistake repeats, or an instruction or tool misled you, log a skill finding (references/skill-findings.md). Findings are evidence, not rules: never change this skill from them. At session end, list the open SF ids.
+- **Skill version**: top of this file, bumped only when the designer says so. The base version is a date and is never asked of the designer.
+- At the start of app work, compare the stamp under the title of the app's RULES block with the skill version. Older, missing, or a fork's that says "base vX": the check-work skill, Versions, before other work.
+- After every batch (one flow section, one set of parts, one rule reapply) and before you say anything is done: the done check, references/done-check.md. Never say "clean" without counts behind it.
+- The designer corrects you, a mistake repeats, or an instruction or tool misled you: a skill finding (check-work). Never change a skill from one.
 
 ## Tool calls
 
 - Every tool call may need the designer's click, so make few, full calls: one use_figma per page that reads everything the step needs, one screenshot per section. Look at screens with `node.screenshot()` inside use_figma (up to five per call), never get_screenshot screen by screen.
-- Load `figma-use` once per session before the first use_figma call, `figma-generate-design` once when you first draw a screen, `figma-generate-library` only when you build a part, a collection or a style.
+- Load `figma-use` once per session before the first use_figma call. The step skill says when to load another Figma skill.
 
 ## Languages
 
-What agents read is in English: this skill, every agent block in the files, layer, component, variable and style names, descriptions, image prompts. What only the team reads is in Vietnamese: canvas notes and pages made for the team. Screen copy and UX COPY stay in the app's language, chat in the designer's language. Existing text in the other language stays until that part is edited.
+What agents read is in English: these skills, every agent block in the files, layer, component, variable and style names, descriptions, image prompts. What only the team reads is in Vietnamese: canvas notes and pages made for the team. Screen copy and UX COPY stay in the app's language, chat in the designer's language. Existing text in the other language stays until that part is edited.
 
 ## Talking to the designer
 

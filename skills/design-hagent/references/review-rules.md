@@ -1,6 +1,6 @@
 # Review rules
 
-Part of the design review (references/review.md). Read the groups a screen needs, not the whole file at once. SKILL.md and review.md still apply.
+Part of the design review (the review-ux skill). Read the groups a screen needs, not the whole file at once. The review-ux skill still applies.
 
 Each rule: id, title, kind (measure = a number decides; judge = a reasoned call), scope (screen or flow), what to check, when it applies, the exception, source. Ids follow the legacy rulebook (MDR-0xx became DR-0xx), so old Varmeta reports map one to one. Ids from DR-101 up are new in this skill and have no legacy match. The legacy book had no rules 004 to 024, 033, 047, 051 to 053, 061, 062, 064, 093, 094.
 

@@ -1,8 +1,8 @@
 # Report format
 
-Part of the design review (references/review.md). Read when you write the review result. SKILL.md and review.md still apply.
+Part of the design review (the review-ux skill). Read when you write the review result. The review-ux skill still applies.
 
-Write the report in the language the designer picked (review.md, step 1), and use the labels of that language below, English or Vietnamese.
+Write the report in the language the designer picked (review-ux, step 1), and use the labels of that language below, English or Vietnamese.
 
 ## Each issue
 
@@ -32,7 +32,7 @@ Every review ends in one HTML page: each screen's screenshot with numbered dots 
 
 1. **Folder.** `~/Design Reviews/<app short name>/`, one folder per app, never inside a repo (screens are confidential). Earlier reports in that folder are what New and Solved are measured against, so always reuse it.
 2. **Screenshots: one call per section, not per screen.** Every tool call may need the designer's click (orgs that only allow once), so take one `get_screenshot` of the section that holds the screens, with `contentsOnly: true` and `maxDimension` about 0.85 times the section's longer side (so a 375 wide screen comes out near 320 px; at most 16384, and split a bigger section into two sheets). Then `curl -fsSL -o "<folder>/img/sheet-<n>.png" "<image_url>"`. Note the response's `width`, `height` (pixels) and `original_width`, `original_height` (Figma units): they go in the sheet entry, and the script uses them to remove the margin Figma adds around a section. In the same layer-data call as step 3, read each screen's position in the section: its absolute x and y minus the section's. Never ask for base64. A single screen with no section may use its own screenshot (`img/<node id with : as ->.png`, `maxDimension: 812`).
-3. **Boxes.** For each issue, the node's bounds relative to its screen in Figma units: `[x, y, w, h]`, where x and y are the node's absolute position minus the screen's. Read them with the layer data in step 5 of review.md. Use the node on the screen itself (an instance, not an id nested inside one), so the same issue keeps its key next time. A flow issue gets the box on the screen where it shows.
+3. **Boxes.** For each issue, the node's bounds relative to its screen in Figma units: `[x, y, w, h]`, where x and y are the node's absolute position minus the screen's. Read them with the layer data in step 5 of review-ux. Use the node on the screen itself (an instance, not an id nested inside one), so the same issue keeps its key next time. A flow issue gets the box on the screen where it shows.
 4. **JSON.** Write `<folder>/review.json`:
 
 ```
