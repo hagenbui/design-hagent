@@ -10,7 +10,7 @@ In the base and in a fork app, send `scripts/done-check-loader.js` as one use_fi
 - The loader answers "SCRIPT CHANGED" or "SCRIPT NOT AS EXPECTED", or throws: do not run the file's copy. Tell the designer, then send `scripts/done-check.js` in full. A fork made before the last script change answers this until its node is replaced (MIGRATIONS.md).
 - Never edit either script to make a count go away.
 
-The script covers: raw spacing, radius, color and stroke values; text without a text style; lookalike frames, generic layer names, instances without a main component; screen shell order; screen width; cropped content, shadows included; a button with the same fill as the screen behind it; a layer set to another Edge or Shadow mode than its root (6.21). Its answer also names the Edge and Shadow modes the root resolves to.
+The script covers checks 1 to 12, listed at the top of scripts/done-check.js (raw values, text styles, lookalikes and names, shell order, width, crops, button fill, style modes). Its answer also names the Edge and Shadow modes the root resolves to.
 
 ## 2. Check by hand
 
@@ -32,6 +32,7 @@ Screens:
 - DC-14 stray edges: hand-placed children (absolute, or in a frame without auto layout) whose left, right or center edge sits 1 to 8 px off a sibling's or the frame padding's edge, unless an app rule offsets them. Skip the insides of instances and vector art
 - DC-15 signature (once the app has approved style or art rules): each moment screen you touched uses at least one signature element, and no screen still shows the base placeholder typeface or colors, except logged known limits, wireframes and choices an app rule made (references/identity.md)
 - DC-16 style switches (6.21): the app's Edge and Shadow modes are noted under Settings in its RULES and set on every page with screens or parts; the script's styleModes for each screen match them, and no instance overrides an edge stroke, a button shadow or a Neutral fill to get the other look
+- DC-17 annotations: on every screen you touched or copied (copies keep the source's), annotations, nested ones too, and nearby notes match the screen; edit any that don't, in their language
 
 Flows:
 - DC-20 transitions: every arrow label and jump tag names its transition type, "Trigger · Type" (references/motion.md)
